@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="fluent-clip">
+      <rect x="2" y="6" width="28" height="20" rx=".6"/>
+    </clipPath>
+    <linearGradient id="fluent-face" x1="0" y1="0" x2="100%" y2="35%">
+      <stop stop-color="#251839" stop-opacity=".06"/>
+      <stop offset=".48" stop-color="#473660" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff0fc" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="fluent-light" x1="0" x2="0" y1="0" y2="100%">
+      <stop stop-color="#fbf2ff" stop-opacity=".38"/>
+      <stop offset=".036" stop-color="#fbf2ff" stop-opacity="0"/>
+      <stop offset=".948" stop-color="#402056" stop-opacity="0"/>
+      <stop offset="1" stop-color="#402056" stop-opacity=".26"/>
+    </linearGradient>
+    <linearGradient id="fluent-edge">
+      <stop stop-color="#241c32" stop-opacity=".23"/>
+      <stop offset=".035" stop-color="#241c32" stop-opacity="0"/>
+      <stop offset=".965" stop-color="#fbf2ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fbf2ff" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fluent-clip)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 36 26" x="2" y="6" width="28" height="20" preserveAspectRatio="none" overflow="hidden" fill="#30283B"><rect x="0" y="5" width="36" height="26" fill="#FFE546" /><path fill="#FFE546" d="M36 27c0 2.209-1.791 4-4 4H4c-2.209 0-4-1.791-4-4V9c0-2.209 1.791-4 4-4h28c2.209 0 4 1.791 4 4v18z" /><path fill="#30283B" d="M0 13h36v10H0z" /><path fill="#11948C" d="M0 5H36V13H0Z" /><path fill="#F8F4FE" d="M0 13h36v1H0zm0 9h36v1H0z" /><path fill="#F83C56" d="M0 5L17.032 18.064L0 31Z" /><path fill="#FFE546" d="M9.478 23.062l-3.271-2.395-3.267 2.395 1.267-3.851L.92 16.845l4.054.015 1.234-3.858 1.239 3.86 4.05-.018-3.288 2.371 1.269 3.847z" /><path fill="#30283B" d="M3.369 20.702h2.356c.19.213.613.3 1.016-.002.738-.404 2.167.002 2.167.002l.281-.299-.686-2.25-.246-.264s-.528-.317-1.53-.211c-1.002.106-1.354-.036-1.354-.036s-.879.106-1.125.229c-.027.022-.282.281-.282.281l-.597 2.55z" /><path fill="#FFFAFF" d="M3.369 20.376h2.356c.19.213.613.3 1.016-.002.738-.404 2.167.002 2.167.002l.281-.299-.686-2.25-.246-.264s-.528-.317-1.53-.211c-1.002.105-1.354-.036-1.354-.036s-.879.106-1.125.229c-.027.022-.282.281-.282.281l-.597 2.55z" /><path fill="#30283B" d="M2.213 17.012l1.263-1.851.773.124.446-.46 1.541 1.888 1.236-.878.757-.632.454.279 1.607-1.036-1.453 1.362-1.205.856-.959.432 3.242 3.822-.424.301-3.091-3.75-1.002.805 1.317.421-.042.631-1.85-.51.083 1.309-.427.185-.378-.755-1.635 1.917-.589-1.01 1.851-1.557.042-.547 1.01-.925.294-.042.842-.337-1.263-1.346-1.686 2.352-.722-.87" /></svg>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-face)"/>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-light)"/>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-edge)"/>
+  </g>
+  <rect x="2.25" y="6.25" width="27.5" height="19.5" rx=".35"
+        fill="none" stroke="#000" stroke-width=".5" stroke-opacity=".12"/>
+</svg>

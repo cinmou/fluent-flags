@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="fluent-clip">
+      <rect x="2" y="6" width="28" height="20" rx=".6"/>
+    </clipPath>
+    <linearGradient id="fluent-face" x1="0" y1="0" x2="100%" y2="35%">
+      <stop stop-color="#251839" stop-opacity=".06"/>
+      <stop offset=".48" stop-color="#473660" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff0fc" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="fluent-light" x1="0" x2="0" y1="0" y2="100%">
+      <stop stop-color="#fbf2ff" stop-opacity=".38"/>
+      <stop offset=".036" stop-color="#fbf2ff" stop-opacity="0"/>
+      <stop offset=".948" stop-color="#402056" stop-opacity="0"/>
+      <stop offset="1" stop-color="#402056" stop-opacity=".26"/>
+    </linearGradient>
+    <linearGradient id="fluent-edge">
+      <stop stop-color="#241c32" stop-opacity=".23"/>
+      <stop offset=".035" stop-color="#241c32" stop-opacity="0"/>
+      <stop offset=".965" stop-color="#fbf2ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fbf2ff" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fluent-clip)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 36 26" x="2" y="6" width="28" height="20" preserveAspectRatio="none" overflow="hidden" fill="#30283B"><rect x="0" y="5" width="36" height="26" fill="#A42A51" /><path fill="#A42A51" d="M32 5H11v26h21c2.209 0 4-1.791 4-4V9c0-2.209-1.791-4-4-4z" /><path fill="#F8F4FE" d="M0 5H11L16.295 6.444444444444445L11 7.888888888888889 L16.295 9.333333333333332L11 10.777777777777779 L16.295 12.222222222222221L11 13.666666666666666 L16.295 15.11111111111111L11 16.555555555555557 L16.295 18.0L11 19.444444444444443 L16.295 20.88888888888889L11 22.333333333333332 L16.295 23.77777777777778L11 25.22222222222222 L16.295 26.666666666666668L11 28.11111111111111 L16.295 29.555555555555557L11 31.0H0Z" /></svg>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-face)"/>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-light)"/>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-edge)"/>
+  </g>
+  <rect x="2.25" y="6.25" width="27.5" height="19.5" rx=".35"
+        fill="none" stroke="#000" stroke-width=".5" stroke-opacity=".12"/>
+</svg>

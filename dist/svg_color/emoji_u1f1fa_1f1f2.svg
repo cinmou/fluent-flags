@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="fluent-clip">
+      <rect x="2" y="6" width="28" height="20" rx=".6"/>
+    </clipPath>
+    <linearGradient id="fluent-face" x1="0" y1="0" x2="100%" y2="35%">
+      <stop stop-color="#251839" stop-opacity=".06"/>
+      <stop offset=".48" stop-color="#473660" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff0fc" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="fluent-light" x1="0" x2="0" y1="0" y2="100%">
+      <stop stop-color="#fbf2ff" stop-opacity=".38"/>
+      <stop offset=".036" stop-color="#fbf2ff" stop-opacity="0"/>
+      <stop offset=".948" stop-color="#402056" stop-opacity="0"/>
+      <stop offset="1" stop-color="#402056" stop-opacity=".26"/>
+    </linearGradient>
+    <linearGradient id="fluent-edge">
+      <stop stop-color="#241c32" stop-opacity=".23"/>
+      <stop offset=".035" stop-color="#241c32" stop-opacity="0"/>
+      <stop offset=".965" stop-color="#fbf2ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fbf2ff" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fluent-clip)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 36 26" x="2" y="6" width="28" height="20" preserveAspectRatio="none" overflow="hidden" fill="#30283B"><rect x="0" y="5" width="36" height="26" fill="#DE374E" /><path fill="#DE374E" d="M35.445 7C34.752 5.809 33.477 5 32 5H18v2h17.445zM0 25h36v2H0zm18-8h18v2H18zm0-4h18v2H18zM0 21h36v2H0zm4 10h28c1.477 0 2.752-.809 3.445-2H.555c.693 1.191 1.968 2 3.445 2zM18 9h18v2H18z" /><path fill="#F8F4FE" d="M0 7h36v2H0Z M0 11h36v2H0Z M0 15h36v2H0Z M0 19h36v2H0Z M0 23h36v2H0Z M0 27h36v2H0Z" /><path fill="#414886" d="M0 5H18V19H0Z" /><path fill="#FFFAFF" d="M2.001 7.726l.618.449-.236.725L3 8.452l.618.448-.236-.725L4 7.726h-.764L3 7l-.235.726zm2 2l.618.449-.236.725.617-.448.618.448-.236-.725L6 9.726h-.764L5 9l-.235.726zm4 0l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L9 9l-.235.726zm4 0l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L13 9l-.235.726zm-8 4l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L5 13l-.235.726zm4 0l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L9 13l-.235.726zm4 0l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L13 13l-.235.726zm-6-6l.618.449-.236.725L7 8.452l.618.448-.236-.725L8 7.726h-.764L7 7l-.235.726zm4 0l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L11 7l-.235.726zm4 0l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L15 7l-.235.726zm-12 4l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L3 11l-.235.726zM6.383 12.9L7 12.452l.618.448-.236-.725.618-.449h-.764L7 11l-.235.726h-.764l.618.449zm3.618-1.174l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L11 11l-.235.726zm4 0l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L15 11l-.235.726zm-12 4l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L3 15l-.235.726zM6.383 16.9L7 16.452l.618.448-.236-.725.618-.449h-.764L7 15l-.235.726h-.764l.618.449zm3.618-1.174l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L11 15l-.235.726zm4 0l.618.449-.236.725.617-.448.618.448-.236-.725.618-.449h-.764L15 15l-.235.726z" /></svg>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-face)"/>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-light)"/>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-edge)"/>
+  </g>
+  <rect x="2.25" y="6.25" width="27.5" height="19.5" rx=".35"
+        fill="none" stroke="#000" stroke-width=".5" stroke-opacity=".12"/>
+</svg>

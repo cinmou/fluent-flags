@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="fluent-clip">
+      <path d="M27.796 19L8 5v26h19.796L15.918 19z" transform="translate(2 6) scale(.777777778 .769230769) translate(0 -5)" /></clipPath>
+    <linearGradient id="fluent-face" x1="0" y1="0" x2="100%" y2="35%">
+      <stop stop-color="#251839" stop-opacity=".06" />
+      <stop offset=".48" stop-color="#473660" stop-opacity="0" />
+      <stop offset="1" stop-color="#fff0fc" stop-opacity=".07" />
+    </linearGradient>
+    <linearGradient id="fluent-light" x1="0" x2="0" y1="0" y2="100%">
+      <stop stop-color="#fbf2ff" stop-opacity=".38" />
+      <stop offset=".036" stop-color="#fbf2ff" stop-opacity="0" />
+      <stop offset=".948" stop-color="#402056" stop-opacity="0" />
+      <stop offset="1" stop-color="#402056" stop-opacity=".26" />
+    </linearGradient>
+    <linearGradient id="fluent-edge">
+      <stop stop-color="#241c32" stop-opacity=".23" />
+      <stop offset=".035" stop-color="#241c32" stop-opacity="0" />
+      <stop offset=".965" stop-color="#fbf2ff" stop-opacity="0" />
+      <stop offset="1" stop-color="#fbf2ff" stop-opacity=".36" />
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fluent-clip)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 36 26" x="2" y="6" width="28" height="20" preserveAspectRatio="none" overflow="hidden" fill="#30283B"><path fill="#334EAB" d="M27.796 19L8 5v26h19.796L15.918 19z" /><path fill="#F63851" d="M25 18L9 7.196V30h16L13.574 18z" /><path fill="#FFFAFF" d="M14.291 24.041l.586-.816-1 .098.1-1-.817.586-.414-.916-.414.916-.817-.586.099 1-1-.098.586.816-.916.414.916.414-.586.816 1-.098-.099 1 .817-.586.414.916.414-.916.817.586-.1-1 1 .098-.586-.816.916-.414zm-1.546-7.147l.001.002.001-.002.018.002c1.468 0 2.66-1.13 2.784-2.567-.348.648-.912 1.16-1.595 1.442l-.175-.244.611-.276-.611-.276.391-.545-.668.066.067-.668-.546.391-.276-.612-.276.612-.546-.391.067.668-.668-.066.391.545-.611.276.611.276-.167.233c-.67-.284-1.222-.792-1.566-1.431.121 1.429 1.303 2.554 2.763 2.565z" /></svg>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-face)" />
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-light)" />
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-edge)" />
+  <path d="M27.796 19L8 5v26h19.796L15.918 19z" transform="translate(2 6) scale(.777777778 .769230769) translate(0 -5)" fill="none" stroke="#000" stroke-width="1.29" stroke-opacity=".12" />
+</g>
+  </svg>

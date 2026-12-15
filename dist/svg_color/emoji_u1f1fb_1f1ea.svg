@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="fluent-clip">
+      <rect x="2" y="6" width="28" height="20" rx=".6"/>
+    </clipPath>
+    <linearGradient id="fluent-face" x1="0" y1="0" x2="100%" y2="35%">
+      <stop stop-color="#251839" stop-opacity=".06"/>
+      <stop offset=".48" stop-color="#473660" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff0fc" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="fluent-light" x1="0" x2="0" y1="0" y2="100%">
+      <stop stop-color="#fbf2ff" stop-opacity=".38"/>
+      <stop offset=".036" stop-color="#fbf2ff" stop-opacity="0"/>
+      <stop offset=".948" stop-color="#402056" stop-opacity="0"/>
+      <stop offset="1" stop-color="#402056" stop-opacity=".26"/>
+    </linearGradient>
+    <linearGradient id="fluent-edge">
+      <stop stop-color="#241c32" stop-opacity=".23"/>
+      <stop offset=".035" stop-color="#241c32" stop-opacity="0"/>
+      <stop offset=".965" stop-color="#fbf2ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fbf2ff" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fluent-clip)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 36 26" x="2" y="6" width="28" height="20" preserveAspectRatio="none" overflow="hidden" fill="#30283B"><rect x="0" y="5" width="36" height="26" fill="#F33449" /><path fill="#F33449" d="M0 27c0 2.209 1.791 4 4 4h28c2.209 0 4-1.791 4-4v-4H0v4z" /><path fill="#334999" d="M0 13.6667H36V22.3333H0Z" /><path fill="#FFD342" d="M0 5H36V13.6667H0Z" /><path fill="#FFFAFF" d="M18.6 16.271l.707-.345.547.566-.11-.779.708-.345-.775-.137-.11-.779-.369.695-.776-.137.547.566zm3.118.532l.32.719.163-.769.783-.083-.681-.393.163-.77-.585.526-.681-.393.32.719-.585.527zm1.201 1.459l.764.19.055.785.417-.667.763.19-.506-.603.418-.667-.73.295-.506-.603.055.785zm2.046 2.412l-.217.756.621-.484.652.44-.269-.74.62-.484-.786.027-.27-.739-.217.756-.786.028zm-8.819-4.182l.547-.566.707.345-.369-.695.547-.566-.776.137-.369-.695-.11.779-.775.137.708.345zm-2.347.261l.163.769.32-.719.783.083-.585-.527.32-.719-.681.393-.585-.526.163.77-.681.393zm-1.954 1.817l.417.667.055-.785.764-.19-.73-.295.055-.785-.506.603-.73-.295.418.667-.506.603zm-1.866 2.816l.652-.44.621.484-.217-.756.652-.44-.786-.028-.217-.756-.27.739-.786-.027.62.484z" /></svg>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-face)"/>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-light)"/>
+    <rect x="2" y="6" width="28" height="20" fill="url(#fluent-edge)"/>
+  </g>
+  <rect x="2.25" y="6.25" width="27.5" height="19.5" rx=".35"
+        fill="none" stroke="#000" stroke-width=".5" stroke-opacity=".12"/>
+</svg>

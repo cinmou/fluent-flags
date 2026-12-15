@@ -1,0 +1,2375 @@
+{
+  "AC": {
+    "name": "阿森松岛",
+    "sequence": "🇦🇨",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1e6_1f1e8"
+  },
+  "AD": {
+    "name": "安道尔",
+    "sequence": "🇦🇩",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1E9"
+    ],
+    "filename": "emoji_u1f1e6_1f1e9"
+  },
+  "AE": {
+    "name": "阿联酋",
+    "sequence": "🇦🇪",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1e6_1f1ea"
+  },
+  "AF": {
+    "name": "阿富汗",
+    "sequence": "🇦🇫",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1EB"
+    ],
+    "filename": "emoji_u1f1e6_1f1eb"
+  },
+  "AG": {
+    "name": "安提瓜和巴布达",
+    "sequence": "🇦🇬",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1e6_1f1ec"
+  },
+  "AI": {
+    "name": "安圭拉",
+    "sequence": "🇦🇮",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1e6_1f1ee"
+  },
+  "AL": {
+    "name": "阿尔巴尼亚",
+    "sequence": "🇦🇱",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1e6_1f1f1"
+  },
+  "AM": {
+    "name": "亚美尼亚",
+    "sequence": "🇦🇲",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1e6_1f1f2"
+  },
+  "AO": {
+    "name": "安哥拉",
+    "sequence": "🇦🇴",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1e6_1f1f4"
+  },
+  "AQ": {
+    "name": "南极洲",
+    "sequence": "🇦🇶",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1F6"
+    ],
+    "filename": "emoji_u1f1e6_1f1f6"
+  },
+  "AR": {
+    "name": "阿根廷",
+    "sequence": "🇦🇷",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1e6_1f1f7"
+  },
+  "AS": {
+    "name": "美属萨摩亚",
+    "sequence": "🇦🇸",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1e6_1f1f8"
+  },
+  "AT": {
+    "name": "奥地利",
+    "sequence": "🇦🇹",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1e6_1f1f9"
+  },
+  "AU": {
+    "name": "澳大利亚",
+    "sequence": "🇦🇺",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1e6_1f1fa"
+  },
+  "AW": {
+    "name": "阿鲁巴",
+    "sequence": "🇦🇼",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1e6_1f1fc"
+  },
+  "AX": {
+    "name": "奥兰群岛",
+    "sequence": "🇦🇽",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1FD"
+    ],
+    "filename": "emoji_u1f1e6_1f1fd"
+  },
+  "AZ": {
+    "name": "阿塞拜疆",
+    "sequence": "🇦🇿",
+    "codepoints": [
+      "U+1F1E6",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1e6_1f1ff"
+  },
+  "BA": {
+    "name": "波斯尼亚和黑塞哥维那",
+    "sequence": "🇧🇦",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1e7_1f1e6"
+  },
+  "BB": {
+    "name": "巴巴多斯",
+    "sequence": "🇧🇧",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1E7"
+    ],
+    "filename": "emoji_u1f1e7_1f1e7"
+  },
+  "BD": {
+    "name": "孟加拉国",
+    "sequence": "🇧🇩",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1E9"
+    ],
+    "filename": "emoji_u1f1e7_1f1e9"
+  },
+  "BE": {
+    "name": "比利时",
+    "sequence": "🇧🇪",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1e7_1f1ea"
+  },
+  "BF": {
+    "name": "布基纳法索",
+    "sequence": "🇧🇫",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1EB"
+    ],
+    "filename": "emoji_u1f1e7_1f1eb"
+  },
+  "BG": {
+    "name": "保加利亚",
+    "sequence": "🇧🇬",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1e7_1f1ec"
+  },
+  "BH": {
+    "name": "巴林",
+    "sequence": "🇧🇭",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1ED"
+    ],
+    "filename": "emoji_u1f1e7_1f1ed"
+  },
+  "BI": {
+    "name": "布隆迪",
+    "sequence": "🇧🇮",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1e7_1f1ee"
+  },
+  "BJ": {
+    "name": "贝宁",
+    "sequence": "🇧🇯",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1EF"
+    ],
+    "filename": "emoji_u1f1e7_1f1ef"
+  },
+  "BL": {
+    "name": "圣巴泰勒米",
+    "sequence": "🇧🇱",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1e7_1f1f1"
+  },
+  "BM": {
+    "name": "百慕大",
+    "sequence": "🇧🇲",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1e7_1f1f2"
+  },
+  "BN": {
+    "name": "文莱",
+    "sequence": "🇧🇳",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1e7_1f1f3"
+  },
+  "BO": {
+    "name": "玻利维亚",
+    "sequence": "🇧🇴",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1e7_1f1f4"
+  },
+  "BQ": {
+    "name": "荷属加勒比区",
+    "sequence": "🇧🇶",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1F6"
+    ],
+    "filename": "emoji_u1f1e7_1f1f6"
+  },
+  "BR": {
+    "name": "巴西",
+    "sequence": "🇧🇷",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1e7_1f1f7"
+  },
+  "BS": {
+    "name": "巴哈马",
+    "sequence": "🇧🇸",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1e7_1f1f8"
+  },
+  "BT": {
+    "name": "不丹",
+    "sequence": "🇧🇹",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1e7_1f1f9"
+  },
+  "BV": {
+    "name": "布韦岛",
+    "sequence": "🇧🇻",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1FB"
+    ],
+    "filename": "emoji_u1f1e7_1f1fb"
+  },
+  "BW": {
+    "name": "博茨瓦纳",
+    "sequence": "🇧🇼",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1e7_1f1fc"
+  },
+  "BY": {
+    "name": "白俄罗斯",
+    "sequence": "🇧🇾",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1FE"
+    ],
+    "filename": "emoji_u1f1e7_1f1fe"
+  },
+  "BZ": {
+    "name": "伯利兹",
+    "sequence": "🇧🇿",
+    "codepoints": [
+      "U+1F1E7",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1e7_1f1ff"
+  },
+  "CA": {
+    "name": "加拿大",
+    "sequence": "🇨🇦",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1e8_1f1e6"
+  },
+  "CC": {
+    "name": "科科斯群岛",
+    "sequence": "🇨🇨",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1e8_1f1e8"
+  },
+  "CD": {
+    "name": "刚果（金）",
+    "sequence": "🇨🇩",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1E9"
+    ],
+    "filename": "emoji_u1f1e8_1f1e9"
+  },
+  "CF": {
+    "name": "中非共和国",
+    "sequence": "🇨🇫",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1EB"
+    ],
+    "filename": "emoji_u1f1e8_1f1eb"
+  },
+  "CG": {
+    "name": "刚果（布）",
+    "sequence": "🇨🇬",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1e8_1f1ec"
+  },
+  "CH": {
+    "name": "瑞士",
+    "sequence": "🇨🇭",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1ED"
+    ],
+    "filename": "emoji_u1f1e8_1f1ed"
+  },
+  "CI": {
+    "name": "科特迪瓦",
+    "sequence": "🇨🇮",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1e8_1f1ee"
+  },
+  "CK": {
+    "name": "库克群岛",
+    "sequence": "🇨🇰",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1e8_1f1f0"
+  },
+  "CL": {
+    "name": "智利",
+    "sequence": "🇨🇱",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1e8_1f1f1"
+  },
+  "CM": {
+    "name": "喀麦隆",
+    "sequence": "🇨🇲",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1e8_1f1f2"
+  },
+  "CN": {
+    "name": "中国",
+    "sequence": "🇨🇳",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1e8_1f1f3"
+  },
+  "CO": {
+    "name": "哥伦比亚",
+    "sequence": "🇨🇴",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1e8_1f1f4"
+  },
+  "CP": {
+    "name": "克利珀顿岛",
+    "sequence": "🇨🇵",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1F5"
+    ],
+    "filename": "emoji_u1f1e8_1f1f5"
+  },
+  "CQ": {
+    "name": "萨克岛",
+    "sequence": "🇨🇶",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1F6"
+    ],
+    "filename": "emoji_u1f1e8_1f1f6"
+  },
+  "CR": {
+    "name": "哥斯达黎加",
+    "sequence": "🇨🇷",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1e8_1f1f7"
+  },
+  "CU": {
+    "name": "古巴",
+    "sequence": "🇨🇺",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1e8_1f1fa"
+  },
+  "CV": {
+    "name": "佛得角",
+    "sequence": "🇨🇻",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1FB"
+    ],
+    "filename": "emoji_u1f1e8_1f1fb"
+  },
+  "CW": {
+    "name": "库拉索",
+    "sequence": "🇨🇼",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1e8_1f1fc"
+  },
+  "CX": {
+    "name": "圣诞岛",
+    "sequence": "🇨🇽",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1FD"
+    ],
+    "filename": "emoji_u1f1e8_1f1fd"
+  },
+  "CY": {
+    "name": "塞浦路斯",
+    "sequence": "🇨🇾",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1FE"
+    ],
+    "filename": "emoji_u1f1e8_1f1fe"
+  },
+  "CZ": {
+    "name": "捷克",
+    "sequence": "🇨🇿",
+    "codepoints": [
+      "U+1F1E8",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1e8_1f1ff"
+  },
+  "DE": {
+    "name": "德国",
+    "sequence": "🇩🇪",
+    "codepoints": [
+      "U+1F1E9",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1e9_1f1ea"
+  },
+  "DG": {
+    "name": "迪戈加西亚岛",
+    "sequence": "🇩🇬",
+    "codepoints": [
+      "U+1F1E9",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1e9_1f1ec"
+  },
+  "DJ": {
+    "name": "吉布提",
+    "sequence": "🇩🇯",
+    "codepoints": [
+      "U+1F1E9",
+      "U+1F1EF"
+    ],
+    "filename": "emoji_u1f1e9_1f1ef"
+  },
+  "DK": {
+    "name": "丹麦",
+    "sequence": "🇩🇰",
+    "codepoints": [
+      "U+1F1E9",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1e9_1f1f0"
+  },
+  "DM": {
+    "name": "多米尼克",
+    "sequence": "🇩🇲",
+    "codepoints": [
+      "U+1F1E9",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1e9_1f1f2"
+  },
+  "DO": {
+    "name": "多米尼加共和国",
+    "sequence": "🇩🇴",
+    "codepoints": [
+      "U+1F1E9",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1e9_1f1f4"
+  },
+  "DZ": {
+    "name": "阿尔及利亚",
+    "sequence": "🇩🇿",
+    "codepoints": [
+      "U+1F1E9",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1e9_1f1ff"
+  },
+  "EA": {
+    "name": "休达和梅利利亚",
+    "sequence": "🇪🇦",
+    "codepoints": [
+      "U+1F1EA",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1ea_1f1e6"
+  },
+  "EC": {
+    "name": "厄瓜多尔",
+    "sequence": "🇪🇨",
+    "codepoints": [
+      "U+1F1EA",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1ea_1f1e8"
+  },
+  "EE": {
+    "name": "爱沙尼亚",
+    "sequence": "🇪🇪",
+    "codepoints": [
+      "U+1F1EA",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1ea_1f1ea"
+  },
+  "EG": {
+    "name": "埃及",
+    "sequence": "🇪🇬",
+    "codepoints": [
+      "U+1F1EA",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1ea_1f1ec"
+  },
+  "EH": {
+    "name": "西撒哈拉",
+    "sequence": "🇪🇭",
+    "codepoints": [
+      "U+1F1EA",
+      "U+1F1ED"
+    ],
+    "filename": "emoji_u1f1ea_1f1ed"
+  },
+  "ER": {
+    "name": "厄立特里亚",
+    "sequence": "🇪🇷",
+    "codepoints": [
+      "U+1F1EA",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1ea_1f1f7"
+  },
+  "ES": {
+    "name": "西班牙",
+    "sequence": "🇪🇸",
+    "codepoints": [
+      "U+1F1EA",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1ea_1f1f8"
+  },
+  "ET": {
+    "name": "埃塞俄比亚",
+    "sequence": "🇪🇹",
+    "codepoints": [
+      "U+1F1EA",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1ea_1f1f9"
+  },
+  "EU": {
+    "name": "欧盟",
+    "sequence": "🇪🇺",
+    "codepoints": [
+      "U+1F1EA",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1ea_1f1fa"
+  },
+  "FI": {
+    "name": "芬兰",
+    "sequence": "🇫🇮",
+    "codepoints": [
+      "U+1F1EB",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1eb_1f1ee"
+  },
+  "FJ": {
+    "name": "斐济",
+    "sequence": "🇫🇯",
+    "codepoints": [
+      "U+1F1EB",
+      "U+1F1EF"
+    ],
+    "filename": "emoji_u1f1eb_1f1ef"
+  },
+  "FK": {
+    "name": "福克兰群岛",
+    "sequence": "🇫🇰",
+    "codepoints": [
+      "U+1F1EB",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1eb_1f1f0"
+  },
+  "FM": {
+    "name": "密克罗尼西亚",
+    "sequence": "🇫🇲",
+    "codepoints": [
+      "U+1F1EB",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1eb_1f1f2"
+  },
+  "FO": {
+    "name": "法罗群岛",
+    "sequence": "🇫🇴",
+    "codepoints": [
+      "U+1F1EB",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1eb_1f1f4"
+  },
+  "FR": {
+    "name": "法国",
+    "sequence": "🇫🇷",
+    "codepoints": [
+      "U+1F1EB",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1eb_1f1f7"
+  },
+  "GA": {
+    "name": "加蓬",
+    "sequence": "🇬🇦",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1ec_1f1e6"
+  },
+  "GB": {
+    "name": "英国",
+    "sequence": "🇬🇧",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1E7"
+    ],
+    "filename": "emoji_u1f1ec_1f1e7"
+  },
+  "GD": {
+    "name": "格林纳达",
+    "sequence": "🇬🇩",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1E9"
+    ],
+    "filename": "emoji_u1f1ec_1f1e9"
+  },
+  "GE": {
+    "name": "格鲁吉亚",
+    "sequence": "🇬🇪",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1ec_1f1ea"
+  },
+  "GF": {
+    "name": "法属圭亚那",
+    "sequence": "🇬🇫",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1EB"
+    ],
+    "filename": "emoji_u1f1ec_1f1eb"
+  },
+  "GG": {
+    "name": "根西岛",
+    "sequence": "🇬🇬",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1ec_1f1ec"
+  },
+  "GH": {
+    "name": "加纳",
+    "sequence": "🇬🇭",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1ED"
+    ],
+    "filename": "emoji_u1f1ec_1f1ed"
+  },
+  "GI": {
+    "name": "直布罗陀",
+    "sequence": "🇬🇮",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1ec_1f1ee"
+  },
+  "GL": {
+    "name": "格陵兰",
+    "sequence": "🇬🇱",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1ec_1f1f1"
+  },
+  "GM": {
+    "name": "冈比亚",
+    "sequence": "🇬🇲",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1ec_1f1f2"
+  },
+  "GN": {
+    "name": "几内亚",
+    "sequence": "🇬🇳",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1ec_1f1f3"
+  },
+  "GP": {
+    "name": "瓜德罗普",
+    "sequence": "🇬🇵",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1F5"
+    ],
+    "filename": "emoji_u1f1ec_1f1f5"
+  },
+  "GQ": {
+    "name": "赤道几内亚",
+    "sequence": "🇬🇶",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1F6"
+    ],
+    "filename": "emoji_u1f1ec_1f1f6"
+  },
+  "GR": {
+    "name": "希腊",
+    "sequence": "🇬🇷",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1ec_1f1f7"
+  },
+  "GS": {
+    "name": "南乔治亚和南桑威奇群岛",
+    "sequence": "🇬🇸",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1ec_1f1f8"
+  },
+  "GT": {
+    "name": "危地马拉",
+    "sequence": "🇬🇹",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1ec_1f1f9"
+  },
+  "GU": {
+    "name": "关岛",
+    "sequence": "🇬🇺",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1ec_1f1fa"
+  },
+  "GW": {
+    "name": "几内亚比绍",
+    "sequence": "🇬🇼",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1ec_1f1fc"
+  },
+  "GY": {
+    "name": "圭亚那",
+    "sequence": "🇬🇾",
+    "codepoints": [
+      "U+1F1EC",
+      "U+1F1FE"
+    ],
+    "filename": "emoji_u1f1ec_1f1fe"
+  },
+  "HK": {
+    "name": "中国香港",
+    "sequence": "🇭🇰",
+    "codepoints": [
+      "U+1F1ED",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1ed_1f1f0"
+  },
+  "HM": {
+    "name": "赫德岛和麦克唐纳群岛",
+    "sequence": "🇭🇲",
+    "codepoints": [
+      "U+1F1ED",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1ed_1f1f2"
+  },
+  "HN": {
+    "name": "洪都拉斯",
+    "sequence": "🇭🇳",
+    "codepoints": [
+      "U+1F1ED",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1ed_1f1f3"
+  },
+  "HR": {
+    "name": "克罗地亚",
+    "sequence": "🇭🇷",
+    "codepoints": [
+      "U+1F1ED",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1ed_1f1f7"
+  },
+  "HT": {
+    "name": "海地",
+    "sequence": "🇭🇹",
+    "codepoints": [
+      "U+1F1ED",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1ed_1f1f9"
+  },
+  "HU": {
+    "name": "匈牙利",
+    "sequence": "🇭🇺",
+    "codepoints": [
+      "U+1F1ED",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1ed_1f1fa"
+  },
+  "IC": {
+    "name": "加那利群岛",
+    "sequence": "🇮🇨",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1ee_1f1e8"
+  },
+  "ID": {
+    "name": "印度尼西亚",
+    "sequence": "🇮🇩",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1E9"
+    ],
+    "filename": "emoji_u1f1ee_1f1e9"
+  },
+  "IE": {
+    "name": "爱尔兰",
+    "sequence": "🇮🇪",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1ee_1f1ea"
+  },
+  "IL": {
+    "name": "以色列",
+    "sequence": "🇮🇱",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1ee_1f1f1"
+  },
+  "IM": {
+    "name": "马恩岛",
+    "sequence": "🇮🇲",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1ee_1f1f2"
+  },
+  "IN": {
+    "name": "印度",
+    "sequence": "🇮🇳",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1ee_1f1f3"
+  },
+  "IO": {
+    "name": "英属印度洋领地",
+    "sequence": "🇮🇴",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1ee_1f1f4"
+  },
+  "IQ": {
+    "name": "伊拉克",
+    "sequence": "🇮🇶",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1F6"
+    ],
+    "filename": "emoji_u1f1ee_1f1f6"
+  },
+  "IR": {
+    "name": "伊朗",
+    "sequence": "🇮🇷",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1ee_1f1f7"
+  },
+  "IS": {
+    "name": "冰岛",
+    "sequence": "🇮🇸",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1ee_1f1f8"
+  },
+  "IT": {
+    "name": "意大利",
+    "sequence": "🇮🇹",
+    "codepoints": [
+      "U+1F1EE",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1ee_1f1f9"
+  },
+  "JE": {
+    "name": "泽西岛",
+    "sequence": "🇯🇪",
+    "codepoints": [
+      "U+1F1EF",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1ef_1f1ea"
+  },
+  "JM": {
+    "name": "牙买加",
+    "sequence": "🇯🇲",
+    "codepoints": [
+      "U+1F1EF",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1ef_1f1f2"
+  },
+  "JO": {
+    "name": "约旦",
+    "sequence": "🇯🇴",
+    "codepoints": [
+      "U+1F1EF",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1ef_1f1f4"
+  },
+  "JP": {
+    "name": "日本",
+    "sequence": "🇯🇵",
+    "codepoints": [
+      "U+1F1EF",
+      "U+1F1F5"
+    ],
+    "filename": "emoji_u1f1ef_1f1f5"
+  },
+  "KE": {
+    "name": "肯尼亚",
+    "sequence": "🇰🇪",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1f0_1f1ea"
+  },
+  "KG": {
+    "name": "吉尔吉斯斯坦",
+    "sequence": "🇰🇬",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1f0_1f1ec"
+  },
+  "KH": {
+    "name": "柬埔寨",
+    "sequence": "🇰🇭",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1ED"
+    ],
+    "filename": "emoji_u1f1f0_1f1ed"
+  },
+  "KI": {
+    "name": "基里巴斯",
+    "sequence": "🇰🇮",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1f0_1f1ee"
+  },
+  "KM": {
+    "name": "科摩罗",
+    "sequence": "🇰🇲",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1f0_1f1f2"
+  },
+  "KN": {
+    "name": "圣基茨和尼维斯",
+    "sequence": "🇰🇳",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1f0_1f1f3"
+  },
+  "KP": {
+    "name": "朝鲜",
+    "sequence": "🇰🇵",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1F5"
+    ],
+    "filename": "emoji_u1f1f0_1f1f5"
+  },
+  "KR": {
+    "name": "韩国",
+    "sequence": "🇰🇷",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1f0_1f1f7"
+  },
+  "KW": {
+    "name": "科威特",
+    "sequence": "🇰🇼",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1f0_1f1fc"
+  },
+  "KY": {
+    "name": "开曼群岛",
+    "sequence": "🇰🇾",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1FE"
+    ],
+    "filename": "emoji_u1f1f0_1f1fe"
+  },
+  "KZ": {
+    "name": "哈萨克斯坦",
+    "sequence": "🇰🇿",
+    "codepoints": [
+      "U+1F1F0",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1f0_1f1ff"
+  },
+  "LA": {
+    "name": "老挝",
+    "sequence": "🇱🇦",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1f1_1f1e6"
+  },
+  "LB": {
+    "name": "黎巴嫩",
+    "sequence": "🇱🇧",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1E7"
+    ],
+    "filename": "emoji_u1f1f1_1f1e7"
+  },
+  "LC": {
+    "name": "圣卢西亚",
+    "sequence": "🇱🇨",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1f1_1f1e8"
+  },
+  "LI": {
+    "name": "列支敦士登",
+    "sequence": "🇱🇮",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1f1_1f1ee"
+  },
+  "LK": {
+    "name": "斯里兰卡",
+    "sequence": "🇱🇰",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1f1_1f1f0"
+  },
+  "LR": {
+    "name": "利比里亚",
+    "sequence": "🇱🇷",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1f1_1f1f7"
+  },
+  "LS": {
+    "name": "莱索托",
+    "sequence": "🇱🇸",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1f1_1f1f8"
+  },
+  "LT": {
+    "name": "立陶宛",
+    "sequence": "🇱🇹",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1f1_1f1f9"
+  },
+  "LU": {
+    "name": "卢森堡",
+    "sequence": "🇱🇺",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1f1_1f1fa"
+  },
+  "LV": {
+    "name": "拉脱维亚",
+    "sequence": "🇱🇻",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1FB"
+    ],
+    "filename": "emoji_u1f1f1_1f1fb"
+  },
+  "LY": {
+    "name": "利比亚",
+    "sequence": "🇱🇾",
+    "codepoints": [
+      "U+1F1F1",
+      "U+1F1FE"
+    ],
+    "filename": "emoji_u1f1f1_1f1fe"
+  },
+  "MA": {
+    "name": "摩洛哥",
+    "sequence": "🇲🇦",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1f2_1f1e6"
+  },
+  "MC": {
+    "name": "摩纳哥",
+    "sequence": "🇲🇨",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1f2_1f1e8"
+  },
+  "MD": {
+    "name": "摩尔多瓦",
+    "sequence": "🇲🇩",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1E9"
+    ],
+    "filename": "emoji_u1f1f2_1f1e9"
+  },
+  "ME": {
+    "name": "黑山",
+    "sequence": "🇲🇪",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1f2_1f1ea"
+  },
+  "MF": {
+    "name": "法属圣马丁",
+    "sequence": "🇲🇫",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1EB"
+    ],
+    "filename": "emoji_u1f1f2_1f1eb"
+  },
+  "MG": {
+    "name": "马达加斯加",
+    "sequence": "🇲🇬",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1f2_1f1ec"
+  },
+  "MH": {
+    "name": "马绍尔群岛",
+    "sequence": "🇲🇭",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1ED"
+    ],
+    "filename": "emoji_u1f1f2_1f1ed"
+  },
+  "MK": {
+    "name": "北马其顿",
+    "sequence": "🇲🇰",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1f2_1f1f0"
+  },
+  "ML": {
+    "name": "马里",
+    "sequence": "🇲🇱",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1f2_1f1f1"
+  },
+  "MM": {
+    "name": "缅甸",
+    "sequence": "🇲🇲",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1f2_1f1f2"
+  },
+  "MN": {
+    "name": "蒙古",
+    "sequence": "🇲🇳",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1f2_1f1f3"
+  },
+  "MO": {
+    "name": "中国澳门",
+    "sequence": "🇲🇴",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1f2_1f1f4"
+  },
+  "MP": {
+    "name": "北马里亚纳群岛",
+    "sequence": "🇲🇵",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F5"
+    ],
+    "filename": "emoji_u1f1f2_1f1f5"
+  },
+  "MQ": {
+    "name": "马提尼克",
+    "sequence": "🇲🇶",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F6"
+    ],
+    "filename": "emoji_u1f1f2_1f1f6"
+  },
+  "MR": {
+    "name": "毛里塔尼亚",
+    "sequence": "🇲🇷",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1f2_1f1f7"
+  },
+  "MS": {
+    "name": "蒙特塞拉特",
+    "sequence": "🇲🇸",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1f2_1f1f8"
+  },
+  "MT": {
+    "name": "马耳他",
+    "sequence": "🇲🇹",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1f2_1f1f9"
+  },
+  "MU": {
+    "name": "毛里求斯",
+    "sequence": "🇲🇺",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1f2_1f1fa"
+  },
+  "MV": {
+    "name": "马尔代夫",
+    "sequence": "🇲🇻",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1FB"
+    ],
+    "filename": "emoji_u1f1f2_1f1fb"
+  },
+  "MW": {
+    "name": "马拉维",
+    "sequence": "🇲🇼",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1f2_1f1fc"
+  },
+  "MX": {
+    "name": "墨西哥",
+    "sequence": "🇲🇽",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1FD"
+    ],
+    "filename": "emoji_u1f1f2_1f1fd"
+  },
+  "MY": {
+    "name": "马来西亚",
+    "sequence": "🇲🇾",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1FE"
+    ],
+    "filename": "emoji_u1f1f2_1f1fe"
+  },
+  "MZ": {
+    "name": "莫桑比克",
+    "sequence": "🇲🇿",
+    "codepoints": [
+      "U+1F1F2",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1f2_1f1ff"
+  },
+  "NA": {
+    "name": "纳米比亚",
+    "sequence": "🇳🇦",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1f3_1f1e6"
+  },
+  "NC": {
+    "name": "新喀里多尼亚",
+    "sequence": "🇳🇨",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1f3_1f1e8"
+  },
+  "NE": {
+    "name": "尼日尔",
+    "sequence": "🇳🇪",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1f3_1f1ea"
+  },
+  "NF": {
+    "name": "诺福克岛",
+    "sequence": "🇳🇫",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1EB"
+    ],
+    "filename": "emoji_u1f1f3_1f1eb"
+  },
+  "NG": {
+    "name": "尼日利亚",
+    "sequence": "🇳🇬",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1f3_1f1ec"
+  },
+  "NI": {
+    "name": "尼加拉瓜",
+    "sequence": "🇳🇮",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1f3_1f1ee"
+  },
+  "NL": {
+    "name": "荷兰",
+    "sequence": "🇳🇱",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1f3_1f1f1"
+  },
+  "NO": {
+    "name": "挪威",
+    "sequence": "🇳🇴",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1f3_1f1f4"
+  },
+  "NP": {
+    "name": "尼泊尔",
+    "sequence": "🇳🇵",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1F5"
+    ],
+    "filename": "emoji_u1f1f3_1f1f5"
+  },
+  "NR": {
+    "name": "瑙鲁",
+    "sequence": "🇳🇷",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1f3_1f1f7"
+  },
+  "NU": {
+    "name": "纽埃",
+    "sequence": "🇳🇺",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1f3_1f1fa"
+  },
+  "NZ": {
+    "name": "新西兰",
+    "sequence": "🇳🇿",
+    "codepoints": [
+      "U+1F1F3",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1f3_1f1ff"
+  },
+  "OM": {
+    "name": "阿曼",
+    "sequence": "🇴🇲",
+    "codepoints": [
+      "U+1F1F4",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1f4_1f1f2"
+  },
+  "PA": {
+    "name": "巴拿马",
+    "sequence": "🇵🇦",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1f5_1f1e6"
+  },
+  "PE": {
+    "name": "秘鲁",
+    "sequence": "🇵🇪",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1f5_1f1ea"
+  },
+  "PF": {
+    "name": "法属波利尼西亚",
+    "sequence": "🇵🇫",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1EB"
+    ],
+    "filename": "emoji_u1f1f5_1f1eb"
+  },
+  "PG": {
+    "name": "巴布亚新几内亚",
+    "sequence": "🇵🇬",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1f5_1f1ec"
+  },
+  "PH": {
+    "name": "菲律宾",
+    "sequence": "🇵🇭",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1ED"
+    ],
+    "filename": "emoji_u1f1f5_1f1ed"
+  },
+  "PK": {
+    "name": "巴基斯坦",
+    "sequence": "🇵🇰",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1f5_1f1f0"
+  },
+  "PL": {
+    "name": "波兰",
+    "sequence": "🇵🇱",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1f5_1f1f1"
+  },
+  "PM": {
+    "name": "圣皮埃尔和密克隆",
+    "sequence": "🇵🇲",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1f5_1f1f2"
+  },
+  "PN": {
+    "name": "皮特凯恩群岛",
+    "sequence": "🇵🇳",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1f5_1f1f3"
+  },
+  "PR": {
+    "name": "波多黎各",
+    "sequence": "🇵🇷",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1f5_1f1f7"
+  },
+  "PS": {
+    "name": "巴勒斯坦",
+    "sequence": "🇵🇸",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1f5_1f1f8"
+  },
+  "PT": {
+    "name": "葡萄牙",
+    "sequence": "🇵🇹",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1f5_1f1f9"
+  },
+  "PW": {
+    "name": "帕劳",
+    "sequence": "🇵🇼",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1f5_1f1fc"
+  },
+  "PY": {
+    "name": "巴拉圭",
+    "sequence": "🇵🇾",
+    "codepoints": [
+      "U+1F1F5",
+      "U+1F1FE"
+    ],
+    "filename": "emoji_u1f1f5_1f1fe"
+  },
+  "QA": {
+    "name": "卡塔尔",
+    "sequence": "🇶🇦",
+    "codepoints": [
+      "U+1F1F6",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1f6_1f1e6"
+  },
+  "RE": {
+    "name": "留尼汪",
+    "sequence": "🇷🇪",
+    "codepoints": [
+      "U+1F1F7",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1f7_1f1ea"
+  },
+  "RO": {
+    "name": "罗马尼亚",
+    "sequence": "🇷🇴",
+    "codepoints": [
+      "U+1F1F7",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1f7_1f1f4"
+  },
+  "RS": {
+    "name": "塞尔维亚",
+    "sequence": "🇷🇸",
+    "codepoints": [
+      "U+1F1F7",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1f7_1f1f8"
+  },
+  "RU": {
+    "name": "俄罗斯",
+    "sequence": "🇷🇺",
+    "codepoints": [
+      "U+1F1F7",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1f7_1f1fa"
+  },
+  "RW": {
+    "name": "卢旺达",
+    "sequence": "🇷🇼",
+    "codepoints": [
+      "U+1F1F7",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1f7_1f1fc"
+  },
+  "SA": {
+    "name": "沙特阿拉伯",
+    "sequence": "🇸🇦",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1f8_1f1e6"
+  },
+  "SB": {
+    "name": "所罗门群岛",
+    "sequence": "🇸🇧",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1E7"
+    ],
+    "filename": "emoji_u1f1f8_1f1e7"
+  },
+  "SC": {
+    "name": "塞舌尔",
+    "sequence": "🇸🇨",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1f8_1f1e8"
+  },
+  "SD": {
+    "name": "苏丹",
+    "sequence": "🇸🇩",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1E9"
+    ],
+    "filename": "emoji_u1f1f8_1f1e9"
+  },
+  "SE": {
+    "name": "瑞典",
+    "sequence": "🇸🇪",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1f8_1f1ea"
+  },
+  "SG": {
+    "name": "新加坡",
+    "sequence": "🇸🇬",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1f8_1f1ec"
+  },
+  "SH": {
+    "name": "圣赫勒拿",
+    "sequence": "🇸🇭",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1ED"
+    ],
+    "filename": "emoji_u1f1f8_1f1ed"
+  },
+  "SI": {
+    "name": "斯洛文尼亚",
+    "sequence": "🇸🇮",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1f8_1f1ee"
+  },
+  "SJ": {
+    "name": "斯瓦尔巴和扬马延",
+    "sequence": "🇸🇯",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1EF"
+    ],
+    "filename": "emoji_u1f1f8_1f1ef"
+  },
+  "SK": {
+    "name": "斯洛伐克",
+    "sequence": "🇸🇰",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1f8_1f1f0"
+  },
+  "SL": {
+    "name": "塞拉利昂",
+    "sequence": "🇸🇱",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1f8_1f1f1"
+  },
+  "SM": {
+    "name": "圣马力诺",
+    "sequence": "🇸🇲",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1f8_1f1f2"
+  },
+  "SN": {
+    "name": "塞内加尔",
+    "sequence": "🇸🇳",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1f8_1f1f3"
+  },
+  "SO": {
+    "name": "索马里",
+    "sequence": "🇸🇴",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1f8_1f1f4"
+  },
+  "SR": {
+    "name": "苏里南",
+    "sequence": "🇸🇷",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1f8_1f1f7"
+  },
+  "SS": {
+    "name": "南苏丹",
+    "sequence": "🇸🇸",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1f8_1f1f8"
+  },
+  "ST": {
+    "name": "圣多美和普林西比",
+    "sequence": "🇸🇹",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1f8_1f1f9"
+  },
+  "SV": {
+    "name": "萨尔瓦多",
+    "sequence": "🇸🇻",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1FB"
+    ],
+    "filename": "emoji_u1f1f8_1f1fb"
+  },
+  "SX": {
+    "name": "荷属圣马丁",
+    "sequence": "🇸🇽",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1FD"
+    ],
+    "filename": "emoji_u1f1f8_1f1fd"
+  },
+  "SY": {
+    "name": "叙利亚",
+    "sequence": "🇸🇾",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1FE"
+    ],
+    "filename": "emoji_u1f1f8_1f1fe"
+  },
+  "SZ": {
+    "name": "斯威士兰",
+    "sequence": "🇸🇿",
+    "codepoints": [
+      "U+1F1F8",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1f8_1f1ff"
+  },
+  "TA": {
+    "name": "特里斯坦-达库尼亚",
+    "sequence": "🇹🇦",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1f9_1f1e6"
+  },
+  "TC": {
+    "name": "特克斯和凯科斯群岛",
+    "sequence": "🇹🇨",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1f9_1f1e8"
+  },
+  "TD": {
+    "name": "乍得",
+    "sequence": "🇹🇩",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1E9"
+    ],
+    "filename": "emoji_u1f1f9_1f1e9"
+  },
+  "TF": {
+    "name": "法属南部领地",
+    "sequence": "🇹🇫",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1EB"
+    ],
+    "filename": "emoji_u1f1f9_1f1eb"
+  },
+  "TG": {
+    "name": "多哥",
+    "sequence": "🇹🇬",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1f9_1f1ec"
+  },
+  "TH": {
+    "name": "泰国",
+    "sequence": "🇹🇭",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1ED"
+    ],
+    "filename": "emoji_u1f1f9_1f1ed"
+  },
+  "TJ": {
+    "name": "塔吉克斯坦",
+    "sequence": "🇹🇯",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1EF"
+    ],
+    "filename": "emoji_u1f1f9_1f1ef"
+  },
+  "TK": {
+    "name": "托克劳",
+    "sequence": "🇹🇰",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1f9_1f1f0"
+  },
+  "TL": {
+    "name": "东帝汶",
+    "sequence": "🇹🇱",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1F1"
+    ],
+    "filename": "emoji_u1f1f9_1f1f1"
+  },
+  "TM": {
+    "name": "土库曼斯坦",
+    "sequence": "🇹🇲",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1f9_1f1f2"
+  },
+  "TN": {
+    "name": "突尼斯",
+    "sequence": "🇹🇳",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1f9_1f1f3"
+  },
+  "TO": {
+    "name": "汤加",
+    "sequence": "🇹🇴",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1F4"
+    ],
+    "filename": "emoji_u1f1f9_1f1f4"
+  },
+  "TR": {
+    "name": "土耳其",
+    "sequence": "🇹🇷",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1F7"
+    ],
+    "filename": "emoji_u1f1f9_1f1f7"
+  },
+  "TT": {
+    "name": "特立尼达和多巴哥",
+    "sequence": "🇹🇹",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1f9_1f1f9"
+  },
+  "TV": {
+    "name": "图瓦卢",
+    "sequence": "🇹🇻",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1FB"
+    ],
+    "filename": "emoji_u1f1f9_1f1fb"
+  },
+  "TW": {
+    "name": "台湾",
+    "sequence": "🇹🇼",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1f9_1f1fc"
+  },
+  "TZ": {
+    "name": "坦桑尼亚",
+    "sequence": "🇹🇿",
+    "codepoints": [
+      "U+1F1F9",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1f9_1f1ff"
+  },
+  "UA": {
+    "name": "乌克兰",
+    "sequence": "🇺🇦",
+    "codepoints": [
+      "U+1F1FA",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1fa_1f1e6"
+  },
+  "UG": {
+    "name": "乌干达",
+    "sequence": "🇺🇬",
+    "codepoints": [
+      "U+1F1FA",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1fa_1f1ec"
+  },
+  "UM": {
+    "name": "美国本土外小岛屿",
+    "sequence": "🇺🇲",
+    "codepoints": [
+      "U+1F1FA",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1fa_1f1f2"
+  },
+  "UN": {
+    "name": "联合国",
+    "sequence": "🇺🇳",
+    "codepoints": [
+      "U+1F1FA",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1fa_1f1f3"
+  },
+  "US": {
+    "name": "美国",
+    "sequence": "🇺🇸",
+    "codepoints": [
+      "U+1F1FA",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1fa_1f1f8"
+  },
+  "UY": {
+    "name": "乌拉圭",
+    "sequence": "🇺🇾",
+    "codepoints": [
+      "U+1F1FA",
+      "U+1F1FE"
+    ],
+    "filename": "emoji_u1f1fa_1f1fe"
+  },
+  "UZ": {
+    "name": "乌兹别克斯坦",
+    "sequence": "🇺🇿",
+    "codepoints": [
+      "U+1F1FA",
+      "U+1F1FF"
+    ],
+    "filename": "emoji_u1f1fa_1f1ff"
+  },
+  "VA": {
+    "name": "梵蒂冈",
+    "sequence": "🇻🇦",
+    "codepoints": [
+      "U+1F1FB",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1fb_1f1e6"
+  },
+  "VC": {
+    "name": "圣文森特和格林纳丁斯",
+    "sequence": "🇻🇨",
+    "codepoints": [
+      "U+1F1FB",
+      "U+1F1E8"
+    ],
+    "filename": "emoji_u1f1fb_1f1e8"
+  },
+  "VE": {
+    "name": "委内瑞拉",
+    "sequence": "🇻🇪",
+    "codepoints": [
+      "U+1F1FB",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1fb_1f1ea"
+  },
+  "VG": {
+    "name": "英属维尔京群岛",
+    "sequence": "🇻🇬",
+    "codepoints": [
+      "U+1F1FB",
+      "U+1F1EC"
+    ],
+    "filename": "emoji_u1f1fb_1f1ec"
+  },
+  "VI": {
+    "name": "美属维尔京群岛",
+    "sequence": "🇻🇮",
+    "codepoints": [
+      "U+1F1FB",
+      "U+1F1EE"
+    ],
+    "filename": "emoji_u1f1fb_1f1ee"
+  },
+  "VN": {
+    "name": "越南",
+    "sequence": "🇻🇳",
+    "codepoints": [
+      "U+1F1FB",
+      "U+1F1F3"
+    ],
+    "filename": "emoji_u1f1fb_1f1f3"
+  },
+  "VU": {
+    "name": "瓦努阿图",
+    "sequence": "🇻🇺",
+    "codepoints": [
+      "U+1F1FB",
+      "U+1F1FA"
+    ],
+    "filename": "emoji_u1f1fb_1f1fa"
+  },
+  "WF": {
+    "name": "瓦利斯和富图纳",
+    "sequence": "🇼🇫",
+    "codepoints": [
+      "U+1F1FC",
+      "U+1F1EB"
+    ],
+    "filename": "emoji_u1f1fc_1f1eb"
+  },
+  "WS": {
+    "name": "萨摩亚",
+    "sequence": "🇼🇸",
+    "codepoints": [
+      "U+1F1FC",
+      "U+1F1F8"
+    ],
+    "filename": "emoji_u1f1fc_1f1f8"
+  },
+  "XK": {
+    "name": "科索沃",
+    "sequence": "🇽🇰",
+    "codepoints": [
+      "U+1F1FD",
+      "U+1F1F0"
+    ],
+    "filename": "emoji_u1f1fd_1f1f0"
+  },
+  "YE": {
+    "name": "也门",
+    "sequence": "🇾🇪",
+    "codepoints": [
+      "U+1F1FE",
+      "U+1F1EA"
+    ],
+    "filename": "emoji_u1f1fe_1f1ea"
+  },
+  "YT": {
+    "name": "马约特",
+    "sequence": "🇾🇹",
+    "codepoints": [
+      "U+1F1FE",
+      "U+1F1F9"
+    ],
+    "filename": "emoji_u1f1fe_1f1f9"
+  },
+  "ZA": {
+    "name": "南非",
+    "sequence": "🇿🇦",
+    "codepoints": [
+      "U+1F1FF",
+      "U+1F1E6"
+    ],
+    "filename": "emoji_u1f1ff_1f1e6"
+  },
+  "ZM": {
+    "name": "赞比亚",
+    "sequence": "🇿🇲",
+    "codepoints": [
+      "U+1F1FF",
+      "U+1F1F2"
+    ],
+    "filename": "emoji_u1f1ff_1f1f2"
+  },
+  "ZW": {
+    "name": "津巴布韦",
+    "sequence": "🇿🇼",
+    "codepoints": [
+      "U+1F1FF",
+      "U+1F1FC"
+    ],
+    "filename": "emoji_u1f1ff_1f1fc"
+  },
+  "GB-ENG": {
+    "name": "英格兰",
+    "sequence": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    "codepoints": [
+      "U+1F3F4",
+      "U+E0067",
+      "U+E0062",
+      "U+E0065",
+      "U+E006E",
+      "U+E0067",
+      "U+E007F"
+    ],
+    "filename": "emoji_u1f3f4_e0067_e0062_e0065_e006e_e0067_e007f"
+  },
+  "GB-SCT": {
+    "name": "苏格兰",
+    "sequence": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+    "codepoints": [
+      "U+1F3F4",
+      "U+E0067",
+      "U+E0062",
+      "U+E0073",
+      "U+E0063",
+      "U+E0074",
+      "U+E007F"
+    ],
+    "filename": "emoji_u1f3f4_e0067_e0062_e0073_e0063_e0074_e007f"
+  },
+  "GB-WLS": {
+    "name": "威尔士",
+    "sequence": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+    "codepoints": [
+      "U+1F3F4",
+      "U+E0067",
+      "U+E0062",
+      "U+E0077",
+      "U+E006C",
+      "U+E0073",
+      "U+E007F"
+    ],
+    "filename": "emoji_u1f3f4_e0067_e0062_e0077_e006c_e0073_e007f"
+  }
+}
