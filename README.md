@@ -2,7 +2,9 @@
 
 262 flag emoji in a Fluent-inspired style, available as Color SVGs and transparent 3D PNGs.
 
-![England](dist/png_3d/gb-eng.png) ![Scotland](dist/png_3d/gb-sct.png) ![Wales](dist/png_3d/gb-wls.png)
+![United Kingdom](dist/png_3d/gb.png) ![European Union](dist/png_3d/eu.png)
+
+**[Preview All 262 Flags →](dist/PREVIEW.md)**
 
 ## Assets
 
@@ -10,7 +12,7 @@
 
 The collection covers 259 regional indicator pairs and the three subdivision tag sequences for England, Scotland and Wales. [mapping.json](mapping.json) lists the emoji, code points and Unicode filename stem for each flag. The sequences match the flag and tag entries in [Unicode Emoji 18.0](https://www.unicode.org/Public/emoji/latest/emoji-sequences.txt).
 
-Use lowercase codes such as `cn.svg`, `cn.png` or `gb-wls.svg`. Each SVG also has a Unicode filename alias, such as `emoji_u1f1e8_1f1f3.svg`. Open [the offline preview](dist/preview.html) from a local checkout to compare both styles at 24, 32 and 128 px.
+Use lowercase codes such as `cn.svg`, `cn.png` or `gb-wls.svg`. Each SVG also has a Unicode filename alias, such as `emoji_u1f1e8_1f1f3.svg`. Browse the [full Markdown preview](dist/PREVIEW.md) directly on GitHub (or open [dist/preview.html](dist/preview.html) locally) to compare both styles at 24, 32 and 128 px.
 
 ## Build
 
@@ -32,7 +34,7 @@ Flag artwork by **Twitter, Inc. and other Twemoji contributors**, maintained by 
 
 FluentFlags adapts the palette, corners, proportions, stripes and emblem placement, and adds vector highlights and 3D edge shading. The designs follow the pinned source artwork, including simplified details such as the 18 decorative stars on the US flag. [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) provided the visual reference.
 
-When sharing the artwork, retain the credit, source and license links, and indicate any further changes.
+When sharing the artwork, retain the credit, source and license links, and indicate any further changes. Build scripts and code in this repository are licensed under the [MIT License](LICENSE).
 
 ## Fonts
 
@@ -58,5 +60,24 @@ python build_font.py --segoe seguiemj.ttf --output SegoeUIEmoji-FluentFlags.ttf
 ```
 
 The build keeps the source file intact and verifies all 262 flag ligatures before saving the output. Rendering in Excel also depends on whether the installed Office version shapes the sequence with the selected font. Microsoft documents the [terms for modifying and redistributing Windows fonts](https://learn.microsoft.com/en-us/typography/fonts/font-faq#redistribution-and-extended-rights).
+
+### Windows Installation
+
+1. Copy `Segoe.UI.Emoji.with.FluentFlags.ttf` (or `SegoeUIEmoji-FluentFlags.ttf`) to your Windows 10/11 PC.
+2. Right-click the `.ttf` file and select **Install for all users** *(important: regular **Install** only applies to the current user and may only take effect in Chromium browsers/Electron apps rather than system-wide UI)*. Confirm replacement if prompted.
+3. **Restart Windows** so DirectWrite and system apps reload the font cache.
+
+Alternatively, install and map `Segoe UI Emoji` non-destructively from an **Administrator PowerShell** prompt (keeping the original `C:\Windows\Fonts\seguiemj.ttf` untouched on disk):
+
+```powershell
+Copy-Item .\Segoe.UI.Emoji.with.FluentFlags.ttf "$env:WINDIR\Fonts\Segoe.UI.Emoji.with.FluentFlags.ttf" -Force
+Set-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" -Name "Segoe UI Emoji (TrueType)" -Value "Segoe.UI.Emoji.with.FluentFlags.ttf"
+```
+
+To revert to the built-in Windows font at any time, point the registry entry back to `seguiemj.ttf` in Administrator PowerShell and restart:
+
+```powershell
+Set-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" -Name "Segoe UI Emoji (TrueType)" -Value "seguiemj.ttf"
+```
 
 [Chasmical's flag-emojis-for-windows](https://github.com/Chasmical/flag-emojis-for-windows) informed the approach of placing color paints and monochrome outlines on the same ligature glyph.

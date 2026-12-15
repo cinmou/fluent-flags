@@ -211,6 +211,34 @@ def render_preview_html(versions):
 <p>旗帜图案改编自 <a href="https://github.com/jdecked/twemoji">Twemoji</a> · Twitter and contributors ·
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 调整配色、轮廓、比例和光影。AF 沿用原图的黑红绿三色旗。</p>
 """, encoding="utf-8")
+    render_preview_markdown(versions)
+
+
+def render_preview_markdown(versions):
+    headings = " | ".join(f"{VERSIONS[version][0]} (128 / 32 / 24 px)" for version in versions)
+    align = " | ".join(":---" for _ in range(len(versions) + 1))
+    rows = []
+    for code, (name, _) in FLAGS.items():
+        cells = []
+        for src in versions.values():
+            path = src(code.lower())
+            imgs = " ".join(f'<img src="{path}" width="{size}">' for size in (128, 32, 24))
+            cells.append(imgs)
+        rows.append(f"| {name} `{code}` | {' | '.join(cells)} |")
+    lines = [
+        "# FluentFlags Preview",
+        "",
+        "[← Back to README](../README.md)",
+        "",
+        f"| 旗帜 | {headings} |",
+        f"| {align} |",
+        *rows,
+        "",
+        "旗帜图案改编自 [Twemoji](https://github.com/jdecked/twemoji) · Twitter and contributors · "
+        "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 调整配色、轮廓、比例和光影。AF 沿用原图的黑红绿三色旗。",
+        "",
+    ]
+    (DIST / "PREVIEW.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def build(mode):
