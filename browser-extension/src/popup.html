@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FluentFlags</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><span class="mark">FF</span><div><h1>FluentFlags</h1><p>让网页旗帜使用你的 Fluent 风格</p></div></header>
+<label class="row"><span>启用旗帜替换</span><input id="enabled" type="checkbox"></label>
+<label class="row"><span>在当前网站启用<small id="hostname">正在读取…</small></span><input id="site" type="checkbox"></label>
+<label class="row"><span>输入框里的国家旗帜<small>保持文字可正常输入和编辑</small></span><input id="inputFlags" type="checkbox"></label>
+<label class="row"><span>替换已标注的旗帜图片<small>仅识别带旗帜 alt 的 emoji / twemoji 图片</small></span><input id="replaceImages" type="checkbox"></label>
+<p id="status" role="status"></p><div class="preview">🇨🇳 🇬🇧 🇯🇵 🇨🇭 🇳🇵</div>
+<footer>内置 262 个旗帜。其他 Emoji 保持原样。<br>无需修改系统字体；所有处理都在本机完成。<br>Firefox 内部页、商店等受保护页面无法替换。</footer>
+<script src="popup.js"></script></body></html>

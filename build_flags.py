@@ -6,6 +6,7 @@ from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 import io
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -73,10 +74,18 @@ def source_svg(code):
 def rasterize(svg, width, height):
     command = ["rsvg-convert", "--width", str(width), "--height", str(height)]
     data = svg.read_bytes() if isinstance(svg, Path) else svg.encode()
-    result = subprocess.run(command, input=data, capture_output=True)
-    if result.returncode:
-        raise RuntimeError(result.stderr.decode(errors="replace").strip())
-    with Image.open(io.BytesIO(result.stdout)) as image:
+    if shutil.which("rsvg-convert"):
+        result = subprocess.run(command, input=data, capture_output=True)
+        if result.returncode:
+            raise RuntimeError(result.stderr.decode(errors="replace").strip())
+        rendered = result.stdout
+    else:
+        try:
+            from resvg_py import svg_to_bytes
+        except ImportError as error:
+            raise RuntimeError("Install librsvg (rsvg-convert) or pip install resvg-py") from error
+        rendered = svg_to_bytes(svg_string=data.decode("utf-8"), width=width, height=height)
+    with Image.open(io.BytesIO(rendered)) as image:
         return image.convert("RGBA")
 
 

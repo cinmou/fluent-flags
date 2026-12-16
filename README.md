@@ -38,6 +38,17 @@ When sharing the artwork, retain the credit, source and license links, and indic
 
 ## Fonts
 
+### Browser extensions / 浏览器扩展
+
+Use the standalone flag font directly in **Chrome or Firefox**, without replacing
+your system font. Download the ready-to-use ZIP packages from
+[`dist/browser-extensions/`](dist/browser-extensions/) and follow the
+[installation and build guide](browser-extension/README.md). The extensions
+replace all 262 supported flag sequences, preserve ordinary text and other emoji,
+and include global/per-site switches. No store submission is required for local
+testing; unsigned Firefox packages use temporary installation and are removed
+when Firefox restarts.
+
 Build the standalone font on a machine with Python and librsvg.
 
 ```sh

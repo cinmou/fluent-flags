@@ -1,0 +1,2 @@
+08134db88e60bd1e2251be38ca6365ff66fa1d5b98edda94e36b10feaee55be0  fluentflags-chrome-1.0.0.zip
+5be2a7a307bfc29739a78dcbc882193f0f226acbcac4a65b05f25c6bc2deb6d1  fluentflags-firefox-1.0.0.zip
