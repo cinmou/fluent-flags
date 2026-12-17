@@ -1,86 +1,72 @@
-<div align="center">
-
-<img src="dist/png_3d/un.png" width="88" alt="United Nations flag">
-
 # FluentFlags
 
-**262 Unicode flag emoji in the style of Fluent Emoji.**
+FluentFlags is a set of 262 Unicode flag emoji drawn in the style of Microsoft Fluent Emoji. Each flag is available as a color SVG, a transparent 3D PNG, and a glyph in a standalone color font.
 
-[**Install the userscript**](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) · [Browse all flags](dist/PREVIEW.md) · [Build from source](BUILDING.md)
-
-</div>
-
-## Why FluentFlags
-
-The same flag can appear as two letters on Windows, a flat emoji in a browser,
-or a custom image on a website. FluentFlags gives you a consistent set of flags
-for web pages, apps, and design work.
-
-<div align="center">
-
-<img src="dist/svg_color/gb.svg" width="48" alt="United Kingdom">
-<img src="dist/svg_color/jp.svg" width="48" alt="Japan">
-<img src="dist/svg_color/br.svg" width="48" alt="Brazil">
-<img src="dist/svg_color/ch.svg" width="48" alt="Switzerland">
-<img src="dist/svg_color/np.svg" width="48" alt="Nepal">
-<img src="dist/svg_color/gb-wls.svg" width="48" alt="Wales">
-<img src="dist/svg_color/eu.svg" width="48" alt="European Union">
-<br>
+<img src="dist/png_3d/cn.png" width="48" alt="China">
+<img src="dist/png_3d/fr.png" width="48" alt="France">
+<img src="dist/png_3d/ru.png" width="48" alt="Russia">
 <img src="dist/png_3d/gb.png" width="48" alt="United Kingdom">
-<img src="dist/png_3d/jp.png" width="48" alt="Japan">
-<img src="dist/png_3d/br.png" width="48" alt="Brazil">
-<img src="dist/png_3d/ch.png" width="48" alt="Switzerland">
-<img src="dist/png_3d/np.png" width="48" alt="Nepal">
-<img src="dist/png_3d/gb-wls.png" width="48" alt="Wales">
-<img src="dist/png_3d/eu.png" width="48" alt="European Union">
+<img src="dist/png_3d/us.png" width="48" alt="United States">
 
-</div>
+The [userscript](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) and [browser extensions](browser-extension/README.md) use the font to display flags in Chrome and Firefox. Copying a flag preserves the original Unicode sequence.
 
-| Use case | Format | Get started |
-| --- | --- | --- |
-| Display flags in Chrome or Firefox | Tampermonkey userscript | [Install and configure](userscript/README.md) |
-| Load a browser extension locally | Chrome or Firefox ZIP | [Extension guide](browser-extension/README.md) |
-| Add flags to a site or design | 32 × 32 SVG or 256 × 256 transparent PNG | [Color SVGs](dist/svg_color/) · [3D PNGs](dist/png_3d/) |
-| Render Unicode flags in an app | Standalone color font | [TTF](dist/browser-extensions/FluentFlags.ttf) · [WOFF2](dist/browser-extensions/FluentFlags.woff2) |
-| Add flags to Segoe UI Emoji on Windows | Custom font build | [Windows guide](WINDOWS.md) |
+## Supported Flags
 
-## Quick start
+The [flag mapping](mapping.json) covers 259 regional indicator pairs and three subdivision tag sequences for England, Scotland, and Wales. You can [preview all 262 flags](dist/PREVIEW.md) in both styles.
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/) in Chrome or Firefox.
-   In Chrome, [allow user scripts](https://www.tampermonkey.net/faq.php?q=Q209).
-2. [Install FluentFlags](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) and confirm in Tampermonkey.
-3. Reload this page and check the flags below. Try copying one into a text editor.
+On web pages, the renderer matches complete sequences in a single text node, including text added after the page loads. It skips code blocks, SVG, canvas, and shadow DOM. In text fields, only regional indicator pairs use the flag font.
 
-🇺🇳 🇯🇵 🇧🇷 🇨🇭 🇳🇵 🇪🇺
+## Quick Start
 
-The script embeds the font and keeps the original Unicode text available for
-copying. It also handles text added after the page loads. See the
-[userscript guide](userscript/README.md) for site controls and automatic updates.
+1. Install [Tampermonkey](https://www.tampermonkey.net/) in Chrome or Firefox. In Chrome, [allow user scripts](https://www.tampermonkey.net/faq.php?q=Q209).
+2. Open [FluentFlags.user.js](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) and select **Install**.
+3. Reload any open pages where you want to see the flags.
 
-## Flag assets
+The script includes the font. Tampermonkey updates both together when automatic updates are enabled. See the [userscript guide](userscript/README.md) for per-site controls and optional image replacement.
 
-Use lowercase region codes for filenames. For example, the Welsh flag is
-[`gb-wls.svg`](dist/svg_color/gb-wls.svg) or [`gb-wls.png`](dist/png_3d/gb-wls.png).
-Each SVG also has a Unicode filename such as
-[`emoji_u1f1e8_1f1f3.svg`](dist/svg_color/emoji_u1f1e8_1f1f3.svg).
+For system-wide use on Windows, see [Building and installing a custom Segoe UI Emoji font](WINDOWS.md).
 
-The [mapping](mapping.json) lists all 259 regional indicator pairs and the three
-tag sequences for England, Scotland, and Wales. [Compare both styles](dist/PREVIEW.md)
-at 24, 32, and 128 px, or open [the HTML preview](dist/preview.html) locally.
+## Using the Assets
 
-## Development
+Filenames use lowercase region codes. For example, the flag of China is available as [`cn.svg`](dist/svg_color/cn.svg) and [`cn.png`](dist/png_3d/cn.png).
 
-[Build the artwork and fonts](BUILDING.md) · [Package the extensions](browser-extension/README.md#build) · [Build the userscript](userscript/README.md#development)
+- [`dist/svg_color/`](dist/svg_color/) contains SVGs with a 32 × 32 viewBox.
+- [`dist/png_3d/`](dist/png_3d/) contains 256 × 256 PNGs with transparent backgrounds.
+- [`dist/browser-extensions/`](dist/browser-extensions/) contains the standalone [TTF](dist/browser-extensions/FluentFlags.ttf) and [WOFF2](dist/browser-extensions/FluentFlags.woff2) fonts.
+
+To display a flag as text on your own site, copy `FluentFlags.woff2` into the same directory as your HTML file and apply the font to the flag sequence.
+
+```html
+<style>
+  @font-face {
+    font-family: FluentFlags;
+    src: url("./FluentFlags.woff2") format("woff2");
+  }
+  .flag { font-family: FluentFlags; }
+</style>
+
+<span class="flag" role="img" aria-label="China">🇨🇳</span>
+<span class="flag" role="img" aria-label="France">🇫🇷</span>
+<span class="flag" role="img" aria-label="Russia">🇷🇺</span>
+<span class="flag" role="img" aria-label="United Kingdom">🇬🇧</span>
+<span class="flag" role="img" aria-label="United States">🇺🇸</span>
+```
+
+## Building and Testing
+
+The [build guide](BUILDING.md) covers the artwork and standalone font. To rebuild the userscript from the checked-in WOFF2 file, run the following commands from the repository root with Node.js 18 or later.
+
+```sh
+node userscript/build.cjs
+node userscript/test.cjs
+```
+
+The tests require [Playwright with Chromium and Firefox](browser-extension/README.md#tests). They simulate the Tampermonkey APIs and check all 262 sequences, dynamic text, and menu controls.
 
 ## License
 
 Code is licensed under [MIT](LICENSE).
 
-Flag artwork is adapted from [Twemoji](https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg)
-by Twitter, Inc. and other contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-FluentFlags changes the palette, corners, proportions, stripes, and emblem placement
-and adds highlights and edge shading. [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji)
-inspired the visual style.
+The artwork is adapted from [Twemoji](https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg) by Twitter, Inc. and other contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include the palette, corners, proportions, stripes, emblem placement, highlights, and shading.
 
-When redistributing the artwork, credit the original artists, link to the source
-and [license](vendor/twemoji/LICENSE-GRAPHICS), and describe any further changes.
+When redistributing the artwork, credit the original artists, link to the source and [license](vendor/twemoji/LICENSE-GRAPHICS), and describe any further changes.
