@@ -38,7 +38,7 @@ When sharing the artwork, retain the credit, source and license links, and indic
 
 ## Fonts
 
-### Browser extensions / 浏览器扩展
+### Browser extensions
 
 Use the standalone flag font directly in **Chrome or Firefox**, without replacing
 your system font. Download the ready-to-use ZIP packages from
