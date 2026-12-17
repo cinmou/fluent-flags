@@ -38,6 +38,13 @@ When sharing the artwork, retain the credit, source and license links, and indic
 
 ## Fonts
 
+### Userscript · 油猴脚本
+
+**[Install FluentFlags / 点击安装](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js)** · [Setup and updates / 使用说明](userscript/README.md)
+
+Use one [Tampermonkey](https://www.tampermonkey.net/) script for Chrome and Firefox.
+All 262 flags are embedded in the script. GitHub updates include the font.
+
 ### Browser extensions
 
 Use the standalone flag font directly in **Chrome or Firefox**, without replacing
