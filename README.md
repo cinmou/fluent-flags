@@ -1,101 +1,90 @@
+<div align="center">
+
+<img src="dist/png_3d/un.png" width="88" alt="United Nations flag">
+
 # FluentFlags
 
-262 flag emoji in a Fluent-inspired style, available as Color SVGs and transparent 3D PNGs.
+**262 Unicode flag emoji in the style of Fluent Emoji.**
 
-![United Kingdom](dist/png_3d/gb.png) ![European Union](dist/png_3d/eu.png)
+[![Flags](https://img.shields.io/badge/flags-262-0078D4)](dist/PREVIEW.md)
+[![Code](https://img.shields.io/badge/code-MIT-238636)](LICENSE)
+[![Artwork](https://img.shields.io/badge/artwork-CC_BY_4.0-7957D5)](vendor/twemoji/LICENSE-GRAPHICS)
 
-**[Preview All 262 Flags →](dist/PREVIEW.md)**
+[**Install the userscript**](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) · [Browse all flags](dist/PREVIEW.md) · [Build from source](BUILDING.md)
 
-## Assets
+</div>
 
-[Color SVG](dist/svg_color/) uses a 32 × 32 viewBox. [3D PNG](dist/png_3d/) uses a 256 × 256 transparent canvas. Both styles share the same artwork and proportions. Switzerland and Vatican City keep their square flags, and Nepal keeps its double-pennant outline.
+## Why FluentFlags
 
-The collection covers 259 regional indicator pairs and the three subdivision tag sequences for England, Scotland and Wales. [mapping.json](mapping.json) lists the emoji, code points and Unicode filename stem for each flag. The sequences match the flag and tag entries in [Unicode Emoji 18.0](https://www.unicode.org/Public/emoji/latest/emoji-sequences.txt).
+The same flag can appear as two letters on Windows, a flat emoji in a browser,
+or a custom image on a website. FluentFlags gives you a consistent set of flags
+for web pages, apps, and design work.
 
-Use lowercase codes such as `cn.svg`, `cn.png` or `gb-wls.svg`. Each SVG also has a Unicode filename alias, such as `emoji_u1f1e8_1f1f3.svg`. Browse the [full Markdown preview](dist/PREVIEW.md) directly on GitHub (or open [dist/preview.html](dist/preview.html) locally) to compare both styles at 24, 32 and 128 px.
+<div align="center">
 
-## Build
+<img src="dist/svg_color/gb.svg" width="48" alt="United Kingdom">
+<img src="dist/svg_color/jp.svg" width="48" alt="Japan">
+<img src="dist/svg_color/br.svg" width="48" alt="Brazil">
+<img src="dist/svg_color/ch.svg" width="48" alt="Switzerland">
+<img src="dist/svg_color/np.svg" width="48" alt="Nepal">
+<img src="dist/svg_color/gb-wls.svg" width="48" alt="Wales">
+<img src="dist/svg_color/eu.svg" width="48" alt="European Union">
+<br>
+<img src="dist/png_3d/gb.png" width="48" alt="United Kingdom">
+<img src="dist/png_3d/jp.png" width="48" alt="Japan">
+<img src="dist/png_3d/br.png" width="48" alt="Brazil">
+<img src="dist/png_3d/ch.png" width="48" alt="Switzerland">
+<img src="dist/png_3d/np.png" width="48" alt="Nepal">
+<img src="dist/png_3d/gb-wls.png" width="48" alt="Wales">
+<img src="dist/png_3d/eu.png" width="48" alt="European Union">
 
-The rendered assets are ready to use. To rebuild, install Python 3.12 and `rsvg-convert` from librsvg. On macOS, run these commands from the project root.
+</div>
 
-```sh
-brew install python@3.12 librsvg
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python build_flags.py --mode all
-open dist/preview.html
-```
+| Use case | Format | Get started |
+| --- | --- | --- |
+| Display flags in Chrome or Firefox | Tampermonkey userscript | [Install and configure](userscript/README.md) |
+| Load a browser extension locally | Chrome or Firefox ZIP | [Extension guide](browser-extension/README.md) |
+| Add flags to a site or design | 32 × 32 SVG or 256 × 256 transparent PNG | [Color SVGs](dist/svg_color/) · [3D PNGs](dist/png_3d/) |
+| Render Unicode flags in an app | Standalone color font | [TTF](dist/browser-extensions/FluentFlags.ttf) · [WOFF2](dist/browser-extensions/FluentFlags.woff2) |
+| Add flags to Segoe UI Emoji on Windows | Custom font build | [Windows guide](WINDOWS.md) |
 
-The first build downloads the 262 source SVGs from a pinned Twemoji revision into the ignored `vendor/twemoji/assets/svg/` cache. Subsequent builds reuse these files. Use `--mode color` or `--mode 3d` to rebuild one style and preview it. Run `--mode all` to restore the two-column preview.
+## Quick start
 
-## Artwork and attribution
+1. Install [Tampermonkey](https://www.tampermonkey.net/) in Chrome or Firefox.
+   In Chrome, [allow user scripts](https://www.tampermonkey.net/faq.php?q=Q209).
+2. [Install FluentFlags](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) and confirm in Tampermonkey.
+3. Reload this page and check the flags below. Try copying one into a text editor.
 
-Flag artwork by **Twitter, Inc. and other Twemoji contributors**, maintained by [jdecked/twemoji](https://github.com/jdecked/twemoji). The [source graphics](https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg) and the adapted flag artwork in this repository are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). A [copy of the graphics license](vendor/twemoji/LICENSE-GRAPHICS) is included.
+🇺🇳 🇯🇵 🇧🇷 🇨🇭 🇳🇵 🇪🇺
 
-FluentFlags adapts the palette, corners, proportions, stripes and emblem placement, and adds vector highlights and 3D edge shading. The designs follow the pinned source artwork, including simplified details such as the 18 decorative stars on the US flag. [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) provided the visual reference.
+The script embeds the font and keeps the original Unicode text available for
+copying. It also handles text added after the page loads. See the
+[userscript guide](userscript/README.md) for site controls and automatic updates.
 
-When sharing the artwork, retain the credit, source and license links, and indicate any further changes. Build scripts and code in this repository are licensed under the [MIT License](LICENSE).
+## Flag assets
 
-## Fonts
+Use lowercase region codes for filenames. For example, the Welsh flag is
+[`gb-wls.svg`](dist/svg_color/gb-wls.svg) or [`gb-wls.png`](dist/png_3d/gb-wls.png).
+Each SVG also has a Unicode filename such as
+[`emoji_u1f1e8_1f1f3.svg`](dist/svg_color/emoji_u1f1e8_1f1f3.svg).
 
-### Userscript · 油猴脚本
+The [mapping](mapping.json) lists all 259 regional indicator pairs and the three
+tag sequences for England, Scotland, and Wales. [Compare both styles](dist/PREVIEW.md)
+at 24, 32, and 128 px, or open [the HTML preview](dist/preview.html) locally.
 
-**[Install FluentFlags / 点击安装](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js)** · [Setup and updates / 使用说明](userscript/README.md)
+## Development
 
-Use one [Tampermonkey](https://www.tampermonkey.net/) script for Chrome and Firefox.
-All 262 flags are embedded in the script. GitHub updates include the font.
+[Build the artwork and fonts](BUILDING.md) · [Package the extensions](browser-extension/README.md#build) · [Build the userscript](userscript/README.md#development)
 
-### Browser extensions
+## License
 
-Use the standalone flag font directly in **Chrome or Firefox**, without replacing
-your system font. Download the ready-to-use ZIP packages from
-[`dist/browser-extensions/`](dist/browser-extensions/) and follow the
-[installation and build guide](browser-extension/README.md). The extensions
-replace all 262 supported flag sequences, preserve ordinary text and other emoji,
-and include global/per-site switches. No store submission is required for local
-testing; unsigned Firefox packages use temporary installation and are removed
-when Firefox restarts.
+Code is licensed under [MIT](LICENSE).
 
-Build the standalone font on a machine with Python and librsvg.
+Flag artwork is adapted from [Twemoji](https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg)
+by Twitter, Inc. and other contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+FluentFlags changes the palette, corners, proportions, stripes, and emblem placement
+and adds highlights and edge shading. [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji)
+inspired the visual style.
 
-```sh
-.venv/bin/python build_font.py --output dist/FluentFlags.ttf
-```
-
-The font shapes the 262 Unicode flag sequences with GSUB `ccmp`. COLR v1 renders crisp vector flag contours with analytical 3D clay lighting gradients and exact lossless CPAL colors, while COLR v0 (in Segoe builds) and TrueType `glyf` contours provide flat-color and monochrome outline fallbacks.
-
-To build a ready-to-install Windows `Segoe UI Emoji` font directly on macOS, Linux, or Windows using the pre-built release from [Chasmical/flag-emojis-for-windows](https://github.com/Chasmical/flag-emojis-for-windows) (cached in the ignored `vendor/` directory and verified by SHA-256), run:
-
-```sh
-.venv/bin/python build_font.py --chasmical --output dist/Segoe.UI.Emoji.with.FluentFlags.ttf
-```
-
-You can also supply a local Windows 11 `seguiemj.ttf` (either an untouched original or a Chasmical-patched copy) with `--segoe`:
-
-```powershell
-Copy-Item C:\Windows\Fonts\seguiemj.ttf .\seguiemj.ttf
-python build_font.py --segoe seguiemj.ttf --output SegoeUIEmoji-FluentFlags.ttf
-```
-
-The build keeps the source file intact and verifies all 262 flag ligatures before saving the output. Rendering in Excel also depends on whether the installed Office version shapes the sequence with the selected font. Microsoft documents the [terms for modifying and redistributing Windows fonts](https://learn.microsoft.com/en-us/typography/fonts/font-faq#redistribution-and-extended-rights).
-
-### Windows Installation
-
-1. Copy `Segoe.UI.Emoji.with.FluentFlags.ttf` (or `SegoeUIEmoji-FluentFlags.ttf`) to your Windows 10/11 PC.
-2. Right-click the `.ttf` file and select **Install for all users** *(important: regular **Install** only applies to the current user and may only take effect in Chromium browsers/Electron apps rather than system-wide UI)*. Confirm replacement if prompted.
-3. **Restart Windows** so DirectWrite and system apps reload the font cache.
-
-Alternatively, install and map `Segoe UI Emoji` non-destructively from an **Administrator PowerShell** prompt (keeping the original `C:\Windows\Fonts\seguiemj.ttf` untouched on disk):
-
-```powershell
-Copy-Item .\Segoe.UI.Emoji.with.FluentFlags.ttf "$env:WINDIR\Fonts\Segoe.UI.Emoji.with.FluentFlags.ttf" -Force
-Set-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" -Name "Segoe UI Emoji (TrueType)" -Value "Segoe.UI.Emoji.with.FluentFlags.ttf"
-```
-
-To revert to the built-in Windows font at any time, point the registry entry back to `seguiemj.ttf` in Administrator PowerShell and restart:
-
-```powershell
-Set-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" -Name "Segoe UI Emoji (TrueType)" -Value "seguiemj.ttf"
-```
-
-[Chasmical's flag-emojis-for-windows](https://github.com/Chasmical/flag-emojis-for-windows) informed the approach of placing color paints and monochrome outlines on the same ligature glyph.
+When redistributing the artwork, credit the original artists, link to the source
+and [license](vendor/twemoji/LICENSE-GRAPHICS), and describe any further changes.
