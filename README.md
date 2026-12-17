@@ -6,10 +6,6 @@
 
 **262 Unicode flag emoji in the style of Fluent Emoji.**
 
-[![Flags](https://img.shields.io/badge/flags-262-0078D4)](dist/PREVIEW.md)
-[![Code](https://img.shields.io/badge/code-MIT-238636)](LICENSE)
-[![Artwork](https://img.shields.io/badge/artwork-CC_BY_4.0-7957D5)](vendor/twemoji/LICENSE-GRAPHICS)
-
 [**Install the userscript**](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) · [Browse all flags](dist/PREVIEW.md) · [Build from source](BUILDING.md)
 
 </div>
