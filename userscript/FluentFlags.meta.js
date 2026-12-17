@@ -1,7 +1,8 @@
 // ==UserScript==
 // @name         FluentFlags
 // @namespace    https://github.com/cinmou/fluent-flags
-// @version      1.0.0
+// @version      1.0.1
+// @icon         https://raw.githubusercontent.com/cinmou/fluent-flags/main/dist/png_3d/un.png
 // @description  Display 262 Unicode flags with an embedded FluentFlags color font.
 // @description:zh-CN 用内嵌彩色字体显示 262 面旗帜，保留其他文字和 Emoji。
 // @author       cinmou
