@@ -1,30 +1,31 @@
 "use strict";
 const api = globalThis.browser || globalThis.chrome;
-let hostname = "";
+const byId = id => document.getElementById(id);
+const enabled = byId("enabled"), preserve = byId("preserve"), inputs = byId("inputs");
+const report = error => { byId("status").textContent = error.message; };
+
 async function init() {
-  const settings = { enabled: true, disabledHosts: [], inputFlags: true, replaceImages: false, ...await api.storage.local.get() };
-  const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-  try { const url = new URL(tab.url); if (/^https?:$/.test(url.protocol)) hostname = url.hostname; } catch { }
-  document.getElementById("hostname").textContent = hostname || "当前页面不支持扩展";
-  const site = document.getElementById("site");
-  site.checked = !settings.disabledHosts.includes(hostname);
-  site.disabled = !hostname;
-  for (const key of ["enabled", "inputFlags", "replaceImages"]) {
-    const control = document.getElementById(key);
-    control.checked = settings[key];
-    control.addEventListener("change", async () => {
-      try { await api.storage.local.set({ [key]: control.checked }); document.getElementById("status").textContent = "已应用到打开的网页"; }
-      catch (error) { document.getElementById("status").textContent = error.message; }
-    });
+  const [tab] = await api.tabs.query({active:true, currentWindow:true});
+  const host = await api.tabs.sendMessage(tab.id, "hostname").catch(() => null);
+  if (!host) {
+    byId("hostname").textContent = "请刷新页面或检查网站权限";
+    return;
   }
-  site.addEventListener("change", async () => {
-    try {
-      const { disabledHosts = [] } = await api.storage.local.get("disabledHosts");
-      const hosts = new Set(disabledHosts);
-      if (site.checked) hosts.delete(hostname); else hosts.add(hostname);
-      await api.storage.local.set({ disabledHosts: [...hosts] });
-      document.getElementById("status").textContent = "已更新此网站的设置";
-    } catch (error) { document.getElementById("status").textContent = error.message; }
+  const key = "site:" + host;
+  const options = (await api.storage.local.get(key))[key] || {};
+  byId("hostname").textContent = host;
+  enabled.disabled = false;
+  enabled.checked = !!options.enabled;
+  preserve.checked = !options.images;
+  inputs.checked = !!options.inputs;
+  function sync() {
+    inputs.disabled = preserve.disabled = !enabled.checked;
+    byId("status").textContent = enabled.checked ? "仅在本站启用" : "使用网站默认显示";
+  }
+  sync();
+  document.addEventListener("change", () => {
+    sync();
+    api.storage.local.set({[key]: {enabled:enabled.checked, images:!preserve.checked, inputs:inputs.checked}}).catch(report);
   });
 }
-init().catch(error => { document.getElementById("status").textContent = error.message; });
+init().catch(report);

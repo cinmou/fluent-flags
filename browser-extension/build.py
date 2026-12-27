@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "browser-extension" / "src"
 DIST = ROOT / "dist" / "browser-extensions"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def build(font_path=None):
@@ -19,25 +19,25 @@ def build(font_path=None):
     build_font = font_path is None
     font_path = Path(font_path) if font_path is not None else DIST / "FluentFlags.ttf"
     if build_font:
-        subprocess.run([sys.executable, str(ROOT / "build_font.py"), "--output", str(font_path)], check=True, cwd=ROOT)
+        subprocess.run([sys.executable, str(ROOT / "build_font.py"), "--browser", "--output", str(font_path)], check=True, cwd=ROOT)
     elif not font_path.is_file():
         raise FileNotFoundError(font_path)
     from fontTools.ttLib import TTFont
     font = TTFont(font_path)
     if font["name"].getDebugName(1) == "Segoe UI Emoji":
         raise ValueError("Use the standalone FluentFlags font, not a merged Windows font")
+    font.recalcTimestamp = False
     font.flavor = "woff2"
     woff = DIST / "FluentFlags.woff2"
     font.save(woff)
     mapping = json.loads((ROOT / "mapping.json").read_text(encoding="utf-8"))
-    flag_data = [[entry["sequence"], code] for code, entry in mapping.items()]
+    flag_data = [entry["sequence"] for entry in mapping.values()]
     common = {
         "manifest_version": 3, "name": "FluentFlags", "version": VERSION,
         "description": "Use Fluent-style artwork for 262 flag emoji without replacing ordinary text or other emoji.",
-        "permissions": ["storage", "activeTab"],
-        "host_permissions": ["http://*/*", "https://*/*"],
+        "permissions": ["storage"],
         "action": {"default_title": "FluentFlags", "default_popup": "popup.html"},
-        "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["flag-data.js", "content.js"], "all_frames": True, "run_at": "document_idle"}],
+        "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["flag-data.js", "renderer.js", "content.js"], "all_frames": False, "run_at": "document_idle"}],
         "web_accessible_resources": [{"resources": ["fonts/FluentFlags.woff2"], "matches": ["http://*/*", "https://*/*"]}],
     }
     checksums = {}
@@ -51,10 +51,7 @@ def build(font_path=None):
         (target / "flag-data.js").write_text("globalThis.FLUENT_FLAGS = " + json.dumps(flag_data, ensure_ascii=False) + ";\n", encoding="utf-8")
         manifest = dict(common)
         if browser == "firefox":
-            manifest["background"] = {"scripts": ["background.js"]}
             manifest["browser_specific_settings"] = {"gecko": {"id": "fluentflags@cinmou.github.io", "strict_min_version": "140.0", "data_collection_permissions": {"required": ["none"]}}}
-        else:
-            manifest["background"] = {"service_worker": "background.js"}
         (target / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         shutil.copy2(ROOT / "LICENSE", target / "LICENSE-CODE.txt")
         artwork_license = (ROOT / "vendor" / "twemoji" / "LICENSE-GRAPHICS").read_text(encoding="utf-8")

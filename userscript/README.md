@@ -17,34 +17,34 @@
 2. If you already use the FluentFlags browser extension, disable it to avoid
    processing flags twice.
 3. [Open the script](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js), choose **Install**, and reload your tabs.
-
-The WOFF2 font is bundled with the script. Pages use it locally, so there is
-no system font to install or separate font request on each visit.
+4. Open the Tampermonkey menu and choose **Enable on this site**.
 
 ## Controls
 
-Open the Tampermonkey menu on a page to change these settings.
+All settings apply to the current hostname. Version 1.1 starts with every site off,
+including on upgrade. Old global preferences are ignored.
 
-| Menu command | Default | Scope |
-| --- | --- | --- |
-| Toggle flags on this host | On | Current hostname |
-| Toggle input flags | On | All sites |
-| Toggle emoji images | Off | All sites |
+- **Enable on this site** is off by default. Until enabled, the script reads the
+  site preference without loading a font, scanning page text, or observing changes.
+- **Keep site emoji** is on by default. It skips elements marked with `.emoji`,
+  `.twemoji`, `[data-emoji]`, or `role="img"`. Turn it off to include these
+  sequences and recognized flag images with an exact flag as their alt text.
+- **Style text fields** is off by default. When enabled, it handles supported
+  regional pairs in text and search inputs and textareas. Password fields and
+  rich-text editors are skipped.
 
-Changes apply immediately to the current page. Reload other tabs to pick them up.
+Only the top-level page is processed. Plain Unicode flags have no reliable
+marker for the site's preferred font. To preserve every flag, leave the site
+disabled. If an app manages its own text nodes, disable FluentFlags there and
+reload the page.
+
+Changes apply immediately to this tab. Reload other tabs to pick them up.
 
 ## How it works
 
-FluentFlags applies the font to supported Unicode sequences on HTTP and HTTPS
-pages, including text added dynamically. The original characters stay selectable
-and copyable. The script stores your preferences in Tampermonkey.
-
-- **Text fields** use the font for regional indicator pairs. England, Scotland,
-  and Wales keep the original input font. Password fields are skipped.
-- **Image replacement** recognizes `img.emoji`, `img.twemoji`, and `img[data-emoji]`
-  only when the entire trimmed `alt` value is a supported flag.
-- **Limitations** include code blocks, SVG, canvas, shadow DOM, browser pages,
-  and sequences split across multiple text nodes.
+The bundled WOFF2 font needs no separate network request. On enabled sites,
+the script wraps complete flag sequences in a single text node and scans
+new content. It skips code blocks, SVG, canvas, and shadow DOM.
 
 ## Updates
 
@@ -62,7 +62,7 @@ node userscript/build.cjs
 node userscript/test.cjs
 ```
 
-The build combines the [renderer](../browser-extension/src/content.js),
+The build combines the [renderer](../browser-extension/src/renderer.js),
 [menu](menu.js), [flag mapping](../mapping.json), and [font](../dist/browser-extensions/FluentFlags.woff2).
 Tests simulate the Tampermonkey APIs in both engines.
 

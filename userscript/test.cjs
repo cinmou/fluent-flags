@@ -17,29 +17,48 @@ async function check(engine) {
     await page.setContent('<p>ABC 中文 😀 ' + flags.join(' ') +
       '</p><input type="search"><code>🇬🇧</code><img class="emoji" alt="🇬🇧">');
     await page.evaluate(() => {
-      const values = new Map();
-      window.menu = [];
+      const values = new Map([["inputFlags", true], ["replaceImages", true]]);
+      window.menu = {};
       window.GM_getValue = (key, fallback) => values.get(key) ?? fallback;
       window.GM_setValue = (key, value) => values.set(key, value);
-      window.GM_registerMenuCommand = (_, callback) => menu.push(callback);
+      window.GM_registerMenuCommand = (_, callback, {id}) => {
+        id ??= ['enabled','images','inputs'][Object.keys(menu).length];
+        menu[id] = callback;
+        return id;
+      };
     });
     await page.addScriptTag({content: script});
+    assert.equal(await page.locator('span').count(), 0);
+    assert.equal(await page.evaluate(() => document.fonts.size), 0);
+    await page.evaluate(() => menu.enabled());
     await page.waitForSelector('p span');
     assert.deepEqual(await page.locator('p span').allTextContents(), flags);
     assert.equal(await page.locator('p').textContent(), 'ABC 中文 😀 ' + flags.join(' '));
     assert.equal(await page.locator('code span').count(), 0);
-    assert(await page.evaluate(() => [...document.fonts].some(f => f.family === 'FluentFlags Userscript' && f.status === 'loaded')));
+    assert(await page.evaluate(() => [...document.fonts].some(f => f.family === 'FluentFlagsSite' && f.status === 'loaded')));
+    await page.locator('input').fill('🇬🇧');
+    assert.equal(await page.locator('input').evaluate(e => e.style.fontFamily), '');
+    await page.evaluate(() => menu.inputs());
+    await page.waitForFunction(() => document.querySelector('input').style.fontFamily.includes('FluentFlags'));
+    await page.locator('input').fill('ordinary');
+    assert.equal(await page.locator('input').evaluate(e => e.style.fontFamily), '');
+    await page.locator('input').fill('🇨🇳');
     assert.match(await page.locator('input').evaluate(e => e.style.fontFamily), /FluentFlags/);
     await page.evaluate(() => document.body.append('🇫🇷'));
     await page.waitForSelector('body > span');
-    await page.evaluate(() => menu[1]());
+    await page.evaluate(() => menu.inputs());
     await page.waitForFunction(() => !document.querySelector('input').style.fontFamily);
-    await page.evaluate(() => menu[2]());
-    await page.waitForSelector('[data-fluentflags-userscript=image]');
-    await page.evaluate(() => menu[0]());
+    await page.locator('img').evaluate(e => {e.width = e.height = 24;});
+    await page.evaluate(() => menu.images());
+    await page.waitForSelector('[data-fluentflags=image]');
+    await page.evaluate(() => menu.enabled());
     await page.waitForFunction(() => !document.querySelector('span') && document.querySelector('img') !== null);
-    await page.evaluate(() => menu[0]());
+    await page.evaluate(() => menu.enabled());
     await page.waitForSelector('p span');
+    await page.evaluate(() => { menu.inputs(); menu.enabled(); });
+    await page.waitForTimeout(100);
+    assert.equal(await page.evaluate(() => document.fonts.size), 0);
+    assert.equal(await page.locator('span').count(), 0);
     console.log(engine.name(), flags.length, 'passed');
   } finally { await browser.close(); }
 }

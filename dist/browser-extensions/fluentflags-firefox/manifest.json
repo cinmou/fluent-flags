@@ -1,15 +1,10 @@
 {
   "manifest_version": 3,
   "name": "FluentFlags",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Use Fluent-style artwork for 262 flag emoji without replacing ordinary text or other emoji.",
   "permissions": [
-    "storage",
-    "activeTab"
-  ],
-  "host_permissions": [
-    "http://*/*",
-    "https://*/*"
+    "storage"
   ],
   "action": {
     "default_title": "FluentFlags",
@@ -23,9 +18,10 @@
       ],
       "js": [
         "flag-data.js",
+        "renderer.js",
         "content.js"
       ],
-      "all_frames": true,
+      "all_frames": false,
       "run_at": "document_idle"
     }
   ],
@@ -40,11 +36,6 @@
       ]
     }
   ],
-  "background": {
-    "scripts": [
-      "background.js"
-    ]
-  },
   "browser_specific_settings": {
     "gecko": {
       "id": "fluentflags@cinmou.github.io",

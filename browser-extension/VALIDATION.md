@@ -1,26 +1,32 @@
-# Validation for 1.0.0
+# Validation for 1.1.0
 
-Validated on Windows using isolated Playwright browser profiles:
+Tests ran on Windows in isolated Chromium and Firefox profiles.
 
-- Chromium 151.0.7922.34
-- Firefox 153.0 (Gecko engine test with an extension API fixture)
-- Real unpacked Chrome MV3 extension, including its packaged font, storage and popup
+- HarfBuzz shaped all 262 sequences as single glyphs.
+- Both engines loaded the WOFF2 font, rendered color pixels and matched the 262 flags.
+- With old global preferences present, pages started with no registered font or replacements.
+- The tests cover marked emoji, unsupported pairs, dynamic text, input values, password fields, image restoration and disabling during font loading.
+- An unpacked Chrome extension test used the packaged popup and real extension storage. Enabling 127.0.0.1 left localhost unchanged.
+- Firefox extension APIs and Tampermonkey menu and storage APIs were simulated. Firefox installation and the Tampermonkey update flow were not tested live.
 
-Passing checks:
+## Alignment
 
-- Standalone font builds from repository SVG artwork; HarfBuzz validates all 262 flag ligatures.
-- All 262 country/subdivision sequences receive the extension font in both engines.
-- COLR color glyphs paint real colored canvas pixels in both engines.
-- Ordinary text, numbers, non-flag emoji and the surrounding paragraph font remain unchanged.
-- Search/textarea values remain unchanged; regional-indicator font is applied to the input, not to password fields.
-- Dynamic text insertion is processed, and frameworks reusing a wrapper for ordinary text are handled.
-- Image replacement is opt-in and limited to explicitly marked emoji images with a supported flag as their full alt text.
-- Global disable restores text, original image nodes and input font declarations.
-- Hostname exclusions and the input-field switch apply correctly.
-- A separately loaded real Chrome extension responds to popup changes through extension storage.
-- Package SHA-256 values are recorded in `dist/browser-extensions/SHA256SUMS.txt`.
+The reference was the Windows Segoe UI Emoji 1.70 build with FluentFlags.
+All 262 advances and vertical outline bounds matched. Nepal's monochrome
+outline was 36 units narrower on each side at 2048 units per em, with the
+same center. The standalone browser font contains only the project artwork.
 
-The Firefox package has not been Mozilla-signed or installed into an everyday user
-profile. Its content code and color-font rendering are engine-tested; Firefox's
-temporary installation flow is documented separately. Neither package is uploaded
-to an extension store.
+At 16, 24, 32 and 64 CSS pixels, the CN flag had the same advance as the reference
+in both engines. At 64 pixels a horizontal edge differed by one pixel.
+Other system fonts and website styles can produce different results.
+
+## Reproduce the browser tests
+
+Follow the [test setup](README.md#tests), then run both suites from the repository root.
+
+```sh
+node browser-extension/test.cjs
+node userscript/test.cjs
+```
+
+[Package checksums](../dist/browser-extensions/SHA256SUMS.txt)

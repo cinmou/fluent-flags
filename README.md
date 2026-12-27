@@ -16,9 +16,9 @@ On web pages, the renderer matches complete sequences in a single text node, inc
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) in Chrome or Firefox. In Chrome, [allow user scripts](https://www.tampermonkey.net/faq.php?q=Q209).
 2. Open [FluentFlags.user.js](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) and select **Install**.
-3. Reload any open pages where you want to see the flags.
+3. Reload the page and select **Enable on this site** in the Tampermonkey menu.
 
-The script includes the font. Tampermonkey updates both together when automatic updates are enabled. See the [userscript guide](userscript/README.md) for per-site controls and optional image replacement.
+Version 1.1 starts with all sites off, including after an upgrade. Enabling a hostname applies the bundled font to plain-text flags. Site emoji and text fields retain their original appearance by default. See the [userscript guide](userscript/README.md) for controls and updates.
 
 For system-wide use on Windows, see [Building and installing a custom Segoe UI Emoji font](WINDOWS.md).
 

@@ -6,8 +6,8 @@ Load FluentFlags locally in Chrome, Edge, or Firefox. The bundled font covers al
 
 | Browser | Package | Installation |
 | --- | --- | --- |
-| Chrome, Chromium, Edge | [Chrome ZIP](../dist/browser-extensions/fluentflags-chrome-1.0.0.zip) | [Load unpacked](#chrome) |
-| Firefox | [Firefox ZIP](../dist/browser-extensions/fluentflags-firefox-1.0.0.zip) | [Temporary add-on](#firefox) |
+| Chrome, Chromium, Edge | [Chrome ZIP](../dist/browser-extensions/fluentflags-chrome-1.1.0.zip) | [Load unpacked](#chrome) |
+| Firefox | [Firefox ZIP](../dist/browser-extensions/fluentflags-firefox-1.1.0.zip) | [Temporary add-on](#firefox) |
 
 [Unpacked folders and fonts](../dist/browser-extensions/) · [Userscript with automatic updates](../userscript/README.md)
 
@@ -29,30 +29,28 @@ See [Mozilla's temporary installation guide](https://extensionworkshop.com/docum
 
 ## Controls
 
-- Enable/disable globally or for the current hostname; changes apply to open pages.
-- Country flags in plain text/search inputs: use a regional-indicator-only font
-  face without changing values, selections, ordinary text or password fields.
-- Optional image replacement recognizes only `img.emoji`, `img.twemoji` or
-  `img[data-emoji]` whose entire `alt` is one supported Unicode flag sequence.
-  It does not guess from filenames, country names or arbitrary search images.
-- Disabling the extension's switch restores wrapped text, replaced image nodes
-  and the previous inline font family of input fields.
+Open the toolbar popup and enable FluentFlags for the current site.
 
-## Scope and limitations
+All settings apply to the current hostname. Version 1.1 starts with every site off,
+including on upgrade. Old global preferences are ignored.
 
-- Works on ordinary HTTP/HTTPS pages, including accessible iframes and text
-  added dynamically. Browser-internal pages and protected extension-store pages
-  cannot be modified by an extension.
-- Does not modify browser chrome (tabs/address bar), canvas text, CSS-generated
-  content, closed/open shadow DOM, arbitrary images, or code/preformatted blocks.
-- Country flag pairs are supported inside text inputs. Subdivision tag flags
-  (England, Scotland, Wales) are supported in page text, but input fields keep
-  using the page's original font for these sequences to avoid breaking black-flag
-  and pirate-flag emoji. Rich-text editors may have their own per-run fonts.
-- Only complete supported sequences inside a single DOM text node are wrapped.
-- If another add-on also rewrites emoji, disable one of them on that site.
-- Does not require the earlier `about:config` changes. Loading its own font under
-  a unique family name works independently of system emoji font installation.
+- **Enable on this site** is off by default. Until enabled, the script reads the
+  site preference without loading a font, scanning page text, or observing changes.
+- **Keep site emoji** is on by default. It skips elements marked with `.emoji`,
+  `.twemoji`, `[data-emoji]`, or `role="img"`. Turn it off to include these
+  sequences and recognized flag images with an exact flag as their alt text.
+- **Style text fields** is off by default. When enabled, it handles supported
+  regional pairs in text and search inputs and textareas. Password fields and
+  rich-text editors are skipped.
+
+Only the top-level page is processed. Plain Unicode flags have no reliable
+marker for the site's preferred font. To preserve every flag, leave the site
+disabled. If an app manages its own text nodes, disable FluentFlags there and
+reload the page.
+
+Changes apply to open tabs on the same host. The extension uses local storage
+and content scripts on HTTP and HTTPS pages. It has no background worker.
+Restricted browser pages and extension stores may block content scripts.
 
 ## Build
 
@@ -73,6 +71,7 @@ license notices and attribution.
 To package an existing standalone build:
 
 ```sh
+python build_font.py --browser --output dist/FluentFlags.ttf
 python browser-extension/build.py --font dist/FluentFlags.ttf
 ```
 

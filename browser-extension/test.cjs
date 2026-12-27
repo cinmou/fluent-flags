@@ -18,7 +18,7 @@ input,textarea{font:18px Arial}code,pre{font-family:monospace}
 <p id="mixed">正文 ABC 123 😀 🏴‍☠️ 🇨🇳 🇨🇭 🇳🇵</p><div id="flags">${flags.join(' ')}</div>
 <input id="search" type="search" value="search 🇯🇵 123 😀"><textarea id="textarea">typing 🇫🇷</textarea>
 <input id="password" type="password" value="do-not-touch"><div id="editor" contenteditable="true">editing 🇬🇧</div>
-<pre id="code">code 🇨🇳</pre><div id="dynamic"></div>
+<span class="emoji">🇫🇷</span><pre id="code">code 🇨🇳</pre><div id="dynamic"></div>
 <img id="emojiImage" class="emoji" alt="🇨🇳" width="24" height="24" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
 <img id="normalImage" alt="A country flag image" width="24" height="24" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
 </body></html>`;
@@ -31,36 +31,51 @@ async function engineTest(engine, url) {
   const browser = await engine.launch({ headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+    page.setDefaultTimeout(6000);
+    page.on('pageerror', console.error);
     await page.goto(url);
     const original = await page.locator('#mixed').evaluate(e => ({ text: e.textContent, font: getComputedStyle(e).fontFamily }));
     await page.evaluate(() => {
-      const state = {};
+      const state = {enabled:true,inputFlags:true,replaceImages:true};
       const listeners = [];
       window.browser = {
-        runtime: { getURL: () => location.origin + '/font.woff2' },
+        runtime: { onMessage: {addListener() {}}, getURL: () => location.origin + '/font.woff2' },
         storage: { local: { get: async () => ({ ...state }) }, onChanged: { addListener: f => listeners.push(f) } }
       };
       window.setExtension = async patch => {
-        Object.assign(state, patch);
-        for (const listener of listeners) listener(Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, { newValue: v }])), 'local');
+        const key = 'site:' + location.hostname;
+        const update = {[key]: {...state[key], ...patch}};
+        Object.assign(state, update);
+        for (const listener of listeners) listener(Object.fromEntries(Object.entries(update).map(([k, v]) => [k, { newValue: v }])), 'local');
       };
       window.originalEmojiImage = document.querySelector('#emojiImage');
     });
     await page.addScriptTag({ path: path.join(dist, 'fluentflags-chrome/flag-data.js') });
+    await page.addScriptTag({ path: path.join(__dirname, 'src/renderer.js') });
     await page.addScriptTag({ path: path.join(__dirname, 'src/content.js') });
+    assert.equal(await page.locator('[data-fluentflags]').count(), 0);
+    assert.equal(await page.evaluate(() => document.fonts.size), 0);
+    await page.evaluate(() => window.setExtension({enabled:true}));
     await page.waitForFunction(count => document.querySelectorAll('#flags [data-fluentflags]').length === count, flags.length);
     assert.equal(await page.locator('#mixed').textContent(), original.text);
     assert.equal(await page.locator('#mixed').evaluate(e => getComputedStyle(e).fontFamily), original.font);
     assert.equal(await page.locator('#mixed [data-fluentflags]').count(), 3);
+    await page.locator('#dynamic').evaluate(el => el.innerHTML = '<b role="img">🇨🇳</b><i>🇿🇿 🏴‍☠️ 🇨🇳︎</i>');
+    await page.waitForTimeout(80);
+    assert.equal(await page.locator('#dynamic [data-fluentflags]').count(), 0);
     assert.equal(await page.locator('#code [data-fluentflags]').count(), 0);
     assert.equal(await page.locator('#editor [data-fluentflags]').count(), 0);
     assert.equal(await page.locator('#search').inputValue(), 'search 🇯🇵 123 😀');
-    assert.match(await page.locator('#search').evaluate(e => getComputedStyle(e).fontFamily), /FluentFlags Regional/);
+    assert.equal(await page.locator('#search').evaluate(e => e.style.fontFamily), '');
+    assert.equal(await page.locator('.emoji [data-fluentflags]').count(), 0);
+    await page.evaluate(() => window.setExtension({inputs:true}));
+    await page.waitForFunction(() => document.querySelector('#search').style.fontFamily.includes('FluentFlags'));
+    assert.match(await page.locator('#search').evaluate(e => getComputedStyle(e).fontFamily), /FluentFlagsInputs/);
     assert.doesNotMatch(await page.locator('#password').evaluate(e => getComputedStyle(e).fontFamily), /FluentFlags/);
-    assert(await page.evaluate(() => document.fonts.check('28px "FluentFlags WebExtension"')));
+    assert(await page.evaluate(() => document.fonts.check('28px "FluentFlagsSite"')));
     assert(await page.evaluate(() => {
       const canvas = document.createElement('canvas'); canvas.width = canvas.height = 96;
-      const ctx = canvas.getContext('2d'); ctx.font = '72px "FluentFlags WebExtension"'; ctx.fillText('🇨🇳', 0, 74);
+      const ctx = canvas.getContext('2d'); ctx.font = '72px "FluentFlagsSite"'; ctx.fillText('🇨🇳', 0, 74);
       const rgba = ctx.getImageData(0, 0, 96, 96).data;
       for (let i = 0; i < rgba.length; i += 4) if (rgba[i + 3] && rgba[i] !== rgba[i + 1]) return true;
       return false;
@@ -77,7 +92,7 @@ async function engineTest(engine, url) {
     await page.waitForFunction(() => !document.querySelector('#dynamic [data-fluentflags]'));
     assert.equal(await page.locator('#dynamic').textContent(), 'new framework textContent update');
     assert.equal(await page.locator('#emojiImage').count(), 1);
-    await page.evaluate(() => window.setExtension({ replaceImages: true }));
+    await page.evaluate(() => window.setExtension({ images: true }));
     await page.waitForFunction(() => document.querySelector('[data-fluentflags="image"]'));
     assert.equal(await page.locator('#normalImage').count(), 1);
     await page.evaluate(() => window.setExtension({ enabled: false }));
@@ -85,10 +100,8 @@ async function engineTest(engine, url) {
     assert.equal(await page.locator('#mixed').textContent(), original.text);
     assert(await page.evaluate(() => document.querySelector('#emojiImage') === window.originalEmojiImage));
     assert.doesNotMatch(await page.locator('#search').evaluate(e => getComputedStyle(e).fontFamily), /FluentFlags/);
-    await page.evaluate(() => window.setExtension({ enabled: true, disabledHosts: [location.hostname] }));
-    await page.waitForTimeout(120);
-    assert.equal(await page.locator('[data-fluentflags]').count(), 0);
-    await page.evaluate(() => window.setExtension({ disabledHosts: [], inputFlags: false }));
+    assert.equal(await page.evaluate(() => document.fonts.size), 0);
+    await page.evaluate(() => window.setExtension({enabled:true, inputs:false}));
     await page.waitForFunction(() => document.querySelector('#flags [data-fluentflags]'));
     assert.doesNotMatch(await page.locator('#search').evaluate(e => getComputedStyle(e).fontFamily), /FluentFlags/);
     console.log(`PASS ${engine.name()}: 262 flags, color font, original text/input, dynamic content, image opt-in, restore, host exclusion`);
@@ -102,13 +115,28 @@ async function realChromeExtension(url) {
     args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`]
   });
   try {
-    const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
+    context.setDefaultTimeout(7000);
+    const manager = await context.newPage();
+    await manager.goto('chrome://extensions/');
+    const id = await manager.locator('extensions-item').filter({hasText:'FluentFlags'}).getAttribute('id');
     const page = await context.newPage();
-    await page.goto(url);
-    await page.waitForFunction(count => document.querySelectorAll('#flags [data-fluentflags]').length === count, flags.length);
-    const id = new URL(worker.url()).hostname;
+    page.setDefaultTimeout(6000);
+    page.on('pageerror', console.error);
     const popup = await context.newPage();
     await popup.goto(`chrome-extension://${id}/popup.html`);
+    await popup.evaluate(() => chrome.storage.local.clear());
+    await page.goto(url);
+    await page.bringToFront();
+    await popup.reload();
+    await popup.waitForFunction(() => !document.getElementById('enabled').disabled);
+    assert.equal(await page.locator('[data-fluentflags]').count(), 0);
+    await popup.locator('#enabled').check();
+    await page.waitForFunction(count => document.querySelectorAll('#flags [data-fluentflags]').length === count, flags.length);
+    const other = await context.newPage();
+    await other.goto(url.replace('127.0.0.1', 'localhost'));
+    await other.waitForTimeout(150);
+    assert.equal(await other.locator('[data-fluentflags]').count(), 0);
+    await other.close();
     await popup.locator('#enabled').uncheck();
     await page.waitForFunction(() => !document.querySelector('[data-fluentflags]'));
     await popup.locator('#enabled').check();

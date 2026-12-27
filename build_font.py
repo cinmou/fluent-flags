@@ -703,7 +703,7 @@ def allocate_palette(font, required_rgbas, reusable_cpal, protected_cpal):
     return color_map
 
 
-def build(output, source=None):
+def build(output, source=None, browser=False):
     mapping = json.loads((ROOT / "mapping.json").read_text(encoding="utf-8"))
     points = sorted({ord(char) for entry in mapping.values() for char in entry["sequence"]})
     font = TTFont(source) if source else standalone(points)
@@ -729,9 +729,17 @@ def build(output, source=None):
 
     span = font["head"].unitsPerEm
     advance = font["hmtx"][cmap[0x1F3F4]][0] if (source and 0x1F3F4 in cmap) else span
-    unit_svg = 72.0 if source else 64.0
+    # Match our Windows build's spacing without copying any system glyphs.
+    if browser:
+        advance = 2812
+        hhea, os2 = font["hhea"], font["OS/2"]
+        hhea.ascent = os2.sTypoAscender = 1491
+        hhea.descent = os2.sTypoDescender = -431
+        hhea.lineGap = os2.sTypoLineGap = 269
+        os2.usWinAscent, os2.usWinDescent = 2210, 514
+    unit_svg = 72.0 if source or browser else 64.0
     center_x = advance / 2.0
-    center_y = 725.0 if source else 716.0
+    center_y = 725.0 if source or browser else 716.0
     base_xform = Transform(
         unit_svg, 0.0, 0.0, -unit_svg, center_x - 16.0 * unit_svg, center_y + 16.0 * unit_svg
     )
@@ -1017,6 +1025,7 @@ def main():
         action="store_true",
         help="Fetch and patch Chasmical/flag-emojis-for-windows release font",
     )
+    source_group.add_argument("--browser", action="store_true", help="Match the Windows flag layout")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     source = chasmical_font() if args.chasmical else args.segoe
@@ -1025,7 +1034,7 @@ def main():
     if any(part.casefold() == "windows" for part in args.output.resolve().parts):
         parser.error("Choose an output path outside the Windows system directory")
     try:
-        build(args.output, source)
+        build(args.output, source, args.browser)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
 
