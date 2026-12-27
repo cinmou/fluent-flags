@@ -591,7 +591,7 @@ def detect_existing_flag_state(source_path, font, mapping):
             existing_base[code] = order[gids[0]]
 
     target_set = set(existing_base.values())
-    if not target_set or "COLR" not in font:
+    if "COLR" not in font:
         return existing_base, [], [], set()
 
     colr = font["COLR"].table
@@ -610,9 +610,15 @@ def detect_existing_flag_state(source_path, font, mapping):
                     other_layers.add(lr.LayerGlyph)
                     other_cpal.add(lr.PaletteIndex)
 
+    visited = set()
+
     def walk_v1(paint, is_flag):
         if paint is None:
             return
+        key = (id(paint), is_flag)
+        if key in visited:
+            return
+        visited.add(key)
         if hasattr(paint, "Glyph"):
             (flag_layers if is_flag else other_layers).add(paint.Glyph)
         if not is_flag:
@@ -633,6 +639,9 @@ def detect_existing_flag_state(source_path, font, mapping):
     if colr.BaseGlyphList:
         for rec in colr.BaseGlyphList.BaseGlyphPaintRecord:
             walk_v1(rec.Paint, rec.BaseGlyph in target_set)
+    if not target_set and colr.LayerList:
+        for paint in colr.LayerList.Paint:
+            walk_v1(paint, False)
 
     cmap_glyphs = set(font.getBestCmap().values())
     gsub_glyphs = set()
@@ -668,13 +677,161 @@ def detect_existing_flag_state(source_path, font, mapping):
     return existing_base, reusable_glyphs, reusable_cpal, other_cpal
 
 
+def collect_glyph_references(value, glyph_names, protected, visited):
+    """Protect glyph names in the decoded cmap and OpenType layout tables."""
+    if isinstance(value, str):
+        if value in glyph_names:
+            protected.add(value)
+        return
+    if id(value) in visited:
+        return
+    visited.add(id(value))
+    if isinstance(value, dict):
+        for key, item in value.items():
+            collect_glyph_references(key, glyph_names, protected, visited)
+            collect_glyph_references(item, glyph_names, protected, visited)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            collect_glyph_references(item, glyph_names, protected, visited)
+    elif hasattr(value, "__dict__") and not isinstance(value, TTFont):
+        for key, item in vars(value).items():
+            if key not in {"reader", "font", "ttFont"}:
+                collect_glyph_references(item, glyph_names, protected, visited)
+
+
+def reclaim_duplicate_color_layers(font, needed, reserved):
+    """Redirect color-only references to equivalent outlines and free their old slots."""
+    # Unknown tables may contain glyph IDs that this pass cannot track.
+    supported_tables = {
+        "GlyphOrder", "head", "hhea", "maxp", "OS/2", "hmtx", "cmap", "fpgm",
+        "prep", "cvt ", "loca", "glyf", "kern", "name", "post", "gasp",
+        "COLR", "CPAL", "GDEF", "GPOS", "GSUB", "meta", "DSIG",
+    }
+    untracked = set(font.keys()) - supported_tables
+    if untracked:
+        raise ValueError(f"Cannot reclaim glyph slots with untracked tables: {', '.join(sorted(untracked))}")
+
+    order = font.getGlyphOrder()
+    glyph_names = set(order)
+    protected = set(order[:4])
+    visited = set()
+    for tag in ("cmap", "kern", "GDEF", "GPOS", "GSUB"):
+        if tag not in font:
+            continue
+        table = font[tag]
+        if tag in {"GDEF", "GPOS", "GSUB"}:
+            table.table.ensureDecompiled(recurse=True)
+        elif tag == "cmap":
+            table.ensureDecompiled(recurse=True)
+        collect_glyph_references(table, glyph_names, protected, visited)
+    # PostScript glyph names can be used independently of the character map.
+    protected.update(getattr(font["post"], "extraNames", ()))
+
+    glyf = font["glyf"]
+    for name in order:
+        glyph = glyf[name]
+        if glyph.isComposite():
+            protected.update(glyph.getComponentNames(glyf))
+
+    colr = font["COLR"].table
+    v0_layers = colr.LayerRecordArray.LayerRecord if colr.LayerRecordArray else []
+    if colr.BaseGlyphRecordArray:
+        protected.update(record.BaseGlyph for record in colr.BaseGlyphRecordArray.BaseGlyphRecord)
+    if colr.ClipList:
+        protected.update(colr.ClipList.clips)
+    pending = list(colr.LayerList.Paint) if colr.LayerList else []
+    if colr.BaseGlyphList:
+        for record in colr.BaseGlyphList.BaseGlyphPaintRecord:
+            protected.add(record.BaseGlyph)
+            pending.append(record.Paint)
+
+    layer_paints = []
+    visited.clear()
+    while pending:
+        paint = pending.pop()
+        if id(paint) in visited:
+            continue
+        visited.add(id(paint))
+        if paint.Format == ot.PaintFormat.PaintColrGlyph:
+            protected.add(paint.Glyph)
+            continue
+        if paint.Format == ot.PaintFormat.PaintGlyph:
+            layer_paints.append(paint)
+        pending.extend(paint.getChildren(colr))
+
+    groups = {}
+    layers = {paint.Glyph for paint in layer_paints}
+    layers.update(layer.LayerGlyph for layer in v0_layers)
+    for name in sorted(layers - reserved, key=font.getGlyphID):
+        glyph = glyf[name]
+        if glyph.numberOfContours > 0:
+            bounds = (glyph.xMin, glyph.yMin, glyph.xMax, glyph.yMax)
+            key = (glyph_signature(glyph), bytes(glyph.program.getBytecode()), font["hmtx"][name], bounds)
+            groups.setdefault(key, []).append(name)
+
+    aliases = {}
+    for names in groups.values():
+        keep = next((name for name in names if name in protected), names[0])
+        for name in names:
+            if name != keep and name not in protected:
+                aliases[name] = keep
+                if len(aliases) == needed:
+                    break
+        if len(aliases) == needed:
+            break
+    if len(aliases) < needed:
+        raise ValueError(f"Insufficient glyph IDs: need {needed} more, found {len(aliases)} reusable layer slots")
+
+    for paint in layer_paints:
+        paint.Glyph = aliases.get(paint.Glyph, paint.Glyph)
+    for layer in v0_layers:
+        layer.LayerGlyph = aliases.get(layer.LayerGlyph, layer.LayerGlyph)
+    return list(aliases)
+
+
+def fit_palette_colors(required, color_map, available):
+    """Keep the clay highlights exact and spend free slots on the largest color errors."""
+    missing = sorted(required - color_map.keys())
+    if len(missing) <= available:
+        return missing, {}
+    if not color_map:
+        raise ValueError("Insufficient CPAL entries to build the flag palette")
+
+    candidates = list(color_map)
+    existing = np.asarray(candidates, dtype=np.int32)
+    wanted = np.asarray(missing, dtype=np.int32)
+    errors = np.empty(len(missing), dtype=np.int64)
+    closest = []
+    for i, color in enumerate(wanted):
+        distance = ((existing - color) ** 2).sum(axis=1)
+        nearest = int(distance.argmin())
+        closest.append(candidates[nearest])
+        errors[i] = distance[nearest]
+
+    lighting = [i for i, rgba in enumerate(missing) if rgba in {(0, 0, 0, 255), (255, 255, 255, 255)}]
+    if len(lighting) > available:
+        raise ValueError("Insufficient CPAL entries for the clay lighting colors")
+    allocated = []
+    for slot in range(available):
+        index = lighting[slot] if slot < len(lighting) else int(errors.argmax())
+        rgba = missing[index]
+        allocated.append(rgba)
+        distance = ((wanted - wanted[index]) ** 2).sum(axis=1)
+        improved = distance < errors
+        for i in np.flatnonzero(improved):
+            closest[i] = rgba
+        errors[improved] = distance[improved]
+    approximations = {rgba: substitute for rgba, substitute in zip(missing, closest) if rgba != substitute}
+    return allocated, approximations
+
+
 def allocate_palette(font, required_rgbas, reusable_cpal, protected_cpal):
-    """Map each (R, G, B, A) byte tuple to an exact CPAL palette index."""
+    """Map flag colors to CPAL entries while keeping the source emoji palette intact."""
     if "CPAL" not in font:
         ordered = sorted(required_rgbas)
         entries = [(r / 255.0, g / 255.0, b / 255.0, a / 255.0) for r, g, b, a in ordered]
         font["CPAL"] = buildCPAL([entries])
-        return {rgba: idx for idx, rgba in enumerate(ordered)}
+        return {rgba: idx for idx, rgba in enumerate(ordered)}, {}
 
     cpal = font["CPAL"]
     primary = cpal.palettes[0]
@@ -684,14 +841,18 @@ def allocate_palette(font, required_rgbas, reusable_cpal, protected_cpal):
             c = primary[idx]
             color_map.setdefault((c.red, c.green, c.blue, c.alpha), idx)
 
-    free_slots = list(reusable_cpal)
-    for rgba in sorted(required_rgbas):
-        if rgba in color_map:
-            continue
+    # Use nearby colors only when palette indices mean the same thing in every theme.
+    available = len(reusable_cpal) + 65535 - cpal.numPaletteEntries
+    if len(cpal.palettes) == 1:
+        new_colors, approximations = fit_palette_colors(required_rgbas, color_map, available)
+    else:
+        new_colors, approximations = sorted(required_rgbas - color_map.keys()), {}
+    free_slots = iter(reusable_cpal)
+    for rgba in new_colors:
         r, g, b, a = rgba
         entry = C_P_A_L_.Color(red=r, green=g, blue=b, alpha=a)
-        if free_slots:
-            slot = free_slots.pop(0)
+        slot = next(free_slots, None)
+        if slot is not None:
             for pal in cpal.palettes:
                 pal[slot] = entry
             color_map[rgba] = slot
@@ -705,7 +866,8 @@ def allocate_palette(font, required_rgbas, reusable_cpal, protected_cpal):
             if cpal.paletteEntryLabels:
                 cpal.paletteEntryLabels.append(0xFFFF)
             color_map[rgba] = slot
-    return color_map
+    color_map.update({rgba: color_map[substitute] for rgba, substitute in approximations.items()})
+    return color_map, approximations
 
 
 def build(output, source=None, browser=False):
@@ -756,20 +918,12 @@ def build(output, source=None, browser=False):
     # Prepare vector contours and deduplicate across all 262 flags
     unique_layer_glyphs = {}
     layer_glyph_objects = {}
-    pool_cursor = 0
-    created_layer_names = []
 
     def register_glyph(glyph):
-        nonlocal pool_cursor
         sig = glyph_signature(glyph)
         if sig in unique_layer_glyphs:
             return unique_layer_glyphs[sig]
-        if pool_cursor < len(reusable_glyphs):
-            gname = reusable_glyphs[pool_cursor]
-            pool_cursor += 1
-        else:
-            gname = f"ff.layer.{len(created_layer_names)}"
-            created_layer_names.append(gname)
+        gname = f"ff.layer.{len(unique_layer_glyphs)}"
         unique_layer_glyphs[sig] = gname
         layer_glyph_objects[gname] = glyph
         return gname
@@ -807,10 +961,31 @@ def build(output, source=None, browser=False):
         for _, rgba in layers:
             required_colors.add(rgba)
 
-    # Update GlyphOrder only if new glyphs are needed
-    added_glyphs = list(missing_points.values()) + new_base_names + created_layer_names
+    # Assign temporary layer names to reusable slots before extending the font.
+    order = font.getGlyphOrder()
+    new_components_and_flags = list(missing_points.values()) + new_base_names
+    extra_layers = max(0, len(layer_glyph_objects) - len(reusable_glyphs))
+    shortage = len(order) + len(new_components_and_flags) + extra_layers - 65535
+    reclaimed = []
+    if shortage > 0 and source:
+        if shortage > extra_layers:
+            raise ValueError("Insufficient glyph IDs for the new flag ligatures and components")
+        reclaimed = reclaim_duplicate_color_layers(font, shortage, {*reusable_glyphs, *base_names.values()})
+
+    slots = reusable_glyphs + reclaimed
+    replacements = dict(zip(layer_glyph_objects, slots))
+    added_glyphs = new_components_and_flags + [name for name in layer_glyph_objects if name not in replacements]
+    unused_glyphs = reusable_glyphs[len(replacements):]
+    if replacements:
+        layer_glyph_objects = {replacements.get(name, name): glyph for name, glyph in layer_glyph_objects.items()}
+        clip_glyphs = {kind: replacements.get(name, name) for kind, name in clip_glyphs.items()}
+        flag_specs = {
+            code: (kind, clip_glyphs[kind], [(replacements.get(name, name), rgba) for name, rgba in layers])
+            for code, (kind, _, layers) in flag_specs.items()
+        }
+
     if added_glyphs:
-        order = font.getGlyphOrder() + added_glyphs
+        order = order + added_glyphs
         if len(order) > 65535 or len(set(order)) != len(order):
             raise ValueError(f"Insufficient glyph IDs ({len(order)} > 65535) or duplicate glyph names")
         font.setGlyphOrder(order)
@@ -835,7 +1010,7 @@ def build(output, source=None, browser=False):
     for gname, glyph in layer_glyph_objects.items():
         font["glyf"][gname] = glyph
         font["hmtx"][gname] = (0, glyph.xMin if glyph.numberOfContours > 0 else 0)
-    for unused_gname in reusable_glyphs[pool_cursor:]:
+    for unused_gname in unused_glyphs:
         font["glyf"][unused_gname] = TTGlyphPen(None).glyph()
         font["hmtx"][unused_gname] = (0, 0)
 
@@ -877,11 +1052,10 @@ def build(output, source=None, browser=False):
         class_defs = font["GDEF"].table.GlyphClassDef.classDefs
         for gname in [*base_names.values(), *layer_glyph_objects.keys()]:
             class_defs.setdefault(gname, 2)
-        for unused_gname in reusable_glyphs[pool_cursor:]:
+        for unused_gname in unused_glyphs:
             class_defs.pop(unused_gname, None)
 
-    # Allocate exact lossless CPAL palette colors
-    palette_map = allocate_palette(font, required_colors, reusable_cpal, protected_cpal)
+    palette_map, approximations = allocate_palette(font, required_colors, reusable_cpal, protected_cpal)
     white_idx = palette_map[WHITE_RGBA]
     black_idx = palette_map[BLACK_RGBA]
 
@@ -899,9 +1073,9 @@ def build(output, source=None, browser=False):
         center_y + 10.0 * unit_svg,
     )
     clay_overlays = {
-        "rect": clay_overlay_layers(rect_clip_glyph, rect_box, px, white_idx, black_idx),
-        "square": clay_overlay_layers(square_clip_glyph, square_box, px, white_idx, black_idx),
-        "np": nepal_clay_overlay_layers(np_clip_glyph, px, white_idx, black_idx),
+        "rect": clay_overlay_layers(clip_glyphs["rect"], rect_box, px, white_idx, black_idx),
+        "square": clay_overlay_layers(clip_glyphs["square"], square_box, px, white_idx, black_idx),
+        "np": nepal_clay_overlay_layers(clip_glyphs["np"], px, white_idx, black_idx),
     }
 
     glyph_map = font.getReverseGlyphMap()
@@ -1032,8 +1206,15 @@ def build(output, source=None, browser=False):
         temp.replace(output)
     print(
         f"{output} · {len(base_names)} clay flag ligatures · "
-        f"{len(layer_glyph_objects)} vector shapes · {len(required_colors)} exact colors"
+        f"{len(layer_glyph_objects)} vector shapes · {len(required_colors)} requested colors"
     )
+    if reclaimed:
+        print(f"Reclaimed {len(reclaimed)} glyph slots from equivalent color layers")
+    if approximations:
+        max_error = max(
+            abs(a - b) for rgba, substitute in approximations.items() for a, b in zip(rgba, substitute)
+        )
+        print(f"Approximated {len(approximations)} flag colors (largest channel difference: {max_error}/255)")
 
 
 def main():
