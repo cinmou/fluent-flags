@@ -10,7 +10,7 @@ assert.deepEqual(Buffer.from(script.match(/atob\("([^"]+)"/)[1], 'base64'),
 async function check(engine) {
   const browser = await engine.launch();
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({locale:'zh-CN'});
     page.on('console', msg => console.log(msg.text()));
     page.on('pageerror', err => console.error(err));
     page.setDefaultTimeout(6000);
@@ -18,16 +18,19 @@ async function check(engine) {
       '</p><input type="search"><code>🇬🇧</code><img class="emoji" alt="🇬🇧">');
     await page.evaluate(() => {
       const values = new Map([["inputFlags", true], ["replaceImages", true]]);
-      window.menu = {};
+      window.menu = {}; window.labels = {};
       window.GM_getValue = (key, fallback) => values.get(key) ?? fallback;
       window.GM_setValue = (key, value) => values.set(key, value);
-      window.GM_registerMenuCommand = (_, callback, {id}) => {
+      window.GM_registerMenuCommand = (label, callback, {id}) => {
         id ??= ['enabled','images','inputs'][Object.keys(menu).length];
-        menu[id] = callback;
+        menu[id] = callback; labels[id] = label;
         return id;
       };
     });
     await page.addScriptTag({content: script});
+    assert.deepEqual(await page.evaluate(() => Object.values(labels)), [
+      '【已关闭】本站旗帜替换', '【已开启】保留网站自带的 Emoji', '【已关闭】输入框旗帜'
+    ]);
     assert.equal(await page.locator('span').count(), 0);
     assert.equal(await page.evaluate(() => document.fonts.size), 0);
     await page.evaluate(() => menu.enabled());
@@ -51,6 +54,8 @@ async function check(engine) {
     await page.locator('img').evaluate(e => {e.width = e.height = 24;});
     await page.evaluate(() => menu.images());
     await page.waitForSelector('[data-fluentflags=image]');
+    assert.equal(await page.evaluate(() => labels.images), '【已关闭】保留网站自带的 Emoji');
+    assert.equal(await page.evaluate(() => labels.enabled), '【已开启】本站旗帜替换');
     await page.evaluate(() => menu.enabled());
     await page.waitForFunction(() => !document.querySelector('span') && document.querySelector('img') !== null);
     await page.evaluate(() => menu.enabled());

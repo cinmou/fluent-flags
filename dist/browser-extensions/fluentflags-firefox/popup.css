@@ -1,2 +1,36 @@
-:root{color-scheme:light dark;font:14px/1.5 system-ui,sans-serif;color:light-dark(#172334,#edf3ff);background:light-dark(#f7f9fc,#151d29)}
-body{width:340px;margin:0;padding:20px}header{display:flex;align-items:center;gap:12px;margin-bottom:16px}.mark{background:#126bc5;color:#fff;border-radius:12px;padding:10px;font-weight:800}h1{font-size:20px;margin:0}header p{margin:0;color:light-dark(#526174,#a8b8cd);font-size:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid light-dark(#e0e7ef,#2c394c)}small{display:block;color:light-dark(#526174,#a8b8cd);font-size:11px;max-width:285px;overflow-wrap:anywhere}input{accent-color:#1476d0;width:18px;height:18px;flex-shrink:0}footer{font-size:11px;color:light-dark(#526174,#a8b8cd)}#status{font-size:12px;margin:8px 0;min-height:18px;color:light-dark(#126040,#7ad2af)}
+:root {
+  color-scheme: light dark;
+  font: 14px/1.5 system-ui, sans-serif;
+  color: light-dark(#172334, #edf3ff);
+  background: light-dark(#f7f9fc, #151d29);
+  --muted: light-dark(#526174, #b7c4d5);
+  --on: light-dark(#076443, #71e2b2);
+}
+body { width: 330px; margin: 0; padding: 18px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.mark { background: #126bc5; color: white; border-radius: 12px; padding: 10px; font-weight: 800; }
+h1 { font-size: 18px; margin: 0; }
+p { margin: 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+label {
+  display: grid;
+  grid-template-columns: 1fr auto 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid light-dark(#dce4ec, #344156);
+  cursor: pointer;
+}
+label:has(:disabled) { color: var(--muted); cursor: default; }
+label span { grid-column: 2; grid-row: 1; font-size: 13px; font-weight: 600; color: var(--muted); }
+input { grid-column: 3; grid-row: 1; margin: 0; cursor: inherit; }
+input:checked + span { color: var(--on); }
+input:disabled + span { color: var(--muted); }
+@media (forced-colors: none) {
+  input { appearance: none; padding: 3px; border-radius: 12px; background: #667487; }
+  input::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: white; }
+  input:checked { background: #078356; }
+  input:checked::before { transform: translateX(18px); }
+  input:disabled { opacity: .45; }
+  input:focus-visible { outline: 2px solid #2684ee; outline-offset: 3px; }
+}
+#status { margin-top: 12px; }

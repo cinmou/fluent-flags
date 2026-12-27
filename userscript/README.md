@@ -17,19 +17,19 @@
 2. If you already use the FluentFlags browser extension, disable it to avoid
    processing flags twice.
 3. [Open the script](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js), choose **Install**, and reload your tabs.
-4. Open the Tampermonkey menu and choose **Enable on this site**.
+4. Open the Tampermonkey menu and choose **FluentFlags on this site**.
 
 ## Controls
 
 All settings apply to the current hostname. Version 1.1 starts with every site off,
 including on upgrade. Old global preferences are ignored.
 
-- **Enable on this site** is off by default. Until enabled, the script reads the
+- **FluentFlags on this site** is off by default. Until enabled, the script reads the
   site preference without loading a font, scanning page text, or observing changes.
 - **Keep site emoji** is on by default. It skips elements marked with `.emoji`,
   `.twemoji`, `[data-emoji]`, or `role="img"`. Turn it off to include these
   sequences and recognized flag images with an exact flag as their alt text.
-- **Style text fields** is off by default. When enabled, it handles supported
+- **Flags in text fields** is off by default. When enabled, it handles supported
   regional pairs in text and search inputs and textareas. Password fields and
   rich-text editors are skipped.
 

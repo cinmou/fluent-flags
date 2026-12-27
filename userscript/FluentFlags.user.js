@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FluentFlags
 // @namespace    https://github.com/cinmou/fluent-flags
-// @version      1.1.0
+// @version      1.1.1
 // @icon         https://raw.githubusercontent.com/cinmou/fluent-flags/main/dist/png_3d/un.png
 // @description  Display 262 Unicode flags with an embedded FluentFlags color font.
 // @description:zh-CN 用内嵌彩色字体显示 262 面旗帜，保留其他文字和 Emoji。
@@ -196,19 +196,21 @@ const options = GM_getValue(key, {});
 const zh = navigator.language.startsWith("zh");
 const update = () => render(options).catch(console.warn);
 const ids = {};
+
 function toggle(name, english, chinese, inverse = false) {
-  const label = (Boolean(options[name]) !== inverse ? "✓ " : "○ ") + (zh ? chinese : english);
+  const on = Boolean(options[name]) !== inverse;
+  const label = zh ? `【${on ? "已开启" : "已关闭"}】${chinese}` : `[${on ? "ON" : "OFF"}] ${english}`;
   ids[name] = GM_registerMenuCommand(label, () => {
     options[name] = !options[name];
     GM_setValue(key, options);
     update();
     menu();
-  }, {id:ids[name]});
+  }, {id: ids[name]});
 }
 function menu() {
-  toggle("enabled", "Enable on this site", "在本站启用");
+  toggle("enabled", "FluentFlags on this site", "本站旗帜替换");
   toggle("images", "Keep site emoji", "保留网站自带的 Emoji", true);
-  toggle("inputs", "Style text fields", "处理文本框中的旗帜");
+  toggle("inputs", "Flags in text fields", "输入框旗帜");
 }
 menu();
 update();

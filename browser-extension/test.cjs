@@ -132,6 +132,11 @@ async function realChromeExtension(url) {
     assert.equal(await page.locator('[data-fluentflags]').count(), 0);
     await popup.locator('#enabled').check();
     await page.waitForFunction(count => document.querySelectorAll('#flags [data-fluentflags]').length === count, flags.length);
+    assert.deepEqual(await popup.locator('label span').allTextContents(), ['已开启','已开启','已关闭']);
+    await popup.locator('#inputs').check();
+    assert.equal(await popup.locator('#inputs + span').textContent(), '已开启');
+    await popup.locator('#inputs').uncheck();
+    await popup.locator('body').screenshot({path:path.join(results,'popup.png')});
     const other = await context.newPage();
     await other.goto(url.replace('127.0.0.1', 'localhost'));
     await other.waitForTimeout(150);

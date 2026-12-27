@@ -4,10 +4,9 @@
 <title>FluentFlags</title>
 <link rel="stylesheet" href="popup.css">
 <header><span class="mark">FF</span><div><h1>FluentFlags</h1><p id="hostname">正在读取…</p></div></header>
-<label class="row">在本站显示 FluentFlags<input id="enabled" type="checkbox" disabled></label>
-<label class="row"><span>保留网站自带的 Emoji<small>保护已标注的 Emoji 和旗帜图片</small></span><input id="preserve" type="checkbox" checked disabled></label>
-<label class="row">处理文本框中的旗帜<input id="inputs" type="checkbox" disabled></label>
+<label>本站旗帜替换<input id="enabled" type="checkbox" role="switch" disabled><span aria-hidden="true"></span></label>
+<label>保留网站自带的 Emoji<input id="preserve" type="checkbox" role="switch" checked disabled><span aria-hidden="true"></span></label>
+<label>输入框旗帜<input id="inputs" type="checkbox" role="switch" disabled><span aria-hidden="true"></span></label>
 <p id="status" role="status"></p>
-<footer>只影响当前主机名。关闭后恢复网站原样。</footer>
 <script src="popup.js"></script>
 </html>

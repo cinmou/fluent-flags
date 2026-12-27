@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "browser-extension" / "src"
 DIST = ROOT / "dist" / "browser-extensions"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 
 def build(font_path=None):

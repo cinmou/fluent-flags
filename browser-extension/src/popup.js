@@ -20,7 +20,10 @@ async function init() {
   inputs.checked = !!options.inputs;
   function sync() {
     inputs.disabled = preserve.disabled = !enabled.checked;
-    byId("status").textContent = enabled.checked ? "仅在本站启用" : "使用网站默认显示";
+    for (const control of [enabled, preserve, inputs]) {
+      control.nextElementSibling.textContent = control.checked ? "已开启" : "已关闭";
+    }
+    byId("status").textContent = enabled.checked ? "更改仅对本站生效。" : "使用网站默认显示。其余两项在开启本站替换后生效。";
   }
   sync();
   document.addEventListener("change", () => {
