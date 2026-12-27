@@ -6,8 +6,8 @@ Load FluentFlags locally in Chrome, Edge, or Firefox. The bundled font covers al
 
 | Browser | Package | Installation |
 | --- | --- | --- |
-| Chrome, Chromium, Edge | [Chrome ZIP](../dist/browser-extensions/fluentflags-chrome-1.2.0.zip) | [Load unpacked](#chrome) |
-| Firefox | [Firefox ZIP](../dist/browser-extensions/fluentflags-firefox-1.2.0.zip) | [Temporary add-on](#firefox) |
+| Chrome, Chromium, Edge | [Chrome ZIP](../dist/browser-extensions/fluentflags-chrome-1.2.1.zip) | [Load unpacked](#chrome) |
+| Firefox | [Firefox ZIP](../dist/browser-extensions/fluentflags-firefox-1.2.1.zip) | [Temporary add-on](#firefox) |
 
 [Unpacked folders and fonts](../dist/browser-extensions/) · [Userscript with automatic updates](../userscript/README.md)
 
@@ -32,8 +32,8 @@ See [Mozilla's temporary installation guide](https://extensionworkshop.com/docum
 **Global** sets the defaults for all sites. **Site** overrides them for the
 current hostname. Site preferences from 1.1 take priority.
 
-Select **Follow** to inherit an individual setting. The selected button shows
-its current value.
+Select **Follow global** to inherit an individual setting. The On and Off
+buttons always show the effective value.
 
 - **Flags** starts off. Disabled pages load no font and have no DOM observer.
 - **Keep site emoji** starts on. Turning it off also handles marked emoji and

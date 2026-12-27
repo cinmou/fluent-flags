@@ -8,18 +8,20 @@
   --blue: light-dark(#115da9, #91c5ff);
 }
 body { width: 316px; margin: 0; padding: 12px 18px 18px; }
-header, nav, section, .choices { display: flex; align-items: center; gap: 6px; }
+header, .choices { display: flex; align-items: center; gap: 6px; }
 h1 { font-size: 18px; margin: 0 auto 0 0; }
-nav { margin: 10px 0 4px; border-bottom: 1px solid var(--surface); }
+nav { display: grid; grid-template-columns: 2fr 1fr; margin: 10px 0 4px; border-bottom: 1px solid var(--surface); }
 button { padding: 7px 12px; border: 0; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
 nav button { border-bottom: 2px solid transparent; }
 nav button[aria-pressed=true] { border-color: var(--blue); color: var(--blue); font-weight: 650; }
 #site { max-width: 242px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-section { justify-content: space-between; padding-top: 14px; }
-.choices { gap: 2px; padding: 3px; background: var(--surface); border-radius: 9px; }
-.choices button { padding: 5px 10px; border-radius: 6px; font-size: 13px; }
+section { display: grid; align-items: center; grid-template-columns: 1fr 80px 94px; gap: 8px; padding-top: 14px; }
+section > button { padding: 4px; font-size: 12px; border-radius: 6px; }
+section > button[aria-pressed=true] { color: var(--blue); background: var(--surface); font-weight: 600; }
+.choices { grid-column: 3; gap: 2px; padding: 3px; background: var(--surface); border-radius: 9px; }
+.choices button { flex: 1; padding: 5px 0; border-radius: 6px; font-size: 13px; }
 .choices button[aria-pressed=true] { background: var(--blue); color: light-dark(white,#102039); font-weight: 650; outline: 1px solid transparent; }
 button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.choices button:first-child:nth-last-child(3) { min-width: 72px; }
+section > button[aria-pressed=true]::before { content: "✓ "; }
 button:hover { text-decoration: underline; }
 p:empty { display: none; }

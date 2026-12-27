@@ -1,2 +1,2 @@
-904747ff303048f4e9644ba113f251c1cb9e48aa01d79dacca4b9c2e4dcb83f9  fluentflags-chrome-1.2.0.zip
-4514e55ca20f212427f731ca63d20f2a29baaeaf57b329f2692bf6474a4ad62c  fluentflags-firefox-1.2.0.zip
+7c9bc59b7e5e2faf50c1cc83785df6d7f61ec3171c7f2dff37ae25899742a1d1  fluentflags-chrome-1.2.1.zip
+fd2140ce9ee500b837818d1591a5d4db4b9b6b5872365acae73e3606f2ab750a  fluentflags-firefox-1.2.1.zip

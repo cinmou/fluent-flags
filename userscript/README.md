@@ -17,7 +17,7 @@
 2. If you already use the FluentFlags browser extension, disable it to avoid
    processing flags twice.
 3. [Open the script](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js), choose **Install**, and reload your tabs.
-4. Open the Tampermonkey menu and choose **[Site · OFF] Flags**.
+4. Open the Tampermonkey menu and choose **⚪ Site · Flags**.
 
 ## Controls
 

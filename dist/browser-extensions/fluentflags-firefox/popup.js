@@ -29,24 +29,25 @@ async function init() {
       group.setAttribute("role", "group");
       group.setAttribute("aria-label", label);
       const inverse = name === "images";
-      const inherited = !!defaults[name] !== inverse;
-      const follow = current[name] == null ? "跟随 · " + (inherited ? "开" : "关") : "跟随全局";
-      const selected = local && current[name] == null ? "auto" : !!current[name] !== inverse ? "on" : "off";
+      const follows = local && current[name] == null;
+      const on = !!(current[name] ?? defaults[name]) !== inverse;
       const choices = local ? ["auto","on","off"] : ["on","off"];
       for (const mode of choices) {
         const button = document.createElement("button");
         button.id = name + "-" + mode;
-        button.textContent = {auto: follow, on: "开", off: "关"}[mode];
-        button.setAttribute("aria-pressed", selected === mode);
+        const auto = mode === "auto";
+        button.textContent = auto ? "跟随全局" : mode === "on" ? "开" : "关";
+        button.setAttribute("aria-pressed", auto ? follows : (mode === "on") === on);
         button.onclick = () => {
-          if (selected === mode) return;
+          if (auto && follows) return;
           if (mode === "auto") delete current[name];
           else current[name] = (mode === "on") !== inverse;
           api.storage.local.set({[local ? key : "defaults"]: {...current}}).catch(report);
           draw();
           $(button.id).focus({preventScroll:true});
         };
-        group.append(button);
+        if (auto) row.append(button);
+        else group.append(button);
       }
       row.append(group);
       main.append(row);

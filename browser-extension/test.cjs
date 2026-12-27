@@ -131,6 +131,11 @@ async function realChromeExtension(url) {
     const click = id => popup.locator('#' + id).click();
     const selected = id => popup.waitForSelector('#' + id + '[aria-pressed=true]');
     await selected('enabled-auto');
+    await selected('enabled-off');
+    await selected('images-on');
+    const layout = () => popup.locator('.choices button').evaluateAll(buttons =>
+      buttons.map(b => { const {x,y,width,height} = b.getBoundingClientRect(); return [x,y,width,height]; }));
+    const originalLayout = await layout();
     assert.equal(await popup.locator('header').textContent(), 'FluentFlags');
     assert.equal(await page.locator('[data-fluentflags]').count(), 0);
     assert.equal(await popup.locator('header img').evaluate(img => img.naturalWidth), 256);
@@ -148,9 +153,13 @@ async function realChromeExtension(url) {
     await other.waitForSelector('[data-fluentflags=image]');
     await click('inputs-on');
     await other.waitForFunction(() => document.querySelector('#search').style.fontFamily.includes('FluentFlags'));
+    assert.deepEqual(await layout(), originalLayout);
+    await popup.locator('body').screenshot({path:path.join(results,'global-light.png')});
     await popup.emulateMedia({colorScheme:'dark'});
     await popup.locator('body').screenshot({path:path.join(results,'global.png')});
     await click('site');
+    assert.deepEqual(await layout(), originalLayout);
+    await popup.locator('body').screenshot({path:path.join(results,'site-dark.png')});
     await click('images-on');
     await page.waitForSelector('#emojiImage');
     await click('inputs-off');

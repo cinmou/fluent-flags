@@ -19,9 +19,9 @@ function refresh() {
       const value = target[name] ?? defaults[name] ?? false;
       const on = name === "images" ? !value : value;
       const inherits = local && target[name] == null;
-      const state = zh ? (on ? "开" : "关") : (on ? "ON" : "OFF");
+      const state = on ? "🟢" : "⚪";
       const suffix = inherits ? (zh ? "（跟随）" : " (auto)") : "";
-      command(scope + name, `[${prefix} · ${state}] ${zh ? cn : en}${suffix}`, () => {
+      command(scope + name, `${state} ${prefix} · ${zh ? cn : en}${suffix}`, () => {
         GM_setValue(scope, {...target, [name]: !value});
       });
     }
@@ -29,7 +29,7 @@ function refresh() {
     toggle("images", "保留网站 Emoji", "Keep site emoji");
     toggle("inputs", "输入框旗帜", "Text fields");
   }
-  command("reset", zh ? "本站全部跟随全局" : "Reset site to global", () => GM_setValue(key, {}));
+  command("reset", zh ? "↩️ 本站全部跟随全局" : "↩️ Reset site to global", () => GM_setValue(key, {}));
   render({...defaults, ...site}).catch(console.warn);
 }
 for (const name of [key, "defaults"]) {

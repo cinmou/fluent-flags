@@ -35,9 +35,9 @@ async function check(engine) {
     });
     await page.addScriptTag({content: script});
     assert.deepEqual(await page.evaluate(() => Object.values(labels)), [
-      '[全局 · 关] 旗帜替换', '[全局 · 开] 保留网站 Emoji', '[全局 · 关] 输入框旗帜',
-      '[本站 · 关] 旗帜替换（跟随）', '[本站 · 开] 保留网站 Emoji（跟随）',
-      '[本站 · 关] 输入框旗帜（跟随）', '本站全部跟随全局'
+      '⚪ 全局 · 旗帜替换', '🟢 全局 · 保留网站 Emoji', '⚪ 全局 · 输入框旗帜',
+      '⚪ 本站 · 旗帜替换（跟随）', '🟢 本站 · 保留网站 Emoji（跟随）',
+      '⚪ 本站 · 输入框旗帜（跟随）', '↩️ 本站全部跟随全局'
     ]);
     assert.equal(await page.locator('span').count(), 0);
     assert.equal(await page.evaluate(() => document.fonts.size), 0);
@@ -62,8 +62,8 @@ async function check(engine) {
     await page.locator('img').evaluate(e => {e.width = e.height = 24;});
     await page.evaluate(() => menu.images());
     await page.waitForSelector('[data-fluentflags=image]');
-    assert.equal(await page.evaluate(() => labels.images), '[本站 · 关] 保留网站 Emoji');
-    assert.equal(await page.evaluate(() => labels.enabled), '[本站 · 开] 旗帜替换');
+    assert.equal(await page.evaluate(() => labels.images), '⚪ 本站 · 保留网站 Emoji');
+    assert.equal(await page.evaluate(() => labels.enabled), '🟢 本站 · 旗帜替换');
     await page.evaluate(() => menu.enabled());
     await page.waitForFunction(() => !document.querySelector('span') && document.querySelector('img') !== null);
     await page.evaluate(() => menu.enabled());
@@ -73,13 +73,13 @@ async function check(engine) {
     assert.equal(await page.evaluate(() => document.fonts.size), 0);
     assert.equal(await page.locator('span').count(), 0);
     await page.evaluate(() => menu.global());
-    assert.equal(await page.evaluate(() => labels.enabled), '[本站 · 关] 旗帜替换');
+    assert.equal(await page.evaluate(() => labels.enabled), '⚪ 本站 · 旗帜替换');
     await page.evaluate(() => menu.reset());
     await page.waitForSelector('p span');
-    assert.equal(await page.evaluate(() => labels.enabled), '[本站 · 开] 旗帜替换（跟随）');
+    assert.equal(await page.evaluate(() => labels.enabled), '🟢 本站 · 旗帜替换（跟随）');
     await page.evaluate(() => { menu.keep(); menu.fields(); });
     await page.waitForSelector('[data-fluentflags=image]');
-    assert.equal(await page.evaluate(() => labels.inputs), '[本站 · 开] 输入框旗帜（跟随）');
+    assert.equal(await page.evaluate(() => labels.inputs), '🟢 本站 · 输入框旗帜（跟随）');
     await page.evaluate(() => menu.global());
     assert.equal(await page.locator('p span').count(), 0);
     await page.evaluate(() => remoteDefault(true));
