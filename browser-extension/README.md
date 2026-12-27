@@ -6,8 +6,8 @@ Load FluentFlags locally in Chrome, Edge, or Firefox. The bundled font covers al
 
 | Browser | Package | Installation |
 | --- | --- | --- |
-| Chrome, Chromium, Edge | [Chrome ZIP](../dist/browser-extensions/fluentflags-chrome-1.1.1.zip) | [Load unpacked](#chrome) |
-| Firefox | [Firefox ZIP](../dist/browser-extensions/fluentflags-firefox-1.1.1.zip) | [Temporary add-on](#firefox) |
+| Chrome, Chromium, Edge | [Chrome ZIP](../dist/browser-extensions/fluentflags-chrome-1.2.0.zip) | [Load unpacked](#chrome) |
+| Firefox | [Firefox ZIP](../dist/browser-extensions/fluentflags-firefox-1.2.0.zip) | [Temporary add-on](#firefox) |
 
 [Unpacked folders and fonts](../dist/browser-extensions/) · [Userscript with automatic updates](../userscript/README.md)
 
@@ -29,26 +29,24 @@ See [Mozilla's temporary installation guide](https://extensionworkshop.com/docum
 
 ## Controls
 
-Open the toolbar popup and enable FluentFlags for the current site.
+**Global** sets the defaults for all sites. **Site** overrides them for the
+current hostname. Site preferences from 1.1 take priority.
 
-All settings apply to the current hostname. Version 1.1 starts with every site off,
-including on upgrade. Old global preferences are ignored.
+Select **Follow** to inherit an individual setting. The selected button shows
+its current value.
 
-- **Enable on this site** is off by default. Until enabled, the script reads the
-  site preference without loading a font, scanning page text, or observing changes.
-- **Keep site emoji** is on by default. It skips elements marked with `.emoji`,
-  `.twemoji`, `[data-emoji]`, or `role="img"`. Turn it off to include these
-  sequences and recognized flag images with an exact flag as their alt text.
-- **Style text fields** is off by default. When enabled, it handles supported
-  regional pairs in text and search inputs and textareas. Password fields and
-  rich-text editors are skipped.
+- **Flags** starts off. Disabled pages load no font and have no DOM observer.
+- **Keep site emoji** starts on. Turning it off also handles marked emoji and
+  images whose alt text is a supported flag.
+- **Text fields** starts off. It applies to supported regional pairs in text
+  and search inputs and textareas. Passwords and rich-text editors are skipped.
 
 Only the top-level page is processed. Plain Unicode flags have no reliable
 marker for the site's preferred font. To preserve every flag, leave the site
 disabled. If an app manages its own text nodes, disable FluentFlags there and
 reload the page.
 
-Changes apply to open tabs on the same host. The extension uses local storage
+Changes apply to affected tabs. The extension uses local storage
 and content scripts on HTTP and HTTPS pages. It has no background worker.
 Restricted browser pages and extension stores may block content scripts.
 

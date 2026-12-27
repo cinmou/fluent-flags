@@ -3,10 +3,11 @@
 <meta charset="utf-8">
 <title>FluentFlags</title>
 <link rel="stylesheet" href="popup.css">
-<header><span class="mark">FF</span><div><h1>FluentFlags</h1><p id="hostname">正在读取…</p></div></header>
-<label>本站旗帜替换<input id="enabled" type="checkbox" role="switch" disabled><span aria-hidden="true"></span></label>
-<label>保留网站自带的 Emoji<input id="preserve" type="checkbox" role="switch" checked disabled><span aria-hidden="true"></span></label>
-<label>输入框旗帜<input id="inputs" type="checkbox" role="switch" disabled><span aria-hidden="true"></span></label>
-<p id="status" role="status"></p>
+<header><img src="un.png" width="44" height="44" alt=""><h1>FluentFlags</h1></header>
+<nav aria-label="设置范围">
+  <button id="site" disabled>本站</button><button id="global" disabled>全局</button>
+</nav>
+<main></main>
+<p role="alert"></p>
 <script src="popup.js"></script>
 </html>

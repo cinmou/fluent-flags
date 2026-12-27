@@ -9,9 +9,11 @@ function flagRenderer(flags, loadFont) {
   const sequences = /\p{Regional_Indicator}{2}|🏴[\u{e0061}-\u{e007a}]{5}\u{e007f}/gu;
   const originals = new WeakMap();
   const owned = new WeakSet();
-  let stop, revision = 0;
+  let stop, previous, revision = 0;
 
   return async function update(options = {}) {
+    if (previous && ["enabled", "images", "inputs"].every(k => !!previous[k] === !!options[k])) return;
+    previous = options;
     const ticket = ++revision;
     options = { ...options };
     stop?.();

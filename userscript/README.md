@@ -17,28 +17,28 @@
 2. If you already use the FluentFlags browser extension, disable it to avoid
    processing flags twice.
 3. [Open the script](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js), choose **Install**, and reload your tabs.
-4. Open the Tampermonkey menu and choose **FluentFlags on this site**.
+4. Open the Tampermonkey menu and choose **[Site · OFF] Flags**.
 
 ## Controls
 
-All settings apply to the current hostname. Version 1.1 starts with every site off,
-including on upgrade. Old global preferences are ignored.
+**Global** sets the defaults for all sites. **Site** overrides them for the
+current hostname. Site preferences from 1.1 take priority.
 
-- **FluentFlags on this site** is off by default. Until enabled, the script reads the
-  site preference without loading a font, scanning page text, or observing changes.
-- **Keep site emoji** is on by default. It skips elements marked with `.emoji`,
-  `.twemoji`, `[data-emoji]`, or `role="img"`. Turn it off to include these
-  sequences and recognized flag images with an exact flag as their alt text.
-- **Flags in text fields** is off by default. When enabled, it handles supported
-  regional pairs in text and search inputs and textareas. Password fields and
-  rich-text editors are skipped.
+Each menu item shows its scope and current value. **Reset site to global**
+clears all three overrides for the current hostname.
+
+- **Flags** starts off. Disabled pages load no font and have no DOM observer.
+- **Keep site emoji** starts on. Turning it off also handles marked emoji and
+  images whose alt text is a supported flag.
+- **Text fields** starts off. It applies to supported regional pairs in text
+  and search inputs and textareas. Passwords and rich-text editors are skipped.
 
 Only the top-level page is processed. Plain Unicode flags have no reliable
 marker for the site's preferred font. To preserve every flag, leave the site
 disabled. If an app manages its own text nodes, disable FluentFlags there and
 reload the page.
 
-Changes apply immediately to this tab. Reload other tabs to pick them up.
+Tampermonkey synchronizes changes across open tabs.
 
 ## How it works
 

@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "browser-extension" / "src"
 DIST = ROOT / "dist" / "browser-extensions"
-VERSION = "1.1.1"
+VERSION = "1.2.0"
 
 
 def build(font_path=None):
@@ -36,7 +36,8 @@ def build(font_path=None):
         "manifest_version": 3, "name": "FluentFlags", "version": VERSION,
         "description": "Use Fluent-style artwork for 262 flag emoji without replacing ordinary text or other emoji.",
         "permissions": ["storage"],
-        "action": {"default_title": "FluentFlags", "default_popup": "popup.html"},
+        "icons": {"256": "un.png"},
+        "action": {"default_icon": "un.png", "default_title": "FluentFlags", "default_popup": "popup.html"},
         "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["flag-data.js", "renderer.js", "content.js"], "all_frames": False, "run_at": "document_idle"}],
         "web_accessible_resources": [{"resources": ["fonts/FluentFlags.woff2"], "matches": ["http://*/*", "https://*/*"]}],
     }
@@ -44,6 +45,7 @@ def build(font_path=None):
     for browser in ("chrome", "firefox"):
         target = DIST / f"fluentflags-{browser}"
         target.mkdir(exist_ok=True)
+        shutil.copyfile(ROOT / "dist/png_3d/un.png", target / "un.png")
         for source in SOURCE.iterdir():
             if source.is_file(): shutil.copy2(source, target / source.name)
         (target / "fonts").mkdir(exist_ok=True)

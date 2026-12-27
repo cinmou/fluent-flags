@@ -1,12 +1,16 @@
 {
   "manifest_version": 3,
   "name": "FluentFlags",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Use Fluent-style artwork for 262 flag emoji without replacing ordinary text or other emoji.",
   "permissions": [
     "storage"
   ],
+  "icons": {
+    "256": "un.png"
+  },
   "action": {
+    "default_icon": "un.png",
     "default_title": "FluentFlags",
     "default_popup": "popup.html"
   },

@@ -18,18 +18,26 @@ async function check(engine) {
       '</p><input type="search"><code>🇬🇧</code><img class="emoji" alt="🇬🇧">');
     await page.evaluate(() => {
       const values = new Map([["inputFlags", true], ["replaceImages", true]]);
+      const listeners = {};
+      window.GM_addValueChangeListener = (key, fn) => { listeners[key] = fn; };
+      window.remoteDefault = on => {
+        values.set('defaults', {enabled:on});
+        listeners.defaults('defaults', {}, {enabled:on}, true);
+      };
       window.menu = {}; window.labels = {};
       window.GM_getValue = (key, fallback) => values.get(key) ?? fallback;
       window.GM_setValue = (key, value) => values.set(key, value);
       window.GM_registerMenuCommand = (label, callback, {id}) => {
-        id ??= ['enabled','images','inputs'][Object.keys(menu).length];
+        id ??= ['global','keep','fields','enabled','images','inputs','reset'][Object.keys(menu).length];
         menu[id] = callback; labels[id] = label;
         return id;
       };
     });
     await page.addScriptTag({content: script});
     assert.deepEqual(await page.evaluate(() => Object.values(labels)), [
-      '【已关闭】本站旗帜替换', '【已开启】保留网站自带的 Emoji', '【已关闭】输入框旗帜'
+      '[全局 · 关] 旗帜替换', '[全局 · 开] 保留网站 Emoji', '[全局 · 关] 输入框旗帜',
+      '[本站 · 关] 旗帜替换（跟随）', '[本站 · 开] 保留网站 Emoji（跟随）',
+      '[本站 · 关] 输入框旗帜（跟随）', '本站全部跟随全局'
     ]);
     assert.equal(await page.locator('span').count(), 0);
     assert.equal(await page.evaluate(() => document.fonts.size), 0);
@@ -54,8 +62,8 @@ async function check(engine) {
     await page.locator('img').evaluate(e => {e.width = e.height = 24;});
     await page.evaluate(() => menu.images());
     await page.waitForSelector('[data-fluentflags=image]');
-    assert.equal(await page.evaluate(() => labels.images), '【已关闭】保留网站自带的 Emoji');
-    assert.equal(await page.evaluate(() => labels.enabled), '【已开启】本站旗帜替换');
+    assert.equal(await page.evaluate(() => labels.images), '[本站 · 关] 保留网站 Emoji');
+    assert.equal(await page.evaluate(() => labels.enabled), '[本站 · 开] 旗帜替换');
     await page.evaluate(() => menu.enabled());
     await page.waitForFunction(() => !document.querySelector('span') && document.querySelector('img') !== null);
     await page.evaluate(() => menu.enabled());
@@ -64,6 +72,20 @@ async function check(engine) {
     await page.waitForTimeout(100);
     assert.equal(await page.evaluate(() => document.fonts.size), 0);
     assert.equal(await page.locator('span').count(), 0);
+    await page.evaluate(() => menu.global());
+    assert.equal(await page.evaluate(() => labels.enabled), '[本站 · 关] 旗帜替换');
+    await page.evaluate(() => menu.reset());
+    await page.waitForSelector('p span');
+    assert.equal(await page.evaluate(() => labels.enabled), '[本站 · 开] 旗帜替换（跟随）');
+    await page.evaluate(() => { menu.keep(); menu.fields(); });
+    await page.waitForSelector('[data-fluentflags=image]');
+    assert.equal(await page.evaluate(() => labels.inputs), '[本站 · 开] 输入框旗帜（跟随）');
+    await page.evaluate(() => menu.global());
+    assert.equal(await page.locator('p span').count(), 0);
+    await page.evaluate(() => remoteDefault(true));
+    await page.waitForSelector('p span');
+    await page.evaluate(() => remoteDefault(false));
+    assert.equal(await page.locator('p span').count(), 0);
     console.log(engine.name(), flags.length, 'passed');
   } finally { await browser.close(); }
 }

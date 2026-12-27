@@ -9,9 +9,12 @@
     if (!response.ok) throw Error("Font unavailable");
     return response.arrayBuffer();
   });
-  const update = options => render(options).catch(console.warn);
-  api.storage.local.get(key).then(data => update(data[key]));
+  async function update() {
+    const data = await api.storage.local.get([key, "defaults"]);
+    await render({...data.defaults, ...data[key]});
+  }
   api.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && changes[key]) update(changes[key].newValue);
+    if (area === "local" && (changes[key] || changes.defaults)) update().catch(console.warn);
   });
+  update().catch(console.warn);
 })();
