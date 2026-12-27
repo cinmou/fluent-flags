@@ -17,28 +17,21 @@
 2. If you already use the FluentFlags browser extension, disable it to avoid
    processing flags twice.
 3. [Open the script](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js), choose **Install**, and reload your tabs.
-4. Open the Tampermonkey menu and choose **❌ Site · Flags**.
 
 ## Controls
 
-**Global** sets the defaults for all sites. **Site** overrides them for the
-current hostname. Site preferences from 1.1 take priority.
+- **✅ Enable globally** displays plain-text flags by default.
+- **✅ Keep site emoji** preserves marked emoji and flag images.
+- **❌ Flags in text fields** leaves inputs and textareas alone by default.
+- **🌐 Site: follow global** cycles through **follow global → always on → always off → follow global** for the current hostname.
 
-✅ means on and ❌ means off. **Reset site to global**
-clears all three overrides for the current hostname.
+The site override controls flag replacement only. It takes priority over the
+global switch. The other two settings apply to every enabled site. Changes
+sync across open tabs. Disabled sites load no font and start no DOM observer.
 
-- **Flags** starts off. Disabled pages load no font and have no DOM observer.
-- **Keep site emoji** starts on. Turning it off also handles marked emoji and
-  images whose alt text is a supported flag.
-- **Text fields** starts off. It applies to supported regional pairs in text
-  and search inputs and textareas. Passwords and rich-text editors are skipped.
-
-Only the top-level page is processed. Plain Unicode flags have no reliable
-marker for the site's preferred font. To preserve every flag, leave the site
-disabled. If an app manages its own text nodes, disable FluentFlags there and
-reload the page.
-
-Tampermonkey synchronizes changes across open tabs.
+Version 1.3 honors saved global switches and explicit site on/off choices.
+If you never set the global switch, it now defaults to on. Older per-site
+image and input preferences no longer apply.
 
 ## How it works
 

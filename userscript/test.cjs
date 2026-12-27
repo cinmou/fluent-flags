@@ -17,31 +17,28 @@ async function check(engine) {
     await page.setContent('<p>ABC 中文 😀 ' + flags.join(' ') +
       '</p><input type="search"><code>🇬🇧</code><img class="emoji" alt="🇬🇧">');
     await page.evaluate(() => {
-      const values = new Map([["inputFlags", true], ["replaceImages", true]]);
+      const values = new Map();
       const listeners = {};
       window.GM_addValueChangeListener = (key, fn) => { listeners[key] = fn; };
-      window.remoteDefault = on => {
-        values.set('defaults', {enabled:on});
-        listeners.defaults('defaults', {}, {enabled:on}, true);
+      window.remote = (key, value) => {
+        values.set(key, value);
+        listeners[key](key, null, value, true);
       };
-      window.menu = {}; window.labels = {};
+      window.menu = {};
+      window.labels = {};
       window.GM_getValue = (key, fallback) => values.get(key) ?? fallback;
       window.GM_setValue = (key, value) => values.set(key, value);
       window.GM_registerMenuCommand = (label, callback, {id}) => {
-        id ??= ['global','keep','fields','enabled','images','inputs','reset'][Object.keys(menu).length];
-        menu[id] = callback; labels[id] = label;
+        id ??= ['enabled','images','inputs','site'][Object.keys(menu).length];
+        menu[id] = callback;
+        labels[id] = label;
         return id;
       };
     });
     await page.addScriptTag({content: script});
     assert.deepEqual(await page.evaluate(() => Object.values(labels)), [
-      '❌ 全局 · 旗帜替换', '✅ 全局 · 保留网站 Emoji', '❌ 全局 · 输入框旗帜',
-      '❌ 本站 · 旗帜替换（跟随）', '✅ 本站 · 保留网站 Emoji（跟随）',
-      '❌ 本站 · 输入框旗帜（跟随）', '↩️ 本站全部跟随全局'
+      '✅ 全局启用', '✅ 保留网站 Emoji', '❌ 输入框旗帜', '🌐 本站跟随全局'
     ]);
-    assert.equal(await page.locator('span').count(), 0);
-    assert.equal(await page.evaluate(() => document.fonts.size), 0);
-    await page.evaluate(() => menu.enabled());
     await page.waitForSelector('p span');
     assert.deepEqual(await page.locator('p span').allTextContents(), flags);
     assert.equal(await page.locator('p').textContent(), 'ABC 中文 😀 ' + flags.join(' '));
@@ -62,30 +59,26 @@ async function check(engine) {
     await page.locator('img').evaluate(e => {e.width = e.height = 24;});
     await page.evaluate(() => menu.images());
     await page.waitForSelector('[data-fluentflags=image]');
-    assert.equal(await page.evaluate(() => labels.images), '❌ 本站 · 保留网站 Emoji');
-    assert.equal(await page.evaluate(() => labels.enabled), '✅ 本站 · 旗帜替换');
+    assert.equal(await page.evaluate(() => labels.images), '❌ 保留网站 Emoji');
     await page.evaluate(() => menu.enabled());
-    await page.waitForFunction(() => !document.querySelector('span') && document.querySelector('img') !== null);
-    await page.evaluate(() => menu.enabled());
-    await page.waitForSelector('p span');
-    await page.evaluate(() => { menu.inputs(); menu.enabled(); });
-    await page.waitForTimeout(100);
+    await page.waitForFunction(() => !document.querySelector('span') && document.querySelector('img'));
     assert.equal(await page.evaluate(() => document.fonts.size), 0);
+    await page.evaluate(() => menu.site());
+    await page.waitForSelector('p span');
+    assert.equal(await page.evaluate(() => labels.site), '✅ 本站强制开启');
+    await page.evaluate(() => { menu.site(); menu.enabled(); });
+    assert.equal(await page.evaluate(() => labels.site), '❌ 本站强制关闭');
     assert.equal(await page.locator('span').count(), 0);
-    await page.evaluate(() => menu.global());
-    assert.equal(await page.evaluate(() => labels.enabled), '❌ 本站 · 旗帜替换');
-    await page.evaluate(() => menu.reset());
+    await page.evaluate(() => menu.site());
     await page.waitForSelector('p span');
-    assert.equal(await page.evaluate(() => labels.enabled), '✅ 本站 · 旗帜替换（跟随）');
-    await page.evaluate(() => { menu.keep(); menu.fields(); });
-    await page.waitForSelector('[data-fluentflags=image]');
-    assert.equal(await page.evaluate(() => labels.inputs), '✅ 本站 · 输入框旗帜（跟随）');
-    await page.evaluate(() => menu.global());
-    assert.equal(await page.locator('p span').count(), 0);
-    await page.evaluate(() => remoteDefault(true));
+    assert.equal(await page.evaluate(() => labels.site), '🌐 本站跟随全局');
+    await page.evaluate(() => remote('defaults', {enabled:false}));
+    assert.equal(await page.locator('span').count(), 0);
+    await page.evaluate(() => remote('site:' + location.hostname, {enabled:true, inputs:true, images:true}));
     await page.waitForSelector('p span');
-    await page.evaluate(() => remoteDefault(false));
-    assert.equal(await page.locator('p span').count(), 0);
+    assert.equal(await page.locator('input').evaluate(e => e.style.fontFamily), '');
+    assert.equal(await page.locator('img').count(), 1);
+    assert.equal(await page.evaluate(() => Object.keys(menu).length), 4);
     console.log(engine.name(), flags.length, 'passed');
   } finally { await browser.close(); }
 }
