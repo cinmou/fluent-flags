@@ -17,14 +17,14 @@
 2. If you already use the FluentFlags browser extension, disable it to avoid
    processing flags twice.
 3. [Open the script](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js), choose **Install**, and reload your tabs.
-4. Open the Tampermonkey menu and choose **⚪ Site · Flags**.
+4. Open the Tampermonkey menu and choose **❌ Site · Flags**.
 
 ## Controls
 
 **Global** sets the defaults for all sites. **Site** overrides them for the
 current hostname. Site preferences from 1.1 take priority.
 
-Each menu item shows its scope and current value. **Reset site to global**
+✅ means on and ❌ means off. **Reset site to global**
 clears all three overrides for the current hostname.
 
 - **Flags** starts off. Disabled pages load no font and have no DOM observer.

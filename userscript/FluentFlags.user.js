@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FluentFlags
 // @namespace    https://github.com/cinmou/fluent-flags
-// @version      1.2.1
+// @version      1.2.2
 // @icon         https://raw.githubusercontent.com/cinmou/fluent-flags/main/dist/png_3d/un.png
 // @description  Display 262 Unicode flags with an embedded FluentFlags color font.
 // @description:zh-CN 用内嵌彩色字体显示 262 面旗帜，保留其他文字和 Emoji。
@@ -215,7 +215,7 @@ function refresh() {
       const value = target[name] ?? defaults[name] ?? false;
       const on = name === "images" ? !value : value;
       const inherits = local && target[name] == null;
-      const state = on ? "🟢" : "⚪";
+      const state = on ? "✅" : "❌";
       const suffix = inherits ? (zh ? "（跟随）" : " (auto)") : "";
       command(scope + name, `${state} ${prefix} · ${zh ? cn : en}${suffix}`, () => {
         GM_setValue(scope, {...target, [name]: !value});

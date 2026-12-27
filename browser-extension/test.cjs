@@ -142,7 +142,7 @@ async function realChromeExtension(url) {
     await click('enabled-on');
     await page.waitForFunction(count => document.querySelectorAll('#flags [data-fluentflags]').length === count, flags.length);
     await selected('enabled-on');
-    await popup.locator('body').screenshot({path:path.join(results,'popup.png')});
+
     const other = await context.newPage();
     await other.goto(url.replace('127.0.0.1', 'localhost'));
     assert.equal(await other.locator('[data-fluentflags]').count(), 0);
@@ -153,13 +153,21 @@ async function realChromeExtension(url) {
     await other.waitForSelector('[data-fluentflags=image]');
     await click('inputs-on');
     await other.waitForFunction(() => document.querySelector('#search').style.fontFamily.includes('FluentFlags'));
-    assert.deepEqual(await layout(), originalLayout);
-    await popup.locator('body').screenshot({path:path.join(results,'global-light.png')});
-    await popup.emulateMedia({colorScheme:'dark'});
-    await popup.locator('body').screenshot({path:path.join(results,'global.png')});
     await click('site');
-    assert.deepEqual(await layout(), originalLayout);
-    await popup.locator('body').screenshot({path:path.join(results,'site-dark.png')});
+    await click('enabled-auto');
+    await selected('enabled-auto');
+    for (const colorScheme of ['light','dark']) {
+      await popup.emulateMedia({colorScheme});
+      for (const scope of ['site','global']) {
+        await click(scope);
+        await popup.mouse.move(1, 1);
+        for (const id of ['enabled-on','images-off','inputs-on']) await selected(id);
+        assert.equal(await popup.locator('section > button[aria-pressed=true]').count(), scope === 'site' ? 3 : 0);
+        assert.deepEqual(await layout(), originalLayout);
+        await popup.locator('body').screenshot({path:path.join(results,scope+'-'+colorScheme+'.png')});
+      }
+    }
+    await click('site');
     await click('images-on');
     await page.waitForSelector('#emojiImage');
     await click('inputs-off');

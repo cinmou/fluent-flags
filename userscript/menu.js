@@ -19,7 +19,7 @@ function refresh() {
       const value = target[name] ?? defaults[name] ?? false;
       const on = name === "images" ? !value : value;
       const inherits = local && target[name] == null;
-      const state = on ? "🟢" : "⚪";
+      const state = on ? "✅" : "❌";
       const suffix = inherits ? (zh ? "（跟随）" : " (auto)") : "";
       command(scope + name, `${state} ${prefix} · ${zh ? cn : en}${suffix}`, () => {
         GM_setValue(scope, {...target, [name]: !value});

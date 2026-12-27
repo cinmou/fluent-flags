@@ -6,8 +6,8 @@ Load FluentFlags locally in Chrome, Edge, or Firefox. The bundled font covers al
 
 | Browser | Package | Installation |
 | --- | --- | --- |
-| Chrome, Chromium, Edge | [Chrome ZIP](../dist/browser-extensions/fluentflags-chrome-1.2.1.zip) | [Load unpacked](#chrome) |
-| Firefox | [Firefox ZIP](../dist/browser-extensions/fluentflags-firefox-1.2.1.zip) | [Temporary add-on](#firefox) |
+| Chrome, Chromium, Edge | [Chrome ZIP](../dist/browser-extensions/fluentflags-chrome-1.2.2.zip) | [Load unpacked](#chrome) |
+| Firefox | [Firefox ZIP](../dist/browser-extensions/fluentflags-firefox-1.2.2.zip) | [Temporary add-on](#firefox) |
 
 [Unpacked folders and fonts](../dist/browser-extensions/) · [Userscript with automatic updates](../userscript/README.md)
 
