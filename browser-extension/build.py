@@ -6,12 +6,26 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from xml.etree import ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "browser-extension" / "src"
 DIST = ROOT / "dist" / "browser-extensions"
-VERSION = "1.2.2"
+VERSION = "1.3.0"
+
+
+def build_icons():
+    sys.path.insert(0, str(ROOT))
+    from build_flags import lighting_overlay, render_3d, rounded_mask
+    from PIL import Image
+
+    svg = (SOURCE.parent / "icon.svg").read_text(encoding="utf-8")
+    artwork = "".join(ET.tostring(node, encoding="unicode") for node in ET.fromstring(svg))
+    mask = rounded_mask()
+    icon = render_3d(artwork, lighting_overlay(mask), mask)
+    return {size: icon.resize((size, size), Image.Resampling.LANCZOS)
+            for size in (16, 20, 24, 32, 48, 64, 96, 128, 256)}
 
 
 def build(font_path=None):
@@ -26,18 +40,24 @@ def build(font_path=None):
     font = TTFont(font_path)
     if font["name"].getDebugName(1) == "Segoe UI Emoji":
         raise ValueError("Use the standalone FluentFlags font, not a merged Windows font")
+    if "GSUB" not in font or not any(
+        record.FeatureTag == "ss01" for record in font["GSUB"].table.FeatureList.FeatureRecord
+    ):
+        raise ValueError("Build the dual-style font with build_font.py --browser")
     font.recalcTimestamp = False
     font.flavor = "woff2"
     woff = DIST / "FluentFlags.woff2"
     font.save(woff)
     mapping = json.loads((ROOT / "mapping.json").read_text(encoding="utf-8"))
     flag_data = [entry["sequence"] for entry in mapping.values()]
+    icons = build_icons()
+    paths = {str(size): f"icons/{size}.png" for size in icons}
     common = {
         "manifest_version": 3, "name": "FluentFlags", "version": VERSION,
         "description": "Use Fluent-style artwork for 262 flag emoji without replacing ordinary text or other emoji.",
         "permissions": ["storage"],
-        "icons": {"256": "un.png"},
-        "action": {"default_icon": "un.png", "default_title": "FluentFlags", "default_popup": "popup.html"},
+        "icons": paths,
+        "action": {"default_icon": paths, "default_title": "FluentFlags", "default_popup": "popup.html"},
         "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["flag-data.js", "renderer.js", "content.js"], "all_frames": False, "run_at": "document_idle"}],
         "web_accessible_resources": [{"resources": ["fonts/FluentFlags.woff2"], "matches": ["http://*/*", "https://*/*"]}],
     }
@@ -45,7 +65,9 @@ def build(font_path=None):
     for browser in ("chrome", "firefox"):
         target = DIST / f"fluentflags-{browser}"
         target.mkdir(exist_ok=True)
-        shutil.copyfile(ROOT / "dist/png_3d/un.png", target / "un.png")
+        (target / "icons").mkdir(exist_ok=True)
+        for size, image in icons.items():
+            image.save(target / paths[str(size)])
         for source in SOURCE.iterdir():
             if source.is_file(): shutil.copy2(source, target / source.name)
         (target / "fonts").mkdir(exist_ok=True)

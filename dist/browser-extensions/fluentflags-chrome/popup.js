@@ -21,7 +21,7 @@ async function init() {
     $("global").setAttribute("aria-pressed", !local);
     const main = document.querySelector("main");
     main.replaceChildren();
-    for (const [name, label] of Object.entries({enabled:"旗帜替换", images:"保留网站 Emoji", inputs:"输入框旗帜"})) {
+    for (const [name, label] of Object.entries({enabled:"旗帜替换", flat:"旗帜风格", images:"保留网站 Emoji", inputs:"输入框旗帜"})) {
       const row = document.createElement("section");
       row.textContent = label;
       const group = document.createElement("div");
@@ -36,7 +36,8 @@ async function init() {
         const button = document.createElement("button");
         button.id = name + "-" + mode;
         const auto = mode === "auto";
-        button.textContent = auto ? "跟随全局" : mode === "on" ? "开" : "关";
+        const captions = name === "flat" ? ["扁平", "3D"] : ["开", "关"];
+        button.textContent = auto ? "跟随全局" : captions[mode === "on" ? 0 : 1];
         button.setAttribute("aria-pressed", auto ? follows : (mode === "on") === on);
         button.onclick = () => {
           if (auto && follows) return;

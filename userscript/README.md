@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../dist/png_3d/un.png" width="72" alt="United Nations flag">
+<img src="../dist/browser-extensions/fluentflags-chrome/icons/256.png" width="72" alt="FluentFlags">
 
 # FluentFlags for Tampermonkey
 
@@ -21,6 +21,7 @@
 ## Controls
 
 - **✅ Enable globally** displays plain-text flags by default.
+- **🎨 Flag style** switches between 3D (default) and Flat.
 - **✅ Keep site emoji** preserves marked emoji and flag images.
 - **❌ Flags in text fields** leaves inputs and textareas alone by default.
 - **🌐 Site: follow global** cycles through **follow global → always on → always off → follow global** for the current hostname.

@@ -1,4 +1,4 @@
-# FluentFlags browser extensions
+# <img src="../dist/browser-extensions/fluentflags-chrome/icons/256.png" width="36" alt=""> FluentFlags browser extensions
 
 Load FluentFlags locally in Chrome, Edge, or Firefox. The bundled font covers all 262 flags and leaves ordinary text and other emoji alone.
 
@@ -36,6 +36,7 @@ Select **Follow global** to inherit an individual setting. The On and Off
 buttons always show the effective value.
 
 - **Flags** starts off. Disabled pages load no font and have no DOM observer.
+- **Flag style** selects 3D (default) or Flat for the current site or all sites.
 - **Keep site emoji** starts on. Turning it off also handles marked emoji and
   images whose alt text is a supported flag.
 - **Text fields** starts off. It applies to supported regional pairs in text

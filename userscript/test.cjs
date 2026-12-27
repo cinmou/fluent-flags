@@ -7,6 +7,14 @@ assert(script.startsWith(fs.readFileSync(__dirname + '/FluentFlags.meta.js', 'ut
 assert.deepEqual(Buffer.from(script.match(/atob\("([^"]+)"/)[1], 'base64'),
   fs.readFileSync(__dirname + '/../dist/browser-extensions/FluentFlags.woff2'));
 
+for (const [key, size] of [['icon', 32], ['icon64', 64]]) {
+  const data = script.split('\n').find(line => line.startsWith('// @' + key + ' ')).split('base64,')[1];
+  for (const browser of ['chrome', 'firefox']) {
+    assert.deepEqual(Buffer.from(data, 'base64'), fs.readFileSync(
+      __dirname + '/../dist/browser-extensions/fluentflags-' + browser + '/icons/' + size + '.png'));
+  }
+}
+
 async function check(engine) {
   const browser = await engine.launch();
   try {
@@ -29,7 +37,7 @@ async function check(engine) {
       window.GM_getValue = (key, fallback) => values.get(key) ?? fallback;
       window.GM_setValue = (key, value) => values.set(key, value);
       window.GM_registerMenuCommand = (label, callback, {id}) => {
-        id ??= ['enabled','images','inputs','site'][Object.keys(menu).length];
+        id ??= ['enabled','style','images','inputs','site'][Object.keys(menu).length];
         menu[id] = callback;
         labels[id] = label;
         return id;
@@ -37,7 +45,7 @@ async function check(engine) {
     });
     await page.addScriptTag({content: script});
     assert.deepEqual(await page.evaluate(() => Object.values(labels)), [
-      '✅ 全局启用', '✅ 保留网站 Emoji', '❌ 输入框旗帜', '🌐 本站跟随全局'
+      '✅ 全局启用', '🎨 旗帜风格 · 3D', '✅ 保留网站 Emoji', '❌ 输入框旗帜', '🌐 本站跟随全局'
     ]);
     await page.waitForSelector('p span');
     assert.deepEqual(await page.locator('p span').allTextContents(), flags);
@@ -52,6 +60,38 @@ async function check(engine) {
     assert.equal(await page.locator('input').evaluate(e => e.style.fontFamily), '');
     await page.locator('input').fill('🇨🇳');
     assert.match(await page.locator('input').evaluate(e => e.style.fontFamily), /FluentFlags/);
+    // Compare actual pixels, including the text-field font and a tag sequence.
+    const sample = page.locator('#sample');
+    const field = page.locator('input');
+    await page.evaluate(() => {
+      const row = document.createElement('div');
+      row.id = 'sample';
+      row.style.cssText = 'font:64px/1.4 Arial;width:640px;background:white';
+      row.textContent = '🇨🇳🇩🇪🇺🇸🇫🇷🇰🇷🇯🇵🏴󠁧󠁢󠁷󠁬󠁳󠁿';
+      document.body.prepend(row);
+      document.querySelector('input').style.fontSize = '48px';
+      document.activeElement.blur();
+    });
+    await page.waitForSelector('#sample span');
+    const clay = await sample.screenshot();
+    const originalBox = await sample.boundingBox();
+    const originalField = await field.screenshot();
+    await page.evaluate(() => menu.style());
+    await page.waitForSelector('#sample span');
+    assert.equal(await page.evaluate(() => labels.style), '🎨 旗帜风格 · 扁平');
+    assert.deepEqual(await page.locator('p span').allTextContents(), flags);
+    const flat = await sample.screenshot();
+    assert.deepEqual(await sample.boundingBox(), originalBox);
+    assert(!flat.equals(clay), 'Expected a visible style change');
+    const out = __dirname + '/../browser-extension/test-results/';
+    fs.mkdirSync(out, {recursive:true});
+    fs.writeFileSync(out + engine.name() + '-flat.png', flat);
+    fs.writeFileSync(out + engine.name() + '-3d.png', clay);
+    assert(!originalField.equals(await field.screenshot()), 'Expected input to follow the style');
+    await page.evaluate(() => menu.style());
+    await page.waitForSelector('#sample span');
+    assert(clay.equals(await sample.screenshot()), 'Original style must be restored');
+    await sample.evaluate(el => el.remove());
     await page.evaluate(() => document.body.append('🇫🇷'));
     await page.waitForSelector('body > span');
     await page.evaluate(() => menu.inputs());
@@ -78,7 +118,7 @@ async function check(engine) {
     await page.waitForSelector('p span');
     assert.equal(await page.locator('input').evaluate(e => e.style.fontFamily), '');
     assert.equal(await page.locator('img').count(), 1);
-    assert.equal(await page.evaluate(() => Object.keys(menu).length), 4);
+    assert.equal(await page.evaluate(() => Object.keys(menu).length), 5);
     console.log(engine.name(), flags.length, 'passed');
   } finally { await browser.close(); }
 }

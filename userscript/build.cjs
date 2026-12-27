@@ -15,7 +15,10 @@ const render = flagRenderer(${JSON.stringify(flags)}, () =>
 ${read('menu.js')}
 })();`;
 
-const header = read('header.txt') + '\n';
+const header = read('header.txt').replace(/\{\{icon(32|64)\}\}/g, (_, size) => {
+  const file = path.resolve(__dirname, '../dist/browser-extensions/fluentflags-chrome/icons', size + '.png');
+  return 'data:image/png;base64,' + fs.readFileSync(file).toString('base64');
+}) + '\n';
 const credit = '// Adapted colors, geometry and lighting from https://github.com/jdecked/twemoji\n' +
   '// Artwork by Twitter, Inc. and other contributors, https://creativecommons.org/licenses/by/4.0/\n';
 const write = (name, data) => fs.writeFileSync(path.join(__dirname, name), data);

@@ -12,7 +12,7 @@ function flagRenderer(flags, loadFont) {
   let stop, previous, revision = 0;
 
   return async function update(options = {}) {
-    if (previous && ["enabled", "images", "inputs"].every(k => !!previous[k] === !!options[k])) return;
+    if (previous && ["enabled", "images", "inputs", "flat"].every(k => !!previous[k] === !!options[k])) return;
     previous = options;
     const ticket = ++revision;
     options = { ...options };
@@ -21,8 +21,9 @@ function flagRenderer(flags, loadFont) {
     if (!options.enabled || !document.body || document.designMode === "on") return;
 
     const bytes = await loadFont();
-    const faces = [new FontFace("FluentFlagsSite", bytes)];
-    if (options.inputs) faces.push(new FontFace("FluentFlagsInputs", bytes, { unicodeRange: "U+1F1E6-1F1FF" }));
+    const featureSettings = options.flat ? '"ss01" 1' : '"ss01" 0';
+    const faces = [new FontFace("FluentFlagsSite", bytes, {featureSettings})];
+    if (options.inputs) faces.push(new FontFace("FluentFlagsInputs", bytes, { featureSettings, unicodeRange: "U+1F1E6-1F1FF" }));
     await Promise.all(faces.map(face => face.load()));
     if (ticket !== revision) return;
     faces.forEach(face => document.fonts.add(face));
@@ -34,6 +35,7 @@ function flagRenderer(flags, loadFont) {
       owned.add(span);
       span.setAttribute(mark, "text");
       span.style.cssText = 'font-family:FluentFlagsSite!important;font-weight:400;font-style:normal;letter-spacing:normal;vertical-align:baseline;line-height:inherit';
+      span.style.setProperty("font-feature-settings", featureSettings, "important");
       span.textContent = value;
       return span;
     }

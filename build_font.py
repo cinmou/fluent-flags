@@ -544,16 +544,21 @@ def standalone(points):
     return builder.font
 
 
-def add_ligatures(font, rules):
+def add_ligatures(font, rules, alternates=None):
     if not rules:
         return
     if "GSUB" not in font:
         from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
         substitutions = "\n".join(f"sub {' '.join(parts)} by {glyph};" for parts, glyph in rules.items())
+        # Apply the style substitution after flag sequences become ligatures.
+        style = ""
+        if alternates:
+            swaps = " ".join(f"sub {a} by {b};" for a, b in alternates.items())
+            style = f"feature ss01 {{ {swaps} }} ss01;"
         addOpenTypeFeaturesFromString(
             font,
-            f"languagesystem DFLT dflt; languagesystem latn dflt; feature ccmp {{ {substitutions} }} ccmp;",
+            f"languagesystem DFLT dflt; languagesystem latn dflt; feature ccmp {{ {substitutions} }} ccmp; {style}",
         )
         return
 
@@ -727,6 +732,9 @@ def build(output, source=None, browser=False):
     }
     new_base_names = [name for code, name in base_names.items() if code not in existing_base]
 
+    flat = {name: name + ".flat" for name in new_base_names} if browser else {}
+    new_base_names.extend(flat.values())
+
     span = font["head"].unitsPerEm
     advance = font["hmtx"][cmap[0x1F3F4]][0] if (source and 0x1F3F4 in cmap) else span
     # Match our Windows build's spacing without copying any system glyphs.
@@ -860,7 +868,10 @@ def build(output, source=None, browser=False):
         if code not in existing_base:
             new_ligature_rules[tuple(cmap[ord(ch)] for ch in entry["sequence"])] = bname
 
-    add_ligatures(font, new_ligature_rules)
+    for base, alt in flat.items():
+        font["glyf"][alt] = font["glyf"][base]
+        font["hmtx"][alt] = font["hmtx"][base]
+    add_ligatures(font, new_ligature_rules, flat)
 
     if "GDEF" in font and font["GDEF"].table.GlyphClassDef:
         class_defs = font["GDEF"].table.GlyphClassDef.classDefs
@@ -965,6 +976,10 @@ def build(output, source=None, browser=False):
                 },
             },
         }
+        # Share the color artwork. Only the 3D version adds lighting.
+        if browser:
+            new_v1.append(buildBaseGlyphPaintRecord(flat[bname], builder, clipped_artwork))
+            clipped_artwork = {"Format": ot.PaintFormat.PaintColrGlyph, "Glyph": flat[bname]}
         full_paint = {
             "Format": ot.PaintFormat.PaintColrLayers,
             "Layers": [clipped_artwork, *clay_overlays[kind]],
@@ -989,7 +1004,7 @@ def build(output, source=None, browser=False):
         for bname in base_names.values():
             colr.ClipList.clips[bname] = box_obj
     elif not source:
-        colr.ClipList = buildClipList({bname: clip_box for bname in base_names.values()})
+        colr.ClipList = buildClipList({name: clip_box for name in [*base_names.values(), *flat.values()]})
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as directory:
@@ -1005,6 +1020,15 @@ def build(output, source=None, browser=False):
             hb.shape(shaped, buf)
             if [glyph.codepoint for glyph in buf.glyph_infos] != [font.getGlyphID(bname)]:
                 raise ValueError(f"Cannot shape {bname} using the selected source")
+            if browser:
+                width = buf.glyph_positions[0].x_advance
+                buf = hb.Buffer()
+                buf.add_str(entry["sequence"])
+                buf.guess_segment_properties()
+                hb.shape(shaped, buf, {"ss01": True})
+                if ([g.codepoint for g in buf.glyph_infos] != [font.getGlyphID(flat[bname])]
+                        or buf.glyph_positions[0].x_advance != width):
+                    raise ValueError(f"Flat flag mismatch for {code}")
         temp.replace(output)
     print(
         f"{output} · {len(base_names)} clay flag ligatures · "

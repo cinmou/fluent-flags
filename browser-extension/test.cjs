@@ -132,6 +132,8 @@ async function realChromeExtension(url) {
     const selected = id => popup.waitForSelector('#' + id + '[aria-pressed=true]');
     await selected('enabled-auto');
     await selected('enabled-off');
+    await selected('flat-auto');
+    await selected('flat-off');
     await selected('images-on');
     const layout = () => popup.locator('.choices button').evaluateAll(buttons =>
       buttons.map(b => { const {x,y,width,height} = b.getBoundingClientRect(); return [x,y,width,height]; }));
@@ -149,6 +151,8 @@ async function realChromeExtension(url) {
     await click('global');
     await click('enabled-on');
     await other.waitForSelector('#flags [data-fluentflags]');
+    await click('flat-on');
+    await other.waitForFunction(() => document.querySelector('#flags span')?.style.fontFeatureSettings.includes('ss01') && !document.querySelector('#flags span').style.fontFeatureSettings.endsWith(' 0'));
     await click('images-off');
     await other.waitForSelector('[data-fluentflags=image]');
     await click('inputs-on');
@@ -161,13 +165,17 @@ async function realChromeExtension(url) {
       for (const scope of ['site','global']) {
         await click(scope);
         await popup.mouse.move(1, 1);
-        for (const id of ['enabled-on','images-off','inputs-on']) await selected(id);
-        assert.equal(await popup.locator('section > button[aria-pressed=true]').count(), scope === 'site' ? 3 : 0);
+        for (const id of ['enabled-on','flat-on','images-off','inputs-on']) await selected(id);
+        assert.equal(await popup.locator('section > button[aria-pressed=true]').count(), scope === 'site' ? 4 : 0);
         assert.deepEqual(await layout(), originalLayout);
         await popup.locator('body').screenshot({path:path.join(results,scope+'-'+colorScheme+'.png')});
       }
     }
     await click('site');
+    await click('flat-off');
+    await page.waitForFunction(() => document.querySelector('#flags span')?.style.fontFeatureSettings.endsWith(' 0'));
+    await click('flat-auto');
+    await page.waitForFunction(() => !document.querySelector('#flags span')?.style.fontFeatureSettings.endsWith(' 0') && !!document.querySelector('#flags span'));
     await click('images-on');
     await page.waitForSelector('#emojiImage');
     await click('inputs-off');

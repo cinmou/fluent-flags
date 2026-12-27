@@ -1,4 +1,4 @@
-# FluentFlags
+# <img src="dist/browser-extensions/fluentflags-chrome/icons/256.png" width="40" alt=""> FluentFlags
 
 FluentFlags is a set of 262 Unicode flag emoji drawn in the style of Microsoft Fluent Emoji. Each flag is available as a color SVG, a transparent 3D PNG, and a glyph in a standalone color font.
 
@@ -18,7 +18,7 @@ On web pages, the renderer matches complete sequences in a single text node, inc
 2. Open [FluentFlags.user.js](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) and select **Install**.
 3. Reload the page. The userscript displays plain-text flags by default.
 
-The [userscript menu](userscript/README.md#controls) lets you turn flags on or off globally or for one hostname. Marked site emoji and input fields keep their original appearance by default. The separate browser extensions remain opt-in.
+Both browser extensions and the userscript can switch between 3D and flat flags. The [userscript menu](userscript/README.md#controls) lets you turn flags on or off globally or for one hostname. Marked site emoji and input fields keep their original appearance by default. The separate browser extensions remain opt-in.
 
 ## Using the Assets
 

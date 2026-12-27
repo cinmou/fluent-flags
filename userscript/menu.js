@@ -20,6 +20,9 @@ function refresh() {
     });
   }
   toggle("enabled", "全局启用", "Enable globally");
+  const style = defaults.flat ? (zh ? "扁平" : "Flat") : "3D";
+  command("style", (zh ? "🎨 旗帜风格 · " : "🎨 Flag style · ") + style,
+    () => GM_setValue("defaults", {...defaults, flat: !defaults.flat}));
   toggle("images", "保留网站 Emoji", "Keep site emoji");
   toggle("inputs", "输入框旗帜", "Flags in text fields");
 
