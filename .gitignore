@@ -4,3 +4,6 @@ __pycache__/
 /vendor/twemoji/assets/
 
 *.ttf
+!dist/browser-extensions/FluentFlags.ttf
+browser-extension/test-results/
+browser-extension/.test-profile/

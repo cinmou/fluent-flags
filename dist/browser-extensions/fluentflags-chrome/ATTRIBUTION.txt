@@ -1,0 +1,5 @@
+FluentFlags artwork adapts Twitter/Twemoji contributors' flag artwork.
+Source: https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg
+Adaptations: https://github.com/cinmou/fluent-flags
+Artwork: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Code: MIT. The standalone font contains only FluentFlags artwork, not Segoe UI Emoji.

@@ -1,0 +1,4 @@
+# In addition to the repository's requirements.txt:
+brotli==1.2.1
+# Cross-platform SVG renderer when librsvg is not installed (e.g. Windows).
+resvg-py==0.5.0
