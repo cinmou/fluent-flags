@@ -2,19 +2,25 @@
   <img src="userscript/icons/256.png" width="120" alt="">
 </p>
 
-<h1 align="center">Fluent Flags</h1>
+<div align="center">
 
-<p align="center">
-  <a href="README.md">English</a> · 简体中文
-</p>
+# Fluent Flags
+
+[English](README.md) · **简体中文**
+
+*一套 Microsoft Fluent 风格的旗帜 Emoji。*
+
+<img src="dist/png_3d/cn.png" width="96" alt="中国"><img src="dist/png_3d/de.png" width="96" alt="德国"><img src="dist/png_3d/us.png" width="96" alt="美国"><img src="dist/png_3d/fr.png" width="96" alt="法国"><img src="dist/png_3d/kr.png" width="96" alt="韩国"><img src="dist/png_3d/jp.png" width="96" alt="日本">
+
+</div>
+
+---
+
+## 概述
 
 Fluent Flags 是一套采用 Microsoft Fluent Emoji 风格的 262 个 Unicode 旗帜 Emoji，每面旗帜均提供彩色 SVG、透明背景 3D PNG，以及独立彩色字体中的对应字形。
 
-<p align="center">
-<img src="dist/png_3d/cn.png" width="96" alt="中国"><img src="dist/png_3d/de.png" width="96" alt="德国"><img src="dist/png_3d/us.png" width="96" alt="美国"><img src="dist/png_3d/fr.png" width="96" alt="法国"><img src="dist/png_3d/kr.png" width="96" alt="韩国"><img src="dist/png_3d/jp.png" width="96" alt="日本">
-</p>
-
-[用户脚本](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js)通过该字体在 Chrome 和 Firefox 中显示旗帜，复制时保留原始 Unicode 序列。
+[用户脚本](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js)通过该字体在 Chrome 和 Firefox 中显示旗帜。
 
 ## 支持的旗帜
 
