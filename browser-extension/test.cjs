@@ -152,7 +152,7 @@ async function realChromeExtension(url) {
     await click('enabled-on');
     await other.waitForSelector('#flags [data-fluentflags]');
     await click('flat-on');
-    await other.waitForFunction(() => document.querySelector('#flags span')?.style.fontFeatureSettings.includes('ss01') && !document.querySelector('#flags span').style.fontFeatureSettings.endsWith(' 0'));
+    await other.waitForFunction(() => [...document.fonts].some(f => f.family === 'FluentFlagsSite' && f.status === 'loaded' && f.featureSettings.includes('ss01') && !f.featureSettings.endsWith(' 0')));
     await click('images-off');
     await other.waitForSelector('[data-fluentflags=image]');
     await click('inputs-on');
@@ -173,9 +173,9 @@ async function realChromeExtension(url) {
     }
     await click('site');
     await click('flat-off');
-    await page.waitForFunction(() => document.querySelector('#flags span')?.style.fontFeatureSettings.endsWith(' 0'));
+    await page.waitForFunction(() => [...document.fonts].some(f => f.family === 'FluentFlagsSite' && f.status === 'loaded' && f.featureSettings.endsWith(' 0')));
     await click('flat-auto');
-    await page.waitForFunction(() => !document.querySelector('#flags span')?.style.fontFeatureSettings.endsWith(' 0') && !!document.querySelector('#flags span'));
+    await page.waitForFunction(() => [...document.fonts].some(f => f.family === 'FluentFlagsSite' && f.status === 'loaded' && f.featureSettings.includes('ss01') && !f.featureSettings.endsWith(' 0')) && !!document.querySelector('#flags span'));
     await click('images-on');
     await page.waitForSelector('#emojiImage');
     await click('inputs-off');

@@ -1,148 +1,276 @@
 // Both clients call this factory once per top-level document.
+// The original Text node stays in its parent as the prefix of each run.
 function flagRenderer(flags, loadFont) {
   const mark = "data-fluentflags";
-  const advance = 2812 / 2048;
-  const blocked = 'script,style,noscript,textarea,input,select,pre,code,kbd,samp,svg,math,canvas,title,[contenteditable],[role="textbox"],[data-fluentflags]';
+  const flagCss = "all:unset!important;display:inline!important;font-family:FluentFlagsSite!important;font-feature-settings:normal!important;font-style:normal!important;font-weight:400!important;letter-spacing:normal!important";
+  const blocked = 'script,style,noscript,textarea,input,select,pre,code,kbd,samp,svg,math,canvas,title,[contenteditable],[role="textbox"],[role="combobox"],[role="searchbox"],[data-fluentflags],.monaco-editor,.cm-editor,.CodeMirror,.ace_editor,.ProseMirror,[data-lexical-editor]';
   const emoji = '.emoji,.twemoji,[data-emoji],[role="img"]';
   const fields = 'textarea,input:not([type]),input[type="text"],input[type="search"]';
   const images = 'img.emoji,img.twemoji,img[data-emoji]';
   const sequences = /\p{Regional_Indicator}{2}|🏴[\u{e0061}-\u{e007a}]{5}\u{e007f}/gu;
-  const originals = new WeakMap();
-  const owned = new WeakSet();
-  let stop, previous, revision = 0;
+  const inputPairs = /\p{Regional_Indicator}{1,2}/gu;
+  let session, previous, bytes, supported;
 
   return async function update(options = {}) {
-    if (previous && ["enabled", "images", "inputs", "flat"].every(k => !!previous[k] === !!options[k])) return;
+    if (session && options.enabled && !!previous.images === !!options.images && !!previous.inputs === !!options.inputs) {
+      if (!!previous.flat !== !!options.flat) await session.style(!!options.flat);
+      previous = options;
+      return;
+    }
+    session?.stop();
+    session = null;
     previous = options;
-    const ticket = ++revision;
-    options = { ...options };
-    stop?.();
-    stop = null;
-    if (!options.enabled || !document.body || document.designMode === "on") return;
+    if (options.enabled && document.body && document.designMode !== "on") {
+      session = start(options);
+    } else bytes = null;
+  };
 
-    const bytes = await loadFont();
-    const featureSettings = options.flat ? '"ss01" 1' : '"ss01" 0';
-    const faces = [new FontFace("FluentFlagsSite", bytes, {featureSettings})];
-    if (options.inputs) faces.push(new FontFace("FluentFlagsInputs", bytes, { featureSettings, unicodeRange: "U+1F1E6-1F1FF" }));
-    await Promise.all(faces.map(face => face.load()));
-    if (ticket !== revision) return;
-    faces.forEach(face => document.fonts.add(face));
-
-    const supported = new Set(flags);
+  function start(options) {
+    supported ??= new Set(flags);
     const skip = options.images ? blocked : blocked + "," + emoji;
-    function wrap(value) {
+    const extra = [options.images && images, options.inputs && fields].filter(Boolean).join(",");
+    const originals = new WeakMap(), runs = new WeakMap();
+    const variants = [], pending = new Set();
+    let flat = !!options.flat, active = true, data, faces = [], styleTicket = 0;
+
+    // Font data is requested only after finding a usable flag. Recheck candidates
+    // after the asynchronous load: the page may have edited or removed them.
+    function available(node) {
+      if (data) return true;
+      if (!pending.size) {
+        bytes ??= Promise.resolve().then(loadFont);
+        bytes.then(async buffer => {
+          if (!active) return;
+          data = buffer;
+          await style(flat);
+          if (!active) return;
+          flush(pending, observer.takeRecords());
+          pending.clear();
+        }).catch(error => {
+          if (!active) return;
+          stop();
+          bytes = session = null;
+          console.warn("FluentFlags", error);
+        });
+      }
+      pending.add(node);
+      return false;
+    }
+
+    // Changing a live FontFace descriptor does not reliably repaint. Swap
+    // preloaded faces instead, reusing the same bytes and DOM nodes.
+    async function style(next) {
+      flat = next;
+      const ticket = ++styleTicket;
+      if (!data) return;
+      const i = Number(flat);
+      if (!variants[i]) {
+        const featureSettings = '"ss01" ' + i;
+        const fonts = [new FontFace("FluentFlagsSite", data, {featureSettings})];
+        if (options.inputs) {
+          fonts.push(new FontFace("FluentFlagsInputs", data, {featureSettings, unicodeRange: "U+1F1E6-1F1FF"}));
+        }
+        variants[i] = Promise.all(fonts.map(font => font.load())).then(() => fonts);
+      }
+      const loaded = await variants[i];
+      if (!active || ticket !== styleTicket) return;
+      for (const font of faces) document.fonts.delete(font);
+      faces = loaded;
+      for (const font of faces) document.fonts.add(font);
+    }
+
+    function wrap(value, type = "text", css = flagCss) {
       const span = document.createElement("span");
-      owned.add(span);
-      span.setAttribute(mark, "text");
-      span.style.cssText = 'font-family:FluentFlagsSite!important;font-weight:400;font-style:normal;letter-spacing:normal;vertical-align:baseline;line-height:inherit';
-      span.style.setProperty("font-feature-settings", featureSettings, "important");
+      span.setAttribute(mark, type);
+      span.style.cssText = css;
       span.textContent = value;
       return span;
     }
 
     function text(node) {
+      const existing = runs.get(node);
+      if (existing) {
+        if (node !== existing.node || node.data === existing.prefix) return;
+        undo(existing, true);
+      }
       const s = node.data;
-      if (!/[\u{1f1e6}-\u{1f1ff}🏴]/u.test(s) || node.parentElement?.closest(skip)) return;
-      let end = 0;
+      if (s.length < 4 || !s.includes("\uD83C") || node.parentElement?.closest(skip)) return;
       const parts = [];
+      let end = 0, prefix;
       for (const {0: value, index} of s.matchAll(sequences)) {
-        if (!supported.has(value) || s[index - 1] === "\u200d" || /[\u200d\ufe0e]/.test(s[index + value.length])) continue;
-        if (index > end) parts.push(s.slice(end, index));
+        const next = s[index + value.length];
+        if (!supported.has(value) || s[index - 1] === "\u200d" || next === "\u200d" || next === "\ufe0e") continue;
+        if (!available(node)) return;
+        if (!end) prefix = s.slice(0, index);
+        else if (index > end) parts.push(document.createTextNode(s.slice(end, index)));
         parts.push(wrap(value));
         end = index + value.length;
       }
-      if (end) {
-        if (end < s.length) parts.push(s.slice(end));
-        node.replaceWith(...parts);
-      }
+      if (!end) return;
+      if (end < s.length) parts.push(document.createTextNode(s.slice(end)));
+      const run = {node, prefix, parts};
+      runs.set(node, run);
+      for (const part of parts) runs.set(part, run);
+      node.data = prefix;
+      node.after(...parts);
     }
 
-    function image(img) {
+    // Never put old content back over a framework write. Only merge our own
+    // adjacent fragments, leaving unrelated siblings and inserted elements alone.
+    function undo(run, replaced = false, rescans) {
+      const {node, prefix, parts} = run;
+      if (!runs.delete(node)) return;
+      const obsolete = replaced || node.data !== prefix;
+      let join = true;
+      let tail = "";
+      for (const part of parts) {
+        runs.delete(part);
+        if (obsolete && !part.childElementCount) part.remove();
+        else if (join && node.nextSibling === part && !part.childElementCount) {
+          tail += part.textContent;
+          part.remove();
+        } else {
+          join = false;
+          if (part.nodeType === 1) {
+            const children = [...part.childNodes];
+            part.replaceWith(...children);
+            if (rescans) for (const child of children) rescans.add(child);
+          }
+        }
+      }
+      if (tail) node.appendData(tail);
+    }
+
+    function readImage(img) {
       const value = img.alt.trim();
-      if (!supported.has(value) || img.closest(blocked)) return;
+      if (!supported.has(value) || img.closest(blocked)) return null;
       const {width, height} = img.getBoundingClientRect();
-      if (!width || !height) return;
-      const span = wrap(value);
-      span.setAttribute(mark, "image");
-      Object.assign(span.style, {display:"inline-block", width:width+"px", height:height+"px",
-        fontSize:Math.min(height, width / advance)+"px", lineHeight:height+"px",
-        textAlign:"center", verticalAlign:getComputedStyle(img).verticalAlign});
+      if (!width || !height || !available(img)) return null;
+      return {img, value, width, height, verticalAlign: getComputedStyle(img).verticalAlign};
+    }
+
+    function writeImage({img, value, width, height, verticalAlign}) {
+      const fontSize = Math.min(height, width * 2048 / 2812);
+      const css = `${flagCss};display:inline-block!important;width:${width}px!important;height:${height}px!important;font-size:${fontSize}px!important;line-height:${height}px!important;text-align:center!important;vertical-align:${verticalAlign}!important`;
+      const span = wrap(value, "image", css);
       originals.set(span, img);
       img.replaceWith(span);
     }
 
-    function field(el) {
-      if (!el.matches?.(fields) || el.parentElement?.closest(blocked)) return;
-      const pairs = el.value.match(/\p{Regional_Indicator}{2}|\p{Regional_Indicator}/gu);
-      if (!pairs || !pairs.every(value => supported.has(value))) return reset(el);
-      if (originals.has(el)) return;
-      originals.set(el, [el.style.fontFamily, el.style.getPropertyPriority("font-family")]);
-      el.style.setProperty("font-family", "FluentFlagsInputs," + getComputedStyle(el).fontFamily, "important");
+    function readField(el) {
+      if (!el.matches?.(fields) || el.parentElement?.closest(blocked)) return null;
+      const pairs = el.value.match(inputPairs);
+      if (!pairs || !pairs.every(value => supported.has(value))) return {el, reset: true};
+      if (originals.has(el) || !available(el)) return null;
+      return {el, fontFamily: getComputedStyle(el).fontFamily};
     }
+
+    function writeField(plan) {
+      if (plan.reset) return reset(plan.el);
+      const {el, fontFamily} = plan;
+      originals.set(el, [el.style.fontFamily, el.style.getPropertyPriority("font-family")]);
+      el.style.setProperty("font-family", "FluentFlagsInputs," + fontFamily, "important");
+    }
+
     function reset(el) {
       if (!originals.has(el)) return;
       if (el.style.fontFamily.startsWith("FluentFlagsInputs")) el.style.setProperty("font-family", ...originals.get(el));
       originals.delete(el);
     }
-    const onInput = event => field(event.target);
-    const extra = [options.images && images, options.inputs && fields].filter(Boolean).join(",");
-    function visit(el) {
-      if (el.localName === "img") image(el);
-      else field(el);
+
+    const onInput = event => {
+      const plan = readField(event.target);
+      if (plan) writeField(plan);
+    };
+
+    const walkerFilter = {
+      acceptNode(node) {
+        if (node.nodeType === 1) return node.matches(skip) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    };
+
+    function applyBatch({images: imagePlans, fields: fieldPlans}) {
+      for (const plan of imagePlans) writeImage(plan);
+      for (const plan of fieldPlans) writeField(plan);
     }
 
-    function scan(root) {
-      if (!root.isConnected || root.getRootNode() !== document) return;
+    function scan(root, batch) {
+      if (!root?.isConnected || root.getRootNode() !== document) return;
       if (root.nodeType === 3) return text(root);
       if (root.nodeType !== 1) return;
-      if (extra && root.matches(extra)) visit(root);
-      if (root.closest(blocked)) return;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      let node = walker.nextNode();
-      while (node) {
-        const current = node;
-        node = walker.nextNode();
-        text(current);
+      const local = batch || {images: [], fields: []};
+      const collect = el => {
+        const plan = el.localName === "img" ? readImage(el) : readField(el);
+        if (plan) (el.localName === "img" ? local.images : local.fields).push(plan);
+      };
+      if (extra && root.matches(extra)) collect(root);
+      if (!root.closest(skip)) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, walkerFilter);
+        let node = walker.nextNode();
+        while (node) {
+          const current = node;
+          node = walker.nextNode();
+          text(current);
+        }
+        if (extra) root.querySelectorAll(extra).forEach(collect);
       }
-      if (extra) root.querySelectorAll(extra).forEach(visit);
+      if (!batch) applyBatch(local);
     }
 
-    const observer = new MutationObserver(records => {
+    function flush(roots, records = []) {
       observer.disconnect();
       try {
-        const roots = new Set();
         for (const r of records) {
-          const el = r.type === "characterData" ? r.target.parentElement : r.target;
-          // A page may reuse our span. Preserve any new child nodes it inserted.
-          if (owned.has(el) && !supported.has(el.textContent)) {
-            const children = [...el.childNodes];
-            el.replaceWith(...children);
-            for (const child of children) roots.add(child);
-          } else if (r.type === "characterData") roots.add(r.target);
-          else for (const child of r.addedNodes) roots.add(child);
+          const el = r.target;
+          const run = runs.get(el) || runs.get(el.parentNode);
+          if (run && (r.type === "characterData" || el.nodeType === 1 && runs.has(el))) {
+            undo(run, el === run.node, roots);
+            roots.add(run.node);
+          } else if (r.type === "characterData") roots.add(el);
+          else {
+            for (const child of r.removedNodes) {
+              const old = runs.get(child);
+              if (old && child === old.node) {
+                // When the page moves the anchor, carry its text along.
+                if (child.isConnected && child.data === old.prefix) {
+                  child.appendData(old.parts.map(part => part.textContent).join(""));
+                }
+                undo(old, true, roots);
+              }
+            }
+            for (const child of r.addedNodes) roots.add(child);
+          }
         }
-        for (const root of roots) scan(root);
-      } finally { observe(); }
-    });
-    const observe = () => observer.observe(document.body, {subtree:true, childList:true, characterData:true});
-    stop = () => {
+        const batch = {images: [], fields: []};
+        for (const root of roots) {
+          let parent = root?.parentNode;
+          while (parent && !roots.has(parent)) parent = parent.parentNode;
+          if (!parent) scan(root, batch);
+        }
+        applyBatch(batch);
+      } finally { if (active) observe(); }
+    }
+
+    const observer = new MutationObserver(records => flush(new Set(), records));
+    const observe = () => observer.observe(document.body, {subtree: true, childList: true, characterData: true});
+    function stop() {
+      active = false;
       observer.disconnect();
+      pending.clear();
       document.removeEventListener("input", onInput, true);
+      if (!faces.length) return;
       document.querySelectorAll("[data-fluentflags]").forEach(el => {
-        if (!owned.has(el)) return;
-        if (originals.has(el)) el.replaceWith(originals.get(el));
-        else el.replaceWith(...el.childNodes);
+        if (runs.has(el)) undo(runs.get(el));
+        else if (originals.has(el)) el.replaceWith(originals.get(el));
       });
       if (options.inputs) document.querySelectorAll("input,textarea").forEach(reset);
-      faces.forEach(face => document.fonts.delete(face));
-    };
-    try {
-      scan(document.body);
-      if (options.inputs) document.addEventListener("input", onInput, true);
-      observe();
-    } catch (error) {
-      stop();
-      throw error;
+      for (const font of faces) document.fonts.delete(font);
     }
-  };
+
+    scan(document.body);
+    observe();
+    if (options.inputs) document.addEventListener("input", onInput, true);
+    return {style, stop};
+  }
 }

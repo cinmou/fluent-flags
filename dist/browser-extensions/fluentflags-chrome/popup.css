@@ -23,5 +23,6 @@ section > button[aria-pressed=true] { color: var(--blue); background: var(--surf
 .choices button[aria-pressed=true] { background: var(--blue); color: light-dark(white,#102039); font-weight: 650; outline: 1px solid transparent; }
 button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 section > button[aria-pressed=true]::before { content: "✓ "; }
-button:hover { text-decoration: underline; }
+button:disabled { cursor: default; opacity: .5; }
+button:not(:disabled):hover { text-decoration: underline; }
 p:empty { display: none; }

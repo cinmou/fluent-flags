@@ -184,13 +184,14 @@ def render_preview_html(versions):
         f"<th scope='col'>{VERSIONS[version][0]}</th>" for version in versions
     )
     rows = []
-    for code, (name, _) in FLAGS.items():
+    for index, (code, (name, _)) in enumerate(FLAGS.items()):
+        lazy = ' loading="lazy" decoding="async"' if index >= 6 else ' decoding="async"'
         cells = []
         for version, src in versions.items():
             figures = "".join(
                 f'<figure><span class="size" style="--size:{size}px"><img src="{src(code.lower())}" '
-                f'alt="{name} {VERSIONS[version][0]}" width="{size}" height="{size}"></span>'
-                f'<figcaption>{size} px</figcaption></figure>'
+                f'alt="{name} {VERSIONS[version][0]}" width="{size}" height="{size}"{lazy}></span>'
+                f'<figcaption>{size}&nbsp;px</figcaption></figure>'
                 for size in (128, 32, 24)
             )
             cells.append(f"<td><div class='samples'>{figures}</div></td>")
@@ -209,8 +210,9 @@ def render_preview_html(versions):
              padding: 8px 16px; white-space: nowrap; }}
   small {{ opacity: .65; display: block; font-weight: normal; }}
   .samples {{ display: flex; gap: 10px; align-items: end; }}
+  tbody tr {{ content-visibility: auto; contain-intrinsic-size: auto 165px; }}
   figure {{ margin: 0; text-align: center; }}
-  figcaption {{ opacity: .7; font-size: 11px; }}
+  figcaption {{ opacity: .7; font-size: 11px; font-variant-numeric: tabular-nums; }}
   .size {{ display: grid; place-items: center; width: var(--size); height: var(--size); }}
 </style>
 <h1>FluentFlags</h1>

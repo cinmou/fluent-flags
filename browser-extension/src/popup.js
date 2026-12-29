@@ -34,6 +34,7 @@ async function init() {
       const choices = local ? ["auto","on","off"] : ["on","off"];
       for (const mode of choices) {
         const button = document.createElement("button");
+        button.type = "button";
         button.id = name + "-" + mode;
         const auto = mode === "auto";
         const captions = name === "flat" ? ["扁平", "3D"] : ["开", "关"];
