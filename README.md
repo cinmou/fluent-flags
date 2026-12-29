@@ -10,7 +10,7 @@
 
 *A Microsoft Fluent style flag emoji set.*
 
-<img src="dist/png_3d/cn.png" width="96" alt="China"><img src="dist/png_3d/de.png" width="96" alt="Germany"><img src="dist/png_3d/us.png" width="96" alt="United States"><img src="dist/png_3d/fr.png" width="96" alt="France"><img src="dist/png_3d/kr.png" width="96" alt="South Korea"><img src="dist/png_3d/jp.png" width="96" alt="Japan">
+<img src="dist/png_3d/cn.png" width="52" alt="China"><img src="dist/png_3d/gb.png" width="52" alt="United Kingdom"><img src="dist/png_3d/de.png" width="52" alt="Germany"><img src="dist/png_3d/br.png" width="52" alt="Brazil"><img src="dist/png_3d/us.png" width="52" alt="United States"><img src="dist/png_3d/fr.png" width="52" alt="France"><img src="dist/png_3d/in.png" width="52" alt="India"><img src="dist/png_3d/kr.png" width="52" alt="South Korea"><img src="dist/png_3d/ca.png" width="52" alt="Canada"><img src="dist/png_3d/se.png" width="52" alt="Sweden"><img src="dist/png_3d/jp.png" width="52" alt="Japan"><img src="dist/png_3d/za.png" width="52" alt="South Africa"><img src="dist/png_3d/es.png" width="52" alt="Spain"><img src="dist/png_3d/au.png" width="52" alt="Australia">
 
 </div>
 

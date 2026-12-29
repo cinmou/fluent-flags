@@ -10,7 +10,7 @@
 
 *一套 Microsoft Fluent 风格的旗帜 Emoji。*
 
-<img src="dist/png_3d/cn.png" width="96" alt="中国"><img src="dist/png_3d/de.png" width="96" alt="德国"><img src="dist/png_3d/us.png" width="96" alt="美国"><img src="dist/png_3d/fr.png" width="96" alt="法国"><img src="dist/png_3d/kr.png" width="96" alt="韩国"><img src="dist/png_3d/jp.png" width="96" alt="日本">
+<img src="dist/png_3d/cn.png" width="52" alt="中国"><img src="dist/png_3d/gb.png" width="52" alt="英国"><img src="dist/png_3d/de.png" width="52" alt="德国"><img src="dist/png_3d/br.png" width="52" alt="巴西"><img src="dist/png_3d/us.png" width="52" alt="美国"><img src="dist/png_3d/fr.png" width="52" alt="法国"><img src="dist/png_3d/in.png" width="52" alt="印度"><img src="dist/png_3d/kr.png" width="52" alt="韩国"><img src="dist/png_3d/ca.png" width="52" alt="加拿大"><img src="dist/png_3d/se.png" width="52" alt="瑞典"><img src="dist/png_3d/jp.png" width="52" alt="日本"><img src="dist/png_3d/za.png" width="52" alt="南非"><img src="dist/png_3d/es.png" width="52" alt="西班牙"><img src="dist/png_3d/au.png" width="52" alt="澳大利亚">
 
 </div>
 
