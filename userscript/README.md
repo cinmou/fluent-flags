@@ -64,4 +64,4 @@ Tests simulate the Tampermonkey APIs in both engines.
 For a release, increment `@version` in [header.txt](header.txt) before building.
 Commit both generated files together and keep the update and download URLs stable.
 
-[License and artwork credits](../README.md#license)
+[License and artwork credits](../README.md#licence)

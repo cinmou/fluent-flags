@@ -1,10 +1,14 @@
 <p align="center">
-  <img src="userscript/icons/256.png" width="120" alt=""> 
+  <img src="userscript/icons/256.png" width="120" alt="">
 </p>
 
-<div align="Fluent Flags">
+<h1 align="center">Fluent Flags</h1>
 
-Fluent Flags is a set of 262 Unicode flag emoji drawn in the style of Microsoft Fluent Emoji. Each flag is available as a color SVG, a transparent 3D PNG, and a glyph in a standalone color font.
+<p align="center">
+  English · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+Fluent Flags is a set of 262 Unicode flag emoji drawn in the style of Microsoft Fluent Emoji. Each flag is available as a colour SVG, a transparent 3D PNG and a glyph in a standalone colour font.
 
 <p align="center">
 <img src="dist/png_3d/cn.png" width="96" alt="China"><img src="dist/png_3d/de.png" width="96" alt="Germany"><img src="dist/png_3d/us.png" width="96" alt="United States"><img src="dist/png_3d/fr.png" width="96" alt="France"><img src="dist/png_3d/kr.png" width="96" alt="South Korea"><img src="dist/png_3d/jp.png" width="96" alt="Japan">
@@ -14,9 +18,9 @@ The [userscript](https://raw.githubusercontent.com/cinmou/fluent-flags/main/user
 
 ## Supported Flags
 
-The [flag mapping](mapping.json) covers 259 regional indicator pairs and three subdivision tag sequences for England, Scotland, and Wales. You can [preview all 262 flags](dist/PREVIEW.md) in both styles.
+The [flag mapping](mapping.json) covers 259 regional indicator pairs and three subdivision tag sequences for England, Scotland and Wales. You can [preview all 262 flags](dist/PREVIEW.md) in both styles.
 
-On web pages, the renderer matches complete sequences in a single text node, including text added after the page loads. It skips code blocks, SVG, canvas, and shadow DOM. In text fields, only regional indicator pairs use the flag font.
+On web pages, the renderer matches complete sequences in a single text node, including text added after the page loads. It skips code blocks, SVG, canvas and shadow DOM. In text fields, only regional indicator pairs use the flag font.
 
 ## Quick Start
 
@@ -61,12 +65,12 @@ node userscript/build.cjs
 node userscript/test.cjs
 ```
 
-The tests require [Playwright with Chromium and Firefox](userscript/README.md#development). They simulate the Tampermonkey APIs and check all 262 sequences, dynamic text, and menu controls.
+The tests require [Playwright with Chromium and Firefox](userscript/README.md#development). They simulate the Tampermonkey APIs and check all 262 sequences, dynamic text and menu controls.
 
-## License
+## Licence
 
 Code is licensed under [MIT](LICENSE).
 
-The artwork is adapted from [Twemoji](https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg) by Twitter, Inc. and other contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include the palette, corners, proportions, stripes, emblem placement, highlights, and shading.
+The artwork is adapted from [Twemoji](https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg) by Twitter, Inc. and other contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include the palette, corners, proportions, stripes, emblem placement, highlights and shading.
 
-When redistributing the artwork, credit the original artists, link to the source and [license](vendor/twemoji/LICENSE-GRAPHICS), and describe any further changes.
+When redistributing the artwork, credit the original artists, link to the source and [licence](vendor/twemoji/LICENSE-GRAPHICS), and describe any further changes.
