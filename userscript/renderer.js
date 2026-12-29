@@ -1,4 +1,3 @@
-// Both clients call this factory once per top-level document.
 // The original Text node stays in its parent as the prefix of each run.
 function flagRenderer(flags, loadFont) {
   const mark = "data-fluentflags";

@@ -26,4 +26,8 @@ Build the standalone font on a machine with Python and librsvg.
 
 The font shapes the 262 Unicode flag sequences with GSUB `ccmp`. COLR v1 renders crisp vector flag contours with analytical 3D clay lighting gradients and exact lossless CPAL colors, while COLR v0 (in Segoe builds) and TrueType `glyf` contours provide flat-color and monochrome outline fallbacks.
 
-For WOFF2 and browser packages, follow the [extension build guide](browser-extension/README.md#build).
+To build the dual-style (3D + flat `ss01`) TTF and WOFF2 fonts used by the userscript (requires `brotli`):
+
+```sh
+.venv/bin/python build_font.py --browser --output dist/fonts/FluentFlags.ttf --woff2 dist/fonts/FluentFlags.woff2
+```

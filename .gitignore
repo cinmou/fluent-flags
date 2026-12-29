@@ -4,9 +4,8 @@ __pycache__/
 /vendor/twemoji/assets/
 
 *.ttf
-!dist/browser-extensions/FluentFlags.ttf
-browser-extension/test-results/
-browser-extension/.test-profile/
+!dist/fonts/FluentFlags.ttf
+userscript/test-results/
 FluentFlags-lite-local/
 FluentFlags-local-preview/
 icon-preview/

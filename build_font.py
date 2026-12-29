@@ -1232,6 +1232,7 @@ def main():
     )
     source_group.add_argument("--browser", action="store_true", help="Match the Windows flag layout")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--woff2", type=Path, help="Also save a WOFF2 copy (requires brotli)")
     args = parser.parse_args()
     source = chasmical_font() if args.chasmical else args.segoe
     if source and source.resolve() == args.output.resolve():
@@ -1240,7 +1241,13 @@ def main():
         parser.error("Choose an output path outside the Windows system directory")
     try:
         build(args.output, source, args.browser)
-    except (OSError, ValueError) as error:
+        if args.woff2:
+            woff = TTFont(args.output)
+            woff.recalcTimestamp = False
+            woff.flavor = "woff2"
+            args.woff2.parent.mkdir(parents=True, exist_ok=True)
+            woff.save(args.woff2)
+    except (ImportError, OSError, ValueError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
 
 

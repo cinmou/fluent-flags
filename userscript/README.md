@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../dist/browser-extensions/fluentflags-chrome/icons/256.png" width="72" alt="FluentFlags">
+<img src="icons/256.png" width="72" alt="FluentFlags">
 
 # FluentFlags for Tampermonkey
 
@@ -14,9 +14,7 @@
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/). Chrome users should
    [allow user scripts](https://www.tampermonkey.net/faq.php?q=Q209).
-2. If you already use the FluentFlags browser extension, disable it to avoid
-   processing flags twice.
-3. [Open the script](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js), choose **Install**, and reload your tabs.
+2. [Open the script](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js), choose **Install**, and reload your tabs.
 
 ## Controls
 
@@ -49,15 +47,18 @@ font together. You can also check for updates in the Tampermonkey dashboard.
 ## Development
 
 Run these commands from the repository root with Node.js 18 or later.
-The tests require [Playwright and its Chromium and Firefox runtimes](../browser-extension/README.md#tests).
+The tests require Playwright with its Chromium and Firefox runtimes:
 
 ```sh
+npm install --no-save --prefix /tmp/fluentflags-tests playwright
+export NODE_PATH=/tmp/fluentflags-tests/node_modules
+npx --prefix /tmp/fluentflags-tests playwright install chromium firefox
 node userscript/build.cjs
 node userscript/test.cjs
 ```
 
-The build combines the [renderer](../browser-extension/src/renderer.js),
-[menu](menu.js), [flag mapping](../mapping.json), and [font](../dist/browser-extensions/FluentFlags.woff2).
+The build combines the [renderer](renderer.js),
+[menu](menu.js), [flag mapping](../mapping.json), and [font](../dist/fonts/FluentFlags.woff2).
 Tests simulate the Tampermonkey APIs in both engines.
 
 For a release, increment `@version` in [header.txt](header.txt) before building.

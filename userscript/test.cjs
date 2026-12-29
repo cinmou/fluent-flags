@@ -5,14 +5,11 @@ const flags = Object.values(require('../mapping.json')).map(f => f.sequence);
 const script = fs.readFileSync(__dirname + '/FluentFlags.user.js', 'utf8');
 assert(script.startsWith(fs.readFileSync(__dirname + '/FluentFlags.meta.js', 'utf8')));
 assert.deepEqual(Buffer.from(script.match(/atob\("([^"]+)"/)[1], 'base64'),
-  fs.readFileSync(__dirname + '/../dist/browser-extensions/FluentFlags.woff2'));
+  fs.readFileSync(__dirname + '/../dist/fonts/FluentFlags.woff2'));
 
 for (const [key, size] of [['icon', 32], ['icon64', 64]]) {
   const data = script.split('\n').find(line => line.startsWith('// @' + key + ' ')).split('base64,')[1];
-  for (const browser of ['chrome', 'firefox']) {
-    assert.deepEqual(Buffer.from(data, 'base64'), fs.readFileSync(
-      __dirname + '/../dist/browser-extensions/fluentflags-' + browser + '/icons/' + size + '.png'));
-  }
+  assert.deepEqual(Buffer.from(data, 'base64'), fs.readFileSync(__dirname + '/icons/' + size + '.png'));
 }
 
 async function check(engine) {
@@ -83,7 +80,7 @@ async function check(engine) {
     const flat = await sample.screenshot();
     assert.deepEqual(await sample.boundingBox(), originalBox);
     assert(!flat.equals(clay), 'Expected a visible style change');
-    const out = __dirname + '/../browser-extension/test-results/';
+    const out = __dirname + '/test-results/';
     fs.mkdirSync(out, {recursive:true});
     fs.writeFileSync(out + engine.name() + '-flat.png', flat);
     fs.writeFileSync(out + engine.name() + '-3d.png', clay);

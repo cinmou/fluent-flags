@@ -1,10 +1,10 @@
-# <img src="dist/browser-extensions/fluentflags-chrome/icons/256.png" width="40" alt=""> FluentFlags
+# <img src="userscript/icons/256.png" width="40" alt=""> FluentFlags
 
 FluentFlags is a set of 262 Unicode flag emoji drawn in the style of Microsoft Fluent Emoji. Each flag is available as a color SVG, a transparent 3D PNG, and a glyph in a standalone color font.
 
 <img src="dist/png_3d/cn.png" width="96" alt="China"><img src="dist/png_3d/de.png" width="96" alt="Germany"><img src="dist/png_3d/us.png" width="96" alt="United States"><img src="dist/png_3d/fr.png" width="96" alt="France"><img src="dist/png_3d/kr.png" width="96" alt="South Korea"><img src="dist/png_3d/jp.png" width="96" alt="Japan">
 
-The [userscript](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) and [browser extensions](browser-extension/README.md) use the font to display flags in Chrome and Firefox. Copying a flag preserves the original Unicode sequence.
+The [userscript](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) uses the font to display flags in Chrome and Firefox. Copying a flag preserves the original Unicode sequence.
 
 ## Supported Flags
 
@@ -18,7 +18,7 @@ On web pages, the renderer matches complete sequences in a single text node, inc
 2. Open [FluentFlags.user.js](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) and select **Install**.
 3. Reload the page. The userscript displays plain-text flags by default.
 
-Both browser extensions and the userscript can switch between 3D and flat flags. The [userscript menu](userscript/README.md#controls) lets you turn flags on or off globally or for one hostname. Marked site emoji and input fields keep their original appearance by default. The separate browser extensions remain opt-in.
+The [userscript menu](userscript/README.md#controls) lets you switch between 3D and flat flags, or turn flags on or off globally or for one hostname. Marked site emoji and input fields keep their original appearance by default.
 
 ## Using the Assets
 
@@ -26,7 +26,7 @@ Filenames use lowercase region codes. For example, the flag of China is availabl
 
 - [`dist/svg_color/`](dist/svg_color/) contains SVGs with a 32 × 32 viewBox.
 - [`dist/png_3d/`](dist/png_3d/) contains 256 × 256 PNGs with transparent backgrounds.
-- [`dist/browser-extensions/`](dist/browser-extensions/) contains the standalone [TTF](dist/browser-extensions/FluentFlags.ttf) and [WOFF2](dist/browser-extensions/FluentFlags.woff2) fonts.
+- [`dist/fonts/`](dist/fonts/) contains the standalone [TTF](dist/fonts/FluentFlags.ttf) and [WOFF2](dist/fonts/FluentFlags.woff2) fonts.
 
 To display a flag as text on your own site, copy `FluentFlags.woff2` into the same directory as your HTML file and apply the font to the flag sequence.
 
@@ -55,7 +55,7 @@ node userscript/build.cjs
 node userscript/test.cjs
 ```
 
-The tests require [Playwright with Chromium and Firefox](browser-extension/README.md#tests). They simulate the Tampermonkey APIs and check all 262 sequences, dynamic text, and menu controls.
+The tests require [Playwright with Chromium and Firefox](userscript/README.md#development). They simulate the Tampermonkey APIs and check all 262 sequences, dynamic text, and menu controls.
 
 ## License
 
