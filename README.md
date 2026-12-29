@@ -6,7 +6,9 @@
 
 Fluent Flags is a set of 262 Unicode flag emoji drawn in the style of Microsoft Fluent Emoji. Each flag is available as a color SVG, a transparent 3D PNG, and a glyph in a standalone color font.
 
+<p align="center">
 <img src="dist/png_3d/cn.png" width="96" alt="China"><img src="dist/png_3d/de.png" width="96" alt="Germany"><img src="dist/png_3d/us.png" width="96" alt="United States"><img src="dist/png_3d/fr.png" width="96" alt="France"><img src="dist/png_3d/kr.png" width="96" alt="South Korea"><img src="dist/png_3d/jp.png" width="96" alt="Japan">
+</p>
 
 The [userscript](https://raw.githubusercontent.com/cinmou/fluent-flags/main/userscript/FluentFlags.user.js) uses the font to display flags in Chrome and Firefox. Copying a flag preserves the original Unicode sequence.
 
